@@ -8,16 +8,19 @@ _Updated: 2026-11-13_
 2026-11-13 (2nd): fixed the three role-model UI follow-ups (78f8a39): national query gated to the
 national level, 4xx not retried, "You don't have access" notice for forbidden report URLs and
 `/reviews`. Live-checked with Playwright as county/staff/national/admin; web tests 72/72.
+Deployed to UAT (branch `feat/role-model` pushed to fork; UAT checkout now on it; labels in `.env`;
+migration 12 applied; volume backup `~/backups/wca2-api_data-pre-role-model-20261113-120500.tgz`).
+UAT had no `monitor` users.
 
 ## In progress
 
-`plans/2026-11-12-role-model.md`: all code, docs and live checks done. Only deploy remains.
+`plans/2026-11-12-role-model.md`: on UAT. Only the prod deploy remains (awaiting user's go-ahead).
 
 ## Next
 
-1. Get the user's go-ahead, then deploy `feat/role-model` to UAT: set `ORG_LEVEL1_LABEL=County`,
-   `ORG_LEVEL2_LABEL=Sub-county` in `.env`; existing `monitor` users need a new role (plan → Hard to
-   reverse). Then prod. Mark the plan done and archive it.
+1. With the user's go-ahead, deploy to prod the same way: back up the `api_data` volume, list
+   `monitor` users (they need a new role), check out `feat/role-model`, add the two `ORG_LEVEL*`
+   labels to `.env`, rebuild. Then mark the plan done and archive it.
 2. Email plan (TODO.md).
 
 ## Gotchas
