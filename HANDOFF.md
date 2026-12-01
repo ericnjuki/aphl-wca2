@@ -6,7 +6,9 @@ _Updated: 2026-12-01_
 ## Last session
 
 2026-12-01: moved this clone onto the rewritten GitHub history (Claude trailers stripped; local
-branches now ahead-only of `fork`, pushed). Before that, 2026-11-13: role-model UI follow-ups (bf941da)
+branches pushed; UAT and prod checkouts reset to the matching new commits, no rebuild). Assessed prod
+data for the role-model deploy: 1 admin, 1 staff, 1 monitor (kajiado@gmail.com, 1 county → becomes county
+coordinator), 3 approved + 1 in-progress staff assessments; nothing lost, staff lose area reports. Before that, 2026-11-13: role-model UI follow-ups (bf941da)
 and UAT deploy (branch `feat/role-model` checked out on UAT; labels in `.env`; migration 12 applied;
 volume backup `~/backups/wca2-api_data-pre-role-model-20261113-120500.tgz`). UAT had no `monitor` users.
 
@@ -16,13 +18,10 @@ volume backup `~/backups/wca2-api_data-pre-role-model-20261113-120500.tgz`). UAT
 
 ## Next
 
-1. With the user's go-ahead, move UAT and prod checkouts onto the rewritten history (both still on the
-   old one; a `git pull` there would merge it back in). `git fetch` then `git reset --hard`: UAT 8bea021 →
-   `9d50edc`, prod f7580df → `4f0fd59` (identical files, so no rebuild). Then `../.claude/trailer-strip/README.md` step 3.
-2. With the user's go-ahead, deploy to prod the same way: back up the `api_data` volume, list
+1. With the user's go-ahead, deploy to prod the same way: back up the `api_data` volume, list
    `monitor` users (they need a new role), check out `feat/role-model`, add the two `ORG_LEVEL*`
    labels to `.env`, rebuild. Then mark the plan done and archive it.
-3. Email plan (TODO.md).
+2. Email plan (TODO.md).
 
 ## Gotchas
 
