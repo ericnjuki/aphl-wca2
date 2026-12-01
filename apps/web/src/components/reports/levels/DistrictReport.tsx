@@ -1,9 +1,12 @@
 import { useNavigate } from 'react-router-dom';
+import { useCanOpenLevel } from '@/hooks/useCanOpenLevel';
+import { useOrgLabels } from '@/store/config';
 import { useDistrictReport } from '@/hooks/reports/useReportQueries';
 import { MaturityLegend } from '../MaturityLegend';
 import { MaturityStackedBar } from '../MaturityStackedBar';
 import { MaturityBreakdownTable } from '../MaturityBreakdownTable';
 import { ChartSkeleton } from '../ChartSkeleton';
+import { ReportError } from '../ReportError';
 import { ReportKpiCards } from '../ReportKpiCards';
 import { PrivacyHiddenNotice } from '../PrivacyHiddenNotice';
 import { UnassignedBanner } from '../UnassignedBanner';
@@ -16,10 +19,13 @@ interface Props { districtId: number }
 
 export function DistrictReport({ districtId }: Props) {
   const navigate = useNavigate();
+  const canOpen = useCanOpenLevel();
+  const { district } = useOrgLabels();
+  const openFacility = canOpen('facility') ? (key: string) => navigate(`${baseUrl}reports/facilities/${key}`) : undefined;
   const { data, isPending, isError, error } = useDistrictReport(districtId);
 
   if (isPending) return <ChartSkeleton />;
-  if (isError) return <div className="p-6 text-sm text-destructive">Error: {(error as Error).message}</div>;
+  if (isError) return <ReportError error={error} />;
 
   const covered = data.items.filter((r) => r.respondents > 0 || !!r.suppressed).length;
 
@@ -42,14 +48,14 @@ export function DistrictReport({ districtId }: Props) {
         <div id="report-bar-chart" className="p-3">
           <MaturityStackedBar
             data={data.items.map((r) => ({ key: String(r.facility_id), label: archivedLabel(r.facility_name, r.archived), ...r }))}
-            onBarClick={(key) => navigate(`${baseUrl}reports/facilities/${key}`)}
-            emptyText="No facilities in this district"
+            onBarClick={openFacility}
+            emptyText={`No facilities in this ${district.lower}`}
           />
         </div>
       </div>
       <MaturityBreakdownTable
         rows={data.items.map((r) => ({ key: String(r.facility_id), label: archivedLabel(r.facility_name, r.archived), ...r }))}
-        onRowClick={(key) => navigate(`${baseUrl}reports/facilities/${key}`)}
+        onRowClick={openFacility}
         labelHeader="Facility"
       />
     </div>

@@ -1,10 +1,11 @@
 import { useNavigate } from 'react-router-dom';
-import { useAuthStore } from '@/store/auth';
+import { useCanOpenLevel } from '@/hooks/useCanOpenLevel';
 import { useFacilityReport } from '@/hooks/reports/useReportQueries';
 import { MaturityLegend } from '../MaturityLegend';
 import { MaturityStackedBar } from '../MaturityStackedBar';
 import { MaturityBreakdownTable } from '../MaturityBreakdownTable';
 import { ChartSkeleton } from '../ChartSkeleton';
+import { ReportError } from '../ReportError';
 import { ReportKpiCards } from '../ReportKpiCards';
 import { PrivacyHiddenNotice } from '../PrivacyHiddenNotice';
 import { UnassignedBanner } from '../UnassignedBanner';
@@ -17,15 +18,15 @@ interface Props { facilityId: number }
 
 export function FacilityReport({ facilityId }: Props) {
   const navigate = useNavigate();
-  // Partner users can't open department reports (they list named people).
-  const isMonitor = useAuthStore((s) => s.user?.role === 'monitor');
-  const openDepartment = isMonitor
+  // Summary-only roles can't open department reports (they list named people).
+  const canOpen = useCanOpenLevel();
+  const openDepartment = !canOpen('department')
     ? undefined
     : (key: string) => navigate(`${baseUrl}reports/departments/${key}?facility_id=${facilityId}`);
   const { data, isPending, isError, error } = useFacilityReport(facilityId);
 
   if (isPending) return <ChartSkeleton />;
-  if (isError) return <div className="p-6 text-sm text-destructive">Error: {(error as Error).message}</div>;
+  if (isError) return <ReportError error={error} />;
 
   const covered = data.items.filter((r) => r.respondents > 0 || !!r.suppressed).length;
 

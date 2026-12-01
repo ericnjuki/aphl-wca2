@@ -25,6 +25,21 @@ Durable business rules and architecture/design decisions. Detail lives in `docs/
   `docker-compose.external.yml` replaces the 80/443 bindings with `APP_PORT` (`!override`) and
   keeps certbot off. Where upstream and we built the same thing, upstream's version wins and ours
   only extends it (user's rule, 2026-11-10).
+- (2026-11-12) **Org-level labels are display text only.** `ORG_LEVEL1_LABEL` / `ORG_LEVEL2_LABEL`
+  (default Region/District; `apps/api/src/lib/org-labels.ts`, public `GET /api/v1/config`) change
+  messages, UI wording and the workbook "Read me". Identifiers never follow them: tables, role codes
+  (`county`, `subcounty`), workbook tab names and column keys (`region_code`, `district_codes`).
+  This keeps an exported workbook importable on any deployment and stays close to upstream (user, 2026-11-12).
+- (2026-11-12, rev. 2026-12-01) **Only facility admins and staff take assessments; nobody reviews their
+  own submission.** Admins and the national/county/sub-county coordinators don't take assessments
+  (`requireAssessmentTaker`), and the API rejects self-review with 403 (`routes/reviews.ts`), for
+  admins too. Testing the flow, prod included, goes through test org units and test users with
+  ordinary roles, never through role exceptions coded in for admins (user, 2026-12-01).
+- (2026-11-13) **React Query never retries a 4xx, and query functions use `unwrap()`
+  (`apps/web/src/lib/api.ts`) so their errors keep the HTTP status.** A 403/404 won't change on
+  retry, and three backed-off retries left the page on a skeleton for seconds. The status lets a page
+  show "You don't have access" (`NoAccessNotice`) for a 403. A plain `new Error(res.error)` loses
+  the status and is always retried; older hooks still do that (convert them when touched).
 
 ## Repo / Workflow
 

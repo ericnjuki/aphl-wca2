@@ -4,7 +4,7 @@
 //   domain_code?       filter to one competency domain (e.g. "LAB-SAFETY")
 //   competency_value?  filter to one competency within that domain
 //   approved_only?     default true — exclude rejected/pending submissions;
-//                      always true for partner (monitor) users
+//                      always true for summary-only roles (national/county/subcounty)
 //
 // Response envelope:
 //   { level, items, meta: { total_respondents, unassigned_respondents, avg_level, generated_at, filters } }
@@ -19,7 +19,8 @@ import { SqlValue } from 'sql.js';
 import { query } from '../db/database';
 import { requireAuth, requirePasswordChanged } from '../middleware/auth';
 import { createError } from '../middleware/errorHandler';
-import { getScope, denyReason, Scope } from '../lib/report-scope';
+import { getScope, denyReason, isSummaryOnly, Scope } from '../lib/report-scope';
+import { REGION, DISTRICT } from '../lib/org-labels';
 
 const router = Router();
 router.use(requireAuth, requirePasswordChanged);
@@ -35,7 +36,7 @@ function parseFilters(req: Request, scope: Scope): CommonFilters {
   const domainCode = (req.query.domain_code as string | undefined) || null;
   const competencyValue = (req.query.competency_value as string | undefined) || null;
   const raw = req.query.approved_only;
-  const approvedOnly = scope.role === 'monitor' || raw === undefined || raw === '1' || raw === 'true';
+  const approvedOnly = isSummaryOnly(scope) || raw === undefined || raw === '1' || raw === 'true';
   return { domainCode, competencyValue, approvedOnly };
 }
 
@@ -92,7 +93,7 @@ const COUNTS_SELECT = `
   SUM(CASE WHEN uar.response_level = 4 THEN 1 ELSE 0 END)                 AS count_expert
 `;
 
-// Partner (monitor) users see aggregates only. A bucket built from fewer than
+// Summary-only roles (national, county, subcounty) see aggregates only. A bucket built from fewer than
 // MIN_GROUP_SIZE people would expose those people's results, so its counts
 // are blanked and the row is flagged `suppressed: 'small'`. Empty buckets are
 // left as-is.
@@ -116,7 +117,7 @@ type Suppression = 'small' | 'complementary';  // 'parent' is set by blankItems
 function suppressSmallGroups<T extends Record<string, unknown>>(
   scope: Scope, items: T[], distinct?: (hidden: number[]) => number,
 ): T[] {
-  if (scope.role !== 'monitor') return items;
+  if (!isSummaryOnly(scope)) return items;
   const count = (item: T) => Number(item.respondents ?? 0);
 
   const hidden = new Map<number, Suppression>();
@@ -151,7 +152,7 @@ function suppressSmallGroups<T extends Record<string, unknown>>(
 // get the average rounded to 2 decimals so response counts can't be recovered
 // from it.
 function viewAvg(scope: Scope, counts: { total: number; unassigned: number; avg: number | null }): number | null {
-  if (scope.role !== 'monitor') return counts.avg;
+  if (!isSummaryOnly(scope)) return counts.avg;
   if (counts.total > 0 && counts.total < MIN_GROUP_SIZE) return null;
   if (counts.unassigned > 0 && counts.unassigned < MIN_GROUP_SIZE) return null;
   return counts.avg === null ? null : Math.round(counts.avg * 100) / 100;
@@ -242,13 +243,13 @@ function placement(parts: [string, Placement][]): Placement {
 // has always counted district rows that way).
 function districtPlacement(scope: Scope, ref: string | DistrictRef, matchRegion = false): Placement {
   const parts: [string, Placement][] = [['uar.district_id =', refValue(ref, 'id')]];
-  if (matchRegion || scope.role === 'monitor') parts.push(['uar.region_id IS', refValue(ref, 'region_id')]);
+  if (matchRegion || isSummaryOnly(scope)) parts.push(['uar.region_id IS', refValue(ref, 'region_id')]);
   return placement(parts);
 }
 
 function facilityPlacement(scope: Scope, ref: string | FacilityRef): Placement {
   const parts: [string, Placement][] = [['uar.facility_id =', refValue(ref, 'id')]];
-  if (scope.role === 'monitor') {
+  if (isSummaryOnly(scope)) {
     parts.push(['uar.district_id IS', refValue(ref, 'district_id')]);
     parts.push(['uar.region_id IS', refValue(ref, 'region_id')]);
   }
@@ -282,7 +283,7 @@ function regionDistrictList(
      ORDER BY d.name`,
     [...dp.params, ...on.params, regionId],
   ));
-  if (scope.role !== 'monitor') return { items: rows, hiddenUndistricted: new Set(), anyPseudoHidden: false };
+  if (!isSummaryOnly(scope)) return { items: rows, hiddenUndistricted: new Set(), anyPseudoHidden: false };
 
   const fp = facilityPlacement(scope, 'fa');
   const undistricted = query<{ facility_id: number; respondents: number }>(
@@ -347,7 +348,7 @@ function districtFacilityList(
     [...fp.params, ...on.params, district.id],
   );
   const rows = withArchived(items);
-  if (scope.role !== 'monitor') return { items: rows, remainderHidden: false };
+  if (!isSummaryOnly(scope)) return { items: rows, remainderHidden: false };
 
   const remainderCond: Placement = {
     sql: `${dp.sql} AND NOT EXISTS (SELECT 1 FROM facilities fa WHERE fa.district_id = ? AND ${fp.sql})`,
@@ -392,7 +393,7 @@ function facilityDepartmentList(
      ORDER BY d.name`,
     [facility.id, ...fp.params, ...on.params],
   ));
-  if (scope.role !== 'monitor') return { items: rows, remainderHidden: false };
+  if (!isSummaryOnly(scope)) return { items: rows, remainderHidden: false };
 
   const remainderCond: Placement = {
     sql: `${fp.sql} AND NOT COALESCE(uar.department_id IN (${LISTED_DEPARTMENTS}), 0)`,
@@ -417,13 +418,14 @@ function facilityDepartmentList(
 // district is (recursive); an undistricted facility is hidden exactly when its
 // own pseudo-row in the region list is. Admins and staff are never affected.
 function isDistrictPrivacyHidden(scope: Scope, f: CommonFilters, district: DistrictRef): boolean {
-  if (scope.role !== 'monitor' || district.region_id === null) return false;
+  // Sub-county coordinators can't see the region list, so their district is their top level.
+  if (!isSummaryOnly(scope) || scope.role === 'subcounty' || district.region_id === null) return false;
   const row = regionDistrictList(scope, f, district.region_id).items.find((i) => i.district_id === district.id);
   return row?.suppressed !== undefined;
 }
 
 function isFacilityPrivacyHidden(scope: Scope, f: CommonFilters, facility: FacilityRef): boolean {
-  if (scope.role !== 'monitor') return false;
+  if (!isSummaryOnly(scope)) return false;
   if (facility.district_id === null) {
     return facility.region_id !== null && regionDistrictList(scope, f, facility.region_id).hiddenUndistricted.has(facility.id);
   }
@@ -460,20 +462,41 @@ router.get('/national', (req: Request, res: Response, next: NextFunction) => {
     const f = parseFilters(req, scope);
     const on = uarOnFilters(f);
 
-    const items = query(
+    const rows = withArchived(query(
       `SELECT r.id AS region_id, r.name AS region_name, r.archived_at, ${COUNTS_SELECT}
        FROM regions r
        LEFT JOIN user_assessment_responses uar ON uar.region_id = r.id${on.sql}
        GROUP BY r.id, r.name, r.archived_at
        ORDER BY r.name`,
       on.params,
-    );
+    ));
 
     const w = responseWhere(f);
     // At national level, "unassigned" = no region_id → not in any regional bucket.
     const counts = respondentCounts(w.sql, w.params, f, 'region_id');
 
-    res.json({ level: 'national', items: withArchived(items), meta: meta(f, counts.total, counts.unassigned, viewAvg(scope, counts)) });
+    if (!isSummaryOnly(scope)) {
+      return res.json({ level: 'national', items: rows, meta: meta(f, counts.total, counts.unassigned, viewAvg(scope, counts)) });
+    }
+
+    // Summary-only: respondents in no region row (no region, or a region that
+    // isn't listed) form ONE remainder pseudo-row. It takes part in
+    // small/complementary decisions so `national total - visible rows` can't
+    // expose a 1-2 person row; it is never added to items.
+    const remainderCond: Placement = {
+      sql: `NOT COALESCE(uar.region_id IN (${rows.map(() => '?').join(',') || 'NULL'}), 0)`,
+      params: rows.map((r) => Number(r.region_id)),
+    };
+    const rw = responseWhere(f, remainderCond);
+    const remainder = respondentCounts(rw.sql, rw.params, f, 'region_id').total;
+    const conds = [
+      ...rows.map((r) => ({ sql: 'uar.region_id = ?', params: [Number(r.region_id)] as SqlValue[] })),
+      remainderCond,
+    ];
+    const all = suppressSmallGroups(scope, [...rows, { respondents: remainder } as Record<string, unknown>], distinctAcross(f, conds));
+    const remainderHidden = all[all.length - 1].suppressed !== undefined;
+
+    res.json({ level: 'national', items: all.slice(0, -1), meta: meta(f, counts.total, remainderHidden ? 0 : counts.unassigned, viewAvg(scope, counts)) });
   } catch (err) { next(err); }
 });
 
@@ -488,7 +511,7 @@ router.get('/regions/:regionId', (req: Request, res: Response, next: NextFunctio
     const [region] = query<{ id: number; name: string }>(
       'SELECT id, name FROM regions WHERE id = ?', [regionId],
     );
-    if (!region) return next(createError('Region not found', 404));
+    if (!region) return next(createError(`${REGION.one} not found`, 404));
 
     const f = parseFilters(req, scope);
 
@@ -525,7 +548,7 @@ router.get('/districts/:districtId', (req: Request, res: Response, next: NextFun
        WHERE d.id = ?`,
       [districtId],
     );
-    if (!district) return next(createError('District not found', 404));
+    if (!district) return next(createError(`${DISTRICT.one} not found`, 404));
 
     const f = parseFilters(req, scope);
 
@@ -580,7 +603,7 @@ router.get('/facilities/:facilityId', (req: Request, res: Response, next: NextFu
 
 // ── GET /reports/departments/:departmentId ────────────────────────────────
 // Departments are shared across facilities, so the grid is narrowed to one
-// facility via ?facility_id=. Staff are always pinned to their own facility;
+// facility via ?facility_id=. Facility admins are always pinned to their own facility;
 // admins without facility_id get the cross-facility view.
 router.get('/departments/:departmentId', (req: Request, res: Response, next: NextFunction) => {
   try {

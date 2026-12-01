@@ -10,6 +10,7 @@ import { ParsedTab, splitList } from './reader';
 import { TabPlan, newTab, diffFields } from './plan';
 import { TAB, SetupTabName, ParsedSetup } from './setup-format';
 import { SetupSnapshot, SnapEntity } from './setup-snapshot';
+import { REGION, DISTRICT } from '../org-labels';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -45,13 +46,14 @@ export interface UserState {
   orgRole: string;
   title: string;
   regions: string[];
+  districts: string[];
 }
 
 interface OrgTabConfig { keyCol: string; fields: string[]; label: string }
 
 const ORG_CONFIG: Record<OrgTab, OrgTabConfig> = {
-  [TAB.regions]: { keyCol: 'region_code', fields: ['region_name'], label: 'region' },
-  [TAB.districts]: { keyCol: 'district_code', fields: ['district_name', 'region_code'], label: 'district' },
+  [TAB.regions]: { keyCol: 'region_code', fields: ['region_name'], label: REGION.lower },
+  [TAB.districts]: { keyCol: 'district_code', fields: ['district_name', 'region_code'], label: DISTRICT.lower },
   [TAB.departments]: { keyCol: 'department_code', fields: ['department_name'], label: 'department' },
   [TAB.facilities]: {
     keyCol: 'facility_code', fields: ['facility_name', 'facility_type', 'district_code', 'department_codes'], label: 'facility',
@@ -65,7 +67,7 @@ export const MAJORITY_WARNING = 'this usually means the wrong file';
 // ── Canonical values ──────────────────────────────────────────────────────────
 
 const CODE_FIELDS = new Set(['region_code', 'district_code', 'facility_code', 'department_code', 'org_role_code', 'title_code']);
-const LIST_FIELDS = new Set(['department_codes', 'region_codes']);
+const LIST_FIELDS = new Set(['department_codes', 'region_codes', 'district_codes']);
 
 /** Codes upper-case; lists de-duplicated, sorted and joined with ';'. */
 export function canonical(field: string, raw: string): string {
@@ -254,7 +256,7 @@ const ORG_REFERRERS: Partial<Record<OrgTab, { from: OrgTab; uses: (e: StateEntry
 
 const USER_USES: Record<OrgTab, (u: UserState, code: string) => boolean> = {
   [TAB.regions]: (u, c) => u.regions.includes(c),
-  [TAB.districts]: () => false,
+  [TAB.districts]: (u, c) => u.districts.includes(c),
   [TAB.departments]: (u, c) => u.department === c,
   [TAB.facilities]: (u, c) => u.facility === c,
   [TAB.orgRoles]: (u, c) => u.orgRole === c,
@@ -299,5 +301,6 @@ export function usersFromSnapshot(snap: SetupSnapshot): Map<string, UserState> {
     orgRole: u.orgRoleCode,
     title: u.titleCode,
     regions: u.regionCodes,
+    districts: u.districtCodes,
   }]));
 }
