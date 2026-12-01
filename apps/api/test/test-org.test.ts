@@ -168,6 +168,57 @@ describe('test org units', () => {
     });
   });
 
+  describe('admin bulk delete', () => {
+    let testIds: number[], realA: number, draftId: number;
+
+    beforeEach(async () => {
+      const staff = respondents(2, testFac, test, testDist);
+      testIds = staff.map(lastAssessment);
+      const started = await request(app).post('/survey/sessions').set(asUser(staff[0]))
+        .send({ domain_code: 'LAB', domain_name: 'Lab' });
+      draftId = started.body.session.id;
+      realA = lastAssessment(respondents(1, realFac, real, realDist)[0]);
+    });
+
+    it('lists every test assessment, any status, and nothing real', async () => {
+      const res = await request(app).get('/admin/test-assessments').set(asUser(admin));
+      expect(res.status).toBe(200);
+      const ids = res.body.assessments.map((a: { id: number }) => a.id).sort();
+      expect(ids).toEqual([...testIds, draftId].sort());
+      expect(res.body.assessments.find((a: { id: number }) => a.id === draftId).status).toBe('in_progress');
+    });
+
+    it('deletes the selected test ids and skips real ones', async () => {
+      const res = await request(app).post('/admin/test-assessments/delete').set(asUser(admin))
+        .send({ ids: [testIds[0], realA, 99999] });
+      expect(res.status).toBe(200);
+      expect(res.body).toEqual({ deleted: 1, skipped: 2 });
+      expect(assessmentExists(testIds[0])).toBe(false);
+      expect(responsesOf(testIds[0])).toHaveLength(0);
+      expect(assessmentExists(testIds[1])).toBe(true);
+      expect(assessmentExists(realA)).toBe(true);
+    });
+
+    it('all: true deletes every test assessment and nothing real', async () => {
+      const res = await request(app).post('/admin/test-assessments/delete').set(asUser(admin)).send({ all: true });
+      expect(res.body).toEqual({ deleted: 3, skipped: 0 });
+      for (const id of [...testIds, draftId]) expect(assessmentExists(id)).toBe(false);
+      expect(assessmentExists(realA)).toBe(true);
+      expect(responsesOf(realA)).toHaveLength(1);
+    });
+
+    it('rejects a bad body and non-admins', async () => {
+      expect((await request(app).post('/admin/test-assessments/delete').set(asUser(admin)).send({})).status).toBe(400);
+      expect((await request(app).post('/admin/test-assessments/delete').set(asUser(admin))
+        .send({ ids: ['1'] })).status).toBe(400);
+      const fadmin = createUser({ role: 'facility_admin', facilityId: testFac });
+      expect((await request(app).get('/admin/test-assessments').set(asUser(fadmin))).status).toBe(403);
+      expect((await request(app).post('/admin/test-assessments/delete').set(asUser(fadmin))
+        .send({ all: true })).status).toBe(403);
+      expect(assessmentExists(testIds[0])).toBe(true);
+    });
+  });
+
   describe('one-click fill', () => {
     const SUBS = ['1.01', '1.02', '1.03'];
 

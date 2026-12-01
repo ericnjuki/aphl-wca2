@@ -90,6 +90,24 @@ export const testAssessmentSql = (ua: string): string => `
 export const isTestAssessment = (userAssessmentId: number): boolean =>
   exists(`SELECT 1 FROM user_assessments ua WHERE ua.id = ? AND ${testAssessmentSql('ua')}`, [userAssessmentId]);
 
+/**
+ * Hard-delete the test assessments among `ids` (or every test assessment when
+ * `ids` is 'all') in one transaction. Ids that aren't test assessments are
+ * skipped, never deleted. Returns how many were deleted and skipped.
+ */
+export function deleteTestAssessments(ids: number[] | 'all'): { deleted: number; skipped: number } {
+  return transaction(() => {
+    const targets = ids === 'all'
+      ? query<{ id: number }>(`SELECT ua.id FROM user_assessments ua WHERE ${testAssessmentSql('ua')}`).map((r) => r.id)
+      : [...new Set(ids)].filter(isTestAssessment);
+    for (const id of targets) {
+      execute('DELETE FROM user_assessment_responses WHERE user_assessment_id = ?', [id]);
+      execute('DELETE FROM user_assessments WHERE id = ?', [id]);
+    }
+    return { deleted: targets.length, skipped: ids === 'all' ? 0 : new Set(ids).size - targets.length };
+  });
+}
+
 /** Hard-delete an assessment and its response rows. Callers check isTestAssessment first. */
 export function deleteAssessment(userAssessmentId: number): void {
   transaction(() => {

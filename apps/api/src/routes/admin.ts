@@ -11,6 +11,7 @@ import { resolveDistrict, backfillResponseDistrict, withRegions } from '../lib/o
 import { generateTempPassword, generateUsername } from '../lib/credentials';
 import setupRouter from './admin-setup';
 import reviewsRouter from './reviews';
+import testAssessmentsRouter from './admin-test-assessments';
 import { assertNoHistory, type HistoryTable } from '../lib/history';
 import { REGION, DISTRICT, COORDINATOR } from '../lib/org-labels';
 import { isTestDistrict, isTestFacility } from '../lib/test-org';
@@ -512,5 +513,6 @@ router.use('/user-titles', userTitlesRouter);
 router.use('/users',       usersRouter);
 router.use('/setup',       setupRouter);
 router.use('/reviews',     reviewsRouter);
+router.use('/test-assessments', testAssessmentsRouter);
 
 export default router;
