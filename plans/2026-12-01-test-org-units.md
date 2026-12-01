@@ -1,5 +1,5 @@
 # Test org units: a sandbox county for testing the full flow on prod
-**Status:** draft
+**Status:** in-progress
 
 Approach approved 2026-12-01 (random-spread autofill; on UAT and prod). Fork-only change, same as the
 role model. Like lsa-tool's Test Facility: everything is API-enforced, nothing relies on the UI.
@@ -84,3 +84,13 @@ role model. Like lsa-tool's Test Facility: everything is API-enforced, nothing r
    approves; reports; delete; real-unit regressions.
 3. UAT deploy, check; then prod on your go-ahead (backup first), migration 13 applied.
 4. Create test users on prod (one per role in the test units) after deploy, with your go-ahead.
+
+## Admin bulk delete (added 2026-12-01, approved: separate page)
+
+User asked for an admin delete with multiselect and "Delete all". Proposed: an admin-only
+"Test assessments" page (own menu item) listing every test assessment, any status (person, facility,
+domain, status, date), with row checkboxes, "Delete selected" and "Delete all", one confirm dialog
+stating the count. API: `GET /admin/test-assessments` and `POST /admin/test-assessments/delete`
+(`{ ids }` or `{ all: true }`), admin only, each id re-checked with `isTestAssessment` (non-test ids
+skipped and counted, never deleted), one transaction. Hard to reverse: undo-less; recovery = retake.
+Placement: separate admin-only page (user, 2026-12-01).

@@ -109,7 +109,17 @@ function existingFor(tab: OrgTab, snap: SetupSnapshot): Existing[] {
 
 // ── One tab ───────────────────────────────────────────────────────────────────
 
-function planOrgTab(tab: OrgTab, parsed: ParsedTab | null, existing: Existing[]): OrgTabResult {
+/** Codes held by the test org units (setup-snapshot.ts), per tab. */
+function reservedCodes(tab: OrgTab, snap: SetupSnapshot): Set<string> {
+  switch (tab) {
+    case TAB.regions: return snap.reserved.regions;
+    case TAB.districts: return snap.reserved.districts;
+    case TAB.facilities: return snap.reserved.facilities;
+    default: return new Set();
+  }
+}
+
+function planOrgTab(tab: OrgTab, parsed: ParsedTab | null, existing: Existing[], reserved: Set<string>): OrgTabResult {
   const cfg = ORG_CONFIG[tab];
   const plan = newTab(tab, parsed !== null);
   const ops: OrgOp[] = [];
@@ -138,7 +148,10 @@ function planOrgTab(tab: OrgTab, parsed: ParsedTab | null, existing: Existing[])
     }
     firstRow.set(code, r.row);
     const attrs = Object.fromEntries(cfg.fields.map((f) => [f, canonical(f, r.values[f] ?? '')]));
-    const valid = !parsed.badRows.has(r.row);
+    if (reserved.has(code)) {
+      plan.errors.push({ row: r.row, column: cfg.keyCol, message: `${cfg.keyCol} "${code}" is reserved for the test ${cfg.label}` });
+    }
+    const valid = !parsed.badRows.has(r.row) && !reserved.has(code);
     state.set(code, { code, active: true, fromWorkbook: true, row: r.row, valid, attrs });
     if (!valid) continue;
 
@@ -237,7 +250,7 @@ function checkDepartmentNames(org: OrgState): void {
 
 export function planOrgTabs(parsed: ParsedSetup, snap: SetupSnapshot): OrgState {
   const org = {} as OrgState;
-  for (const tab of ORG_TABS) org[tab] = planOrgTab(tab, parsed[tab], existingFor(tab, snap));
+  for (const tab of ORG_TABS) org[tab] = planOrgTab(tab, parsed[tab], existingFor(tab, snap), reservedCodes(tab, snap));
   checkReferences(org);
   checkDepartmentNames(org);
   return org;

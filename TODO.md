@@ -8,7 +8,12 @@
   role model. Open: which SMTP/provider (NPHL relay, M365, Brevo/SendGrid?) and whether to mail on create too.
 - (2026-12-01) Test org units (test county/sub-county/facility) so the flow can be tested on prod: left out
   of all reports, test assessments deletable, one-click passthrough fill allowed only there (API-enforced,
-  like lsa-tool's Test Facility). Plan: `plans/2026-12-01-test-org-units.md` (draft); until then, test on UAT only.
+  like lsa-tool's Test Facility). Plan: `plans/2026-12-01-test-org-units.md` (in progress); until then, test on UAT only.
+
+- (2026-12-01) Bug (since initial commit): survey toolbar Clear/Save are always disabled: the effect in
+  `SurveyPage.tsx` resets `isSurveying` when `currentPageNo === 0`, which is the first question page (start page).
+- (2026-12-01) Bug: a cold load of `/?domain=X` shows an empty survey: the items query key lacks `domains`, so it
+  caches `null` before the domain list arrives. Picking from the dropdown works.
 
 ## Later
 

@@ -32,7 +32,8 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
-import { Info, ListRestart, PlayCircle, RotateCcw, Save } from "lucide-react";
+import { Info, ListRestart, PlayCircle, RotateCcw, Save, Wand2 } from "lucide-react";
+import { useAuthStore } from "@/store/auth";
 import { useMultiNamespaceTranslation } from "@/i18n/hooks";
 import { useSurveySession } from "@/hooks/misc/useSurveySession";
 import { toast } from "sonner";
@@ -348,6 +349,27 @@ function SurveyPage() {
 
   // ── Manual save ─────────────────────────────────────────────────────────────
 
+  // Test facility only (plans/2026-12-01-test-org-units.md): the API answers
+  // every item at random and saves the draft; load it into the model and keep
+  // the local draft in step. Submit and review then run unchanged.
+  const inTestOrg = useAuthStore((s) => s.user?.in_test_org ?? false);
+  const [isFilling, setIsFilling] = useState(false);
+  async function handleAutofill() {
+    if (!session) return;
+    setIsFilling(true);
+    const res = await api.post<{ survey_data: string }>(`/survey/sessions/${session.id}/autofill`, {});
+    if (res.error !== null) {
+      setIsFilling(false);
+      toast.error(`Fill failed: ${res.error}`);
+      return;
+    }
+    survey.data = JSON.parse(res.data.survey_data) as Record<string, unknown>;
+    setCanSave(true);
+    await save(session.id, survey.data, survey.uiState ?? {});
+    setIsFilling(false);
+    toast.success("Every question answered at random. Review and submit.");
+  }
+
   async function handleSave() {
     if (!session) return;
     setIsSaving(true);
@@ -418,6 +440,20 @@ function SurveyPage() {
       <div className="flex h-full items-center">
         <Separator orientation="vertical" className="mx-2 min-h-6" />
         <div className="flex">
+          {inTestOrg && (
+            <Button
+              // Gated on the active session, not isSurveying: the page-0 effect
+              // above clears isSurveying as soon as the survey starts.
+              disabled={session?.status !== "in_progress" || isFilling}
+              onClick={handleAutofill}
+              variant="outline"
+              size="sm"
+              className="mr-2 h-8 gap-1.5 border-amber-500/40 text-amber-500 hover:text-amber-500"
+            >
+              <Wand2 className="h-4 w-4" />
+              {isFilling ? "Filling…" : "Fill all (test)"}
+            </Button>
+          )}
           <Tooltip>
             <TooltipTrigger asChild>
               <Button

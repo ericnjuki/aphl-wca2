@@ -21,6 +21,7 @@ import { requireAuth, requirePasswordChanged } from '../middleware/auth';
 import { createError } from '../middleware/errorHandler';
 import { getScope, denyReason, isSummaryOnly, Scope } from '../lib/report-scope';
 import { REGION, DISTRICT } from '../lib/org-labels';
+import { TEST_REGION_IDS_SQL } from '../lib/test-org';
 
 const router = Router();
 router.use(requireAuth, requirePasswordChanged);
@@ -453,6 +454,11 @@ function hiddenMeta(f: CommonFilters) {
 }
 
 // ── GET /reports/national ──────────────────────────────────────────────────
+// Test counties (lib/test-org.ts) are left out of every figure. Admins get them
+// back as extra rows flagged `test: true`, outside the totals, so they can open
+// a test county's own report.
+const NOT_TEST_REGION: Placement = { sql: `NOT COALESCE(uar.region_id IN (${TEST_REGION_IDS_SQL}), 0)`, params: [] };
+
 router.get('/national', (req: Request, res: Response, next: NextFunction) => {
   try {
     const scope = getScope(req.session.userId!);
@@ -462,21 +468,24 @@ router.get('/national', (req: Request, res: Response, next: NextFunction) => {
     const f = parseFilters(req, scope);
     const on = uarOnFilters(f);
 
-    const rows = withArchived(query(
+    const regionRows = (isTest: 0 | 1) => withArchived(query(
       `SELECT r.id AS region_id, r.name AS region_name, r.archived_at, ${COUNTS_SELECT}
        FROM regions r
        LEFT JOIN user_assessment_responses uar ON uar.region_id = r.id${on.sql}
+       WHERE r.is_test = ?
        GROUP BY r.id, r.name, r.archived_at
        ORDER BY r.name`,
-      on.params,
+      [...on.params, isTest],
     ));
+    const rows = regionRows(0);
 
-    const w = responseWhere(f);
+    const w = responseWhere(f, NOT_TEST_REGION);
     // At national level, "unassigned" = no region_id → not in any regional bucket.
     const counts = respondentCounts(w.sql, w.params, f, 'region_id');
 
     if (!isSummaryOnly(scope)) {
-      return res.json({ level: 'national', items: rows, meta: meta(f, counts.total, counts.unassigned, viewAvg(scope, counts)) });
+      const testRows = regionRows(1).map((r) => ({ ...r, test: true }));
+      return res.json({ level: 'national', items: [...rows, ...testRows], meta: meta(f, counts.total, counts.unassigned, viewAvg(scope, counts)) });
     }
 
     // Summary-only: respondents in no region row (no region, or a region that
@@ -484,7 +493,7 @@ router.get('/national', (req: Request, res: Response, next: NextFunction) => {
     // small/complementary decisions so `national total - visible rows` can't
     // expose a 1-2 person row; it is never added to items.
     const remainderCond: Placement = {
-      sql: `NOT COALESCE(uar.region_id IN (${rows.map(() => '?').join(',') || 'NULL'}), 0)`,
+      sql: `${NOT_TEST_REGION.sql} AND NOT COALESCE(uar.region_id IN (${rows.map(() => '?').join(',') || 'NULL'}), 0)`,
       params: rows.map((r) => Number(r.region_id)),
     };
     const rw = responseWhere(f, remainderCond);
@@ -508,10 +517,11 @@ router.get('/regions/:regionId', (req: Request, res: Response, next: NextFunctio
     const reason = denyReason(scope, { level: 'region', regionId });
     if (reason) return next(createError(reason, 403));
 
-    const [region] = query<{ id: number; name: string }>(
-      'SELECT id, name FROM regions WHERE id = ?', [regionId],
+    const [row] = query<{ id: number; name: string; is_test: number }>(
+      'SELECT id, name, is_test FROM regions WHERE id = ?', [regionId],
     );
-    if (!region) return next(createError(`${REGION.one} not found`, 404));
+    if (!row) return next(createError(`${REGION.one} not found`, 404));
+    const region = { ...row, is_test: !!row.is_test };
 
     const f = parseFilters(req, scope);
 
@@ -542,13 +552,14 @@ router.get('/districts/:districtId', (req: Request, res: Response, next: NextFun
     const reason = denyReason(scope, { level: 'district', districtId });
     if (reason) return next(createError(reason, 403));
 
-    const [district] = query<{ id: number; name: string; region_id: number; region_name: string | null }>(
-      `SELECT d.id, d.name, d.region_id, r.name AS region_name
+    const [districtRow] = query<{ id: number; name: string; region_id: number; region_name: string | null; is_test: number }>(
+      `SELECT d.id, d.name, d.region_id, r.name AS region_name, COALESCE(r.is_test, 0) AS is_test
        FROM districts d LEFT JOIN regions r ON r.id = d.region_id
        WHERE d.id = ?`,
       [districtId],
     );
-    if (!district) return next(createError(`${DISTRICT.one} not found`, 404));
+    if (!districtRow) return next(createError(`${DISTRICT.one} not found`, 404));
+    const district = { ...districtRow, is_test: !!districtRow.is_test };
 
     const f = parseFilters(req, scope);
 
@@ -574,18 +585,20 @@ router.get('/facilities/:facilityId', (req: Request, res: Response, next: NextFu
     const reason = denyReason(scope, { level: 'facility', facilityId });
     if (reason) return next(createError(reason, 403));
 
-    const [facility] = query<{
+    const [facilityRow] = query<{
       id: number; name: string; region_id: number | null; region_name: string | null;
-      district_id: number | null; district_name: string | null;
+      district_id: number | null; district_name: string | null; is_test: number;
     }>(
-      `SELECT fa.id, fa.name, fa.region_id, r.name AS region_name, fa.district_id, d.name AS district_name
+      `SELECT fa.id, fa.name, fa.region_id, r.name AS region_name, fa.district_id, d.name AS district_name,
+              COALESCE(r.is_test, 0) AS is_test
        FROM facilities fa
        LEFT JOIN regions r   ON r.id = fa.region_id
        LEFT JOIN districts d ON d.id = fa.district_id
        WHERE fa.id = ?`,
       [facilityId],
     );
-    if (!facility) return next(createError('Facility not found', 404));
+    if (!facilityRow) return next(createError('Facility not found', 404));
+    const facility = { ...facilityRow, is_test: !!facilityRow.is_test };
 
     const f = parseFilters(req, scope);
 

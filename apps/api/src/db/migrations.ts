@@ -1,10 +1,11 @@
 import { Database } from "sql.js";
+import { seedTestOrg } from "../lib/test-org";
 
 /**
  * All schema migrations in order.  Each entry is applied once; add new ones
  * at the end — never edit existing entries.
  */
-const migrations: { id: number; sql: string }[] = [
+const migrations: { id: number; sql: string; run?: (db: Database) => void }[] = [
   {
     id: 1,
     sql: `
@@ -324,6 +325,17 @@ const migrations: { id: number; sql: string }[] = [
       UPDATE users SET role = 'county' WHERE role = 'monitor';
     `,
   },
+  {
+    id: 13,
+    sql: `
+      -- Test org units (plans/2026-12-01-test-org-units.md): a county flagged
+      -- is_test is a sandbox; its sub-counties and facilities are test too.
+      -- The flag is set only here, never through the API.
+      ALTER TABLE regions ADD COLUMN is_test INTEGER NOT NULL DEFAULT 0;
+    `,
+    // Names follow the deployment's org labels (env), so the rows are seeded in code.
+    run: seedTestOrg,
+  },
 ];
 
 export async function runMigrations(db: Database): Promise<void> {
@@ -345,6 +357,7 @@ export async function runMigrations(db: Database): Promise<void> {
   for (const migration of migrations) {
     if (applied.has(migration.id)) continue;
     db.run(migration.sql);
+    migration.run?.(db);
     db.run("INSERT INTO migrations (id) VALUES (?)", [migration.id]);
     console.log(`[db] migration ${migration.id} applied`);
     ran++;

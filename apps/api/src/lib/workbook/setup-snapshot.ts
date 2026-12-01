@@ -1,7 +1,13 @@
 // The current organisation + user data, in the workbook's terms (codes rather
 // than ids), for planning and exporting the country setup workbook.
+//
+// Test org units and their users (lib/test-org.ts) are left out: the workbook
+// never exports them and an import never archives, changes or disables them.
+// Their codes, emails and national ids are listed in `reserved` so a workbook
+// row can't claim them.
 
 import { query } from '../../db/database';
+import { TEST_REGION_IDS_SQL, TEST_DISTRICT_IDS_SQL, TEST_FACILITY_IDS_SQL, TEST_USER_IDS_SQL } from '../test-org';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -21,6 +27,10 @@ export interface SetupSnapshot {
   orgRoles: SnapEntity[];
   titles: SnapEntity[];
   users: SnapUser[];
+  reserved: {
+    regions: Set<string>; districts: Set<string>; facilities: Set<string>;
+    users: { email: string; nationalId: string; idType: string }[];
+  };
 }
 
 const up = (v: unknown) => (v === null || v === undefined ? '' : String(v).trim().toUpperCase());
@@ -47,9 +57,10 @@ const districtHistory = [
   childHistory('SELECT 1 FROM facilities x WHERE x.district_id = t.id'),
 ].join(' OR ');
 
-function entities(table: string, historySql: string): SnapEntity[] {
+function entities(table: string, historySql: string, testIdsSql?: string): SnapEntity[] {
+  const where = testIdsSql ? `WHERE t.id NOT IN (${testIdsSql})` : '';
   return query<{ id: number; code: string; name: string; archived_at: string | null; has_history: number }>(
-    `SELECT t.id, t.code, t.name, t.archived_at, (${historySql}) AS has_history FROM ${table} t ORDER BY t.code`,
+    `SELECT t.id, t.code, t.name, t.archived_at, (${historySql}) AS has_history FROM ${table} t ${where} ORDER BY t.code`,
   ).map((r) => ({
     id: r.id, code: up(r.code), name: txt(r.name), archived: r.archived_at !== null, hasHistory: Number(r.has_history) > 0,
   }));
@@ -63,7 +74,7 @@ function groupCodes(rows: { owner: number; code: string }[]): Map<number, string
 }
 
 export function loadSetupSnapshot(): SetupSnapshot {
-  const regions = entities('regions', regionHistory);
+  const regions = entities('regions', regionHistory, TEST_REGION_IDS_SQL);
   const departments = entities('departments', responseHistory('department_id'));
   const orgRoles = entities('org_roles', userHistory('org_role_id'));
   const titles = entities('user_titles', userHistory('title_id'));
@@ -73,7 +84,7 @@ export function loadSetupSnapshot(): SetupSnapshot {
       'SELECT d.id, r.code AS region_code FROM districts d LEFT JOIN regions r ON r.id = d.region_id',
     ).map((r) => [r.id, up(r.region_code)]),
   );
-  const districts = entities('districts', districtHistory)
+  const districts = entities('districts', districtHistory, TEST_DISTRICT_IDS_SQL)
     .map((e) => ({ ...e, regionCode: districtRegion.get(e.id) ?? '' }));
 
   const facilityInfo = new Map(
@@ -85,7 +96,7 @@ export function loadSetupSnapshot(): SetupSnapshot {
     `SELECT fd.facility_id AS owner, dp.code
      FROM facility_departments fd JOIN departments dp ON dp.id = fd.department_id`,
   ));
-  const facilities = entities('facilities', responseHistory('facility_id')).map((e) => ({
+  const facilities = entities('facilities', responseHistory('facility_id'), TEST_FACILITY_IDS_SQL).map((e) => ({
     ...e,
     facilityType: txt(facilityInfo.get(e.id)?.facility_type),
     districtCode: up(facilityInfo.get(e.id)?.district_code),
@@ -110,6 +121,7 @@ export function loadSetupSnapshot(): SetupSnapshot {
      LEFT JOIN departments d ON d.id = u.department_id
      LEFT JOIN org_roles   r ON r.id = u.org_role_id
      LEFT JOIN user_titles t ON t.id = u.title_id
+     WHERE u.id NOT IN (${TEST_USER_IDS_SQL})
      ORDER BY u.last_name, u.first_name, u.id`,
   ).map((u) => ({
     id: u.id,
@@ -129,5 +141,15 @@ export function loadSetupSnapshot(): SetupSnapshot {
     districtCodes: userDistricts.get(u.id) ?? [],
   }));
 
-  return { regions, districts, departments, facilities, orgRoles, titles, users };
+  const codes = (sql: string) => new Set(query<{ code: string }>(sql).map((r) => up(r.code)));
+  const reserved = {
+    regions: codes(`SELECT code FROM regions WHERE id IN (${TEST_REGION_IDS_SQL})`),
+    districts: codes(`SELECT code FROM districts WHERE id IN (${TEST_DISTRICT_IDS_SQL})`),
+    facilities: codes(`SELECT code FROM facilities WHERE id IN (${TEST_FACILITY_IDS_SQL})`),
+    users: query<{ email: string; national_id: string; id_type: string }>(
+      `SELECT email, national_id, id_type FROM users WHERE id IN (${TEST_USER_IDS_SQL})`,
+    ).map((u) => ({ email: txt(u.email), nationalId: txt(u.national_id), idType: txt(u.id_type) })),
+  };
+
+  return { regions, districts, departments, facilities, orgRoles, titles, users, reserved };
 }

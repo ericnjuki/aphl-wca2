@@ -11,8 +11,10 @@ import { resolveDistrict, backfillResponseDistrict, withRegions } from '../lib/o
 import { generateTempPassword, generateUsername } from '../lib/credentials';
 import setupRouter from './admin-setup';
 import reviewsRouter from './reviews';
+import testAssessmentsRouter from './admin-test-assessments';
 import { assertNoHistory, type HistoryTable } from '../lib/history';
 import { REGION, DISTRICT, COORDINATOR } from '../lib/org-labels';
+import { isTestDistrict, isTestFacility } from '../lib/test-org';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -224,6 +226,9 @@ facilitiesRouter.put('/:id', requireAdmin, (req: Request, res: Response, next: N
     const department_ids = body.department_ids;
     const district = resolveDistrict(body.district_id ?? existing.district_id);
     if (!district) return next(createError(`district_id is required and must reference an existing ${DISTRICT.lower}`, 400));
+    // Test and real units never mix (lib/test-org.ts): a facility can't cross between them.
+    if (district.id !== existing.district_id && isTestDistrict(district.id) !== isTestFacility(id))
+      return next(createError(`A facility can't be moved between a test ${REGION.lower} and a real one`, 400));
     try {
       execute(`UPDATE facilities SET code=?, name=?, facility_type=?, region_id=?, district_id=?, updated_at=datetime('now') WHERE id=?`,
         [code.toUpperCase(), name, facility_type ?? null, district.region_id, district.id, id]);
@@ -508,5 +513,6 @@ router.use('/user-titles', userTitlesRouter);
 router.use('/users',       usersRouter);
 router.use('/setup',       setupRouter);
 router.use('/reviews',     reviewsRouter);
+router.use('/test-assessments', testAssessmentsRouter);
 
 export default router;

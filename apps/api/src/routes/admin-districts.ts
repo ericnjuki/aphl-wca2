@@ -8,6 +8,7 @@ import { createError } from '../middleware/errorHandler';
 import { syncFacilitiesRegion } from '../lib/org';
 import { assertNoHistory } from '../lib/history';
 import { REGION, DISTRICT, COORDINATOR } from '../lib/org-labels';
+import { isTestRegion } from '../lib/test-org';
 
 interface DistrictRow extends Record<string, unknown> {
   id: number; code: string; name: string; region_id: number;
@@ -71,6 +72,9 @@ router.put('/:id', requireAdmin, (req: Request, res: Response, next: NextFunctio
     if (!code || !name) return next(createError('code and name are required', 400));
     const regionId = regionExists(body.region_id ?? existing.region_id);
     if (regionId === null) return next(createError(`region_id must reference an existing ${REGION.lower}`, 400));
+    // Test and real units never mix (lib/test-org.ts).
+    if (regionId !== existing.region_id && isTestRegion(regionId) !== isTestRegion(existing.region_id))
+      return next(createError(`A ${DISTRICT.lower} can't be moved between a test ${REGION.lower} and a real one`, 400));
     try {
       transaction(() => {
         execute(

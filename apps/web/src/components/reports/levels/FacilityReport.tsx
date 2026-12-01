@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { TestBadge } from '@/components/TestBadge';
 import { useCanOpenLevel } from '@/hooks/useCanOpenLevel';
 import { useFacilityReport } from '@/hooks/reports/useReportQueries';
 import { MaturityLegend } from '../MaturityLegend';
@@ -43,7 +44,10 @@ export function FacilityReport({ facilityId }: Props) {
       />
       <div className="rounded-sm border bg-background">
         <div className="flex items-center justify-between border-b px-3 py-2">
-          <h2 className="text-sm font-semibold">Departments at {data.facility.name}</h2>
+          <div className="flex items-center gap-2">
+            <h2 className="text-sm font-semibold">Departments at {data.facility.name}</h2>
+            {data.facility.is_test && <TestBadge />}
+          </div>
           <MaturityLegend />
         </div>
         <div id="report-bar-chart" className="p-3">

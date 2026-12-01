@@ -170,6 +170,7 @@ export function planUsersTab(
   const err = (row: number, column: string | null, message: string) => plan.errors.push({ row, column, message });
 
   const existing = new Map(snap.users.map((u) => [u.email.toLowerCase(), u]));
+  const reservedEmails = new Set(snap.reserved.users.map((u) => u.email.toLowerCase()));
   const firstRow = new Map<string, number>();
   const rows: WorkbookUser[] = [];
   const state = new Map<string, UserState>();
@@ -187,6 +188,7 @@ export function planUsersTab(
     const prev = existing.get(key);
     const { values, problems } = normalise(r.values, prev);
     const readerBad = parsed.badRows.has(r.row);
+    if (reservedEmails.has(key)) problems.push({ column: 'email', message: `email "${r.values.email}" belongs to a test user` });
     if (!problems.length && !readerBad) problems.push(...checkUser(values, org));
     for (const p of problems) err(r.row, p.column, p.message);
     rows.push({ row: r.row, key, values, prev, valid: problems.length === 0 && !readerBad });
@@ -199,6 +201,7 @@ export function planUsersTab(
   for (const u of snap.users) {
     if (!firstRow.has(u.email.toLowerCase())) holder.set(pair(u.nationalId, u.idType), `existing user ${u.email}`);
   }
+  for (const u of snap.reserved.users) holder.set(pair(u.nationalId, u.idType), 'a test user');
   for (const r of rows) {
     if (!r.valid) continue;
     const p = pair(r.values.national_id, r.values.id_type);

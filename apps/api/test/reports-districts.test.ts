@@ -42,7 +42,7 @@ describe('district reports', () => {
     const res = await request(app).get(`/reports/districts/${tmk}`).set(asUser(admin));
     expect(res.status).toBe(200);
     expect(res.body.level).toBe('district');
-    expect(res.body.district).toEqual({ id: tmk, name: 'Temeke', region_id: dsm, region_name: 'Dar es Salaam' });
+    expect(res.body.district).toEqual({ id: tmk, name: 'Temeke', region_id: dsm, region_name: 'Dar es Salaam', is_test: false });
     expect(res.body.items).toEqual([
       expect.objectContaining({ facility_id: fTmk, facility_name: 'Temeke Hospital', respondents: 2, avg_level: 3 }),
     ]);
@@ -59,7 +59,7 @@ describe('district reports', () => {
     const res = await request(app).get(`/reports/facilities/${fTmk}`).set(asUser(admin));
     expect(res.body.facility).toEqual({
       id: fTmk, name: 'Temeke Hospital', region_id: dsm, region_name: 'Dar es Salaam',
-      district_id: tmk, district_name: 'Temeke',
+      district_id: tmk, district_name: 'Temeke', is_test: false,
     });
   });
 
