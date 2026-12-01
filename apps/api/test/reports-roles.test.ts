@@ -9,7 +9,7 @@ import {
 const app = testApp();
 const status = async (path: string, userId: number) => (await request(app).get(path).set(asUser(userId))).status;
 
-// Access matrix per role × report level (plans/2026-11-12-role-model.md → Roles).
+// Access matrix per role × report level (plans/archive/2026-11-12-role-model.md → Roles).
 describe('report access per role', () => {
   let dsm: number, aru: number, tmk: number, ila: number, ard: number;
   let fTmk: number, fTmk2: number, fIla: number, fAru: number, dept: number, deptAru: number;

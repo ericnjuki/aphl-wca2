@@ -109,7 +109,7 @@ function checkUser(v: UserValues, org: OrgState): Problem[] {
     if (!ok) out.push({ column, message: refError(column, code, tab, org) });
   };
 
-  // Placement per role (plans/2026-11-12-role-model.md).
+  // Placement per role (plans/archive/2026-11-12-role-model.md).
   const role = v.system_role;
   const regions = splitList(v.region_codes);
   const districts = splitList(v.district_codes);

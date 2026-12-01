@@ -4,8 +4,6 @@
 
 ## Now
 
-- (2026-11-12) Role model rework: plan `plans/2026-11-12-role-model.md` (signed off, in progress).
-  Code, live pass and UI follow-ups done; remaining: deploy to UAT/prod (HANDOFF → Next).
 - (2026-11-12) Email for account-created / password-reset (no mail code exists yet). Separate plan after the
   role model. Open: which SMTP/provider (NPHL relay, M365, Brevo/SendGrid?) and whether to mail on create too.
 - (2026-12-01) Test org units (test county/sub-county/facility) so the flow can be tested on prod: left out

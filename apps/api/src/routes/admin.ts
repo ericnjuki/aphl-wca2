@@ -286,7 +286,7 @@ function sanitiseUser(u: UserRow & Record<string, unknown>) {
   return withRegions({ ...safe, id: u.id, is_first_login: Boolean(u.is_first_login), is_enabled: Boolean(u.is_enabled) });
 }
 
-// ── Placement per role (plans/2026-11-12-role-model.md) ───────────────────────
+// ── Placement per role (plans/archive/2026-11-12-role-model.md) ───────────────────────
 //   admin           optional facility placement (unchanged), no county/sub-county
 //   national        no placement at all
 //   county          exactly one region (user_regions), no facility placement

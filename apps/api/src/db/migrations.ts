@@ -309,7 +309,7 @@ const migrations: { id: number; sql: string }[] = [
   {
     id: 12,
     sql: `
-      -- Role model (plans/2026-11-12-role-model.md): sub-county coordinators are
+      -- Role model (plans/archive/2026-11-12-role-model.md): sub-county coordinators are
       -- scoped to one district. Mirrors user_regions (one row per county
       -- coordinator). Foreign keys are not enforced — the admin API keeps this
       -- table consistent.

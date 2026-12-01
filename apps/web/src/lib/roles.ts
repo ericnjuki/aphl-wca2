@@ -1,4 +1,4 @@
-// The role model (plans/2026-11-12-role-model.md). Mirrors apps/api/src/lib/roles.ts;
+// The role model (plans/archive/2026-11-12-role-model.md). Mirrors apps/api/src/lib/roles.ts;
 // the API enforces every rule, these only shape the UI.
 
 export const ROLES = ["admin", "national", "county", "subcounty", "facility_admin", "staff"] as const;

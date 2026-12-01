@@ -5,22 +5,19 @@ _Updated: 2026-12-01_
 
 ## Last session
 
-2026-12-01: moved this clone onto the rewritten GitHub history (Claude trailers stripped; local
-branches pushed; UAT and prod checkouts reset to the matching new commits, no rebuild). Assessed prod
-data for the role-model deploy: 1 admin, 1 staff, 1 monitor (kajiado@gmail.com, 1 county → becomes county
-coordinator), 3 approved + 1 in-progress staff assessments; nothing lost, staff lose area reports. Before that, 2026-11-13: role-model UI follow-ups (bf941da)
-and UAT deploy (branch `feat/role-model` checked out on UAT; labels in `.env`; migration 12 applied;
-volume backup `~/backups/wca2-api_data-pre-role-model-20261113-120500.tgz`). UAT had no `monitor` users.
+2026-12-01: moved this clone, GitHub and both servers onto the rewritten history (Claude trailers gone).
+Deployed the role model to prod (migration 12 applied; the one `monitor` user became county coordinator
+for Kajiado; County/Sub-county labels in `.env`; backup `~/backups/wca2-api_data-pre-role-model-20261201-065914.tgz`
+and `.env` copy beside it). Plan archived; `feat/role-model` merged into `main`, which UAT and prod now run.
+Decided: admins don't take assessments, no self-review (DECISIONS); testing on prod waits for test org units.
 
 ## In progress
 
-`plans/2026-11-12-role-model.md`: on UAT. Only the prod deploy remains (awaiting user's go-ahead).
+Nothing.
 
 ## Next
 
-1. With the user's go-ahead, deploy to prod the same way: back up the `api_data` volume, list
-   `monitor` users (they need a new role), check out `feat/role-model`, add the two `ORG_LEVEL*`
-   labels to `.env`, rebuild. Then mark the plan done and archive it.
+1. Plan the test org units (TODO.md → Now): get the approach approved, then a draft plan.
 2. Email plan (TODO.md).
 
 ## Gotchas

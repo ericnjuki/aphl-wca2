@@ -1,4 +1,4 @@
-// Access-control scoping for report endpoints (plans/2026-11-12-role-model.md).
+// Access-control scoping for report endpoints (plans/archive/2026-11-12-role-model.md).
 //
 // Policy:
 //   - admin          → unrestricted.

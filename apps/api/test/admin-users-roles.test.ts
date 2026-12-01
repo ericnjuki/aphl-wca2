@@ -15,7 +15,7 @@ const person = () => {
 };
 const roleOf = (id: number) => query<{ role: string }>('SELECT role FROM users WHERE id = ?', [id])[0].role;
 
-// Placement rules per role (plans/2026-11-12-role-model.md → Backend step 6).
+// Placement rules per role (plans/archive/2026-11-12-role-model.md → Backend step 6).
 describe('admin: users per role', () => {
   let admin: number, dsm: number, mwz: number, tmk: number, nya: number, fac: number;
 

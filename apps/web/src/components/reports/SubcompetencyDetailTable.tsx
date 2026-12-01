@@ -2,7 +2,7 @@ import { MATURITY } from '@/lib/reports/maturity';
 import type { MaturityLevel, SubcompetencyRow } from '@/types/reports';
 
 // One submission's answers per competency/subcompetency. Shared by the
-// individual report and the review detail (plans/2026-11-12-role-model.md).
+// individual report and the review detail (plans/archive/2026-11-12-role-model.md).
 
 export type SubcompetencyDetailRow = Pick<
   SubcompetencyRow,

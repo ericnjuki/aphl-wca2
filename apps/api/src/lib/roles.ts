@@ -1,4 +1,4 @@
-// The role model (plans/2026-11-12-role-model.md).
+// The role model (plans/archive/2026-11-12-role-model.md).
 //
 //   admin          all-powerful: users, setup, catalogue, any review, every report.
 //                  Does not take assessments.

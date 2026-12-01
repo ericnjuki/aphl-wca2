@@ -1,4 +1,4 @@
-// Review queue for completed submissions (plans/2026-11-12-role-model.md).
+// Review queue for completed submissions (plans/archive/2026-11-12-role-model.md).
 // Mounted under /admin/reviews.
 //
 // Who sees what (by the submitter's CURRENT facility):

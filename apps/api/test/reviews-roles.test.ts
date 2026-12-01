@@ -13,7 +13,7 @@ const submissionOf = (userId: number) =>
 const statusOf = (id: number) =>
   query<{ review_status: string }>('SELECT review_status FROM user_assessments WHERE id = ?', [id])[0].review_status;
 
-// Review scoping (plans/2026-11-12-role-model.md → Backend step 5).
+// Review scoping (plans/archive/2026-11-12-role-model.md → Backend step 5).
 describe('review queue per role', () => {
   let admin: number, sub: number, fadmin: number, fadmin2: number;
   let staffTmk: number, staffTmk2: number, staffIla: number;

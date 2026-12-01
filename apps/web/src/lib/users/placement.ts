@@ -1,4 +1,4 @@
-// Users form → admin API body, per the role model (plans/2026-11-12-role-model.md).
+// Users form → admin API body, per the role model (plans/archive/2026-11-12-role-model.md).
 // Mirrors validatePlacement in apps/api/src/routes/admin.ts:
 //   national               no placement
 //   county                 exactly one region (region_ids)
