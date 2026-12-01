@@ -1,16 +1,14 @@
 # Handoff
 
 <!-- Rules: ~/.claude/doc-system.md. Overwritten each session, never appended. ≤50 lines. -->
-_Updated: 2026-11-13_
+_Updated: 2026-12-01_
 
 ## Last session
 
-2026-11-13 (2nd): fixed the three role-model UI follow-ups (78f8a39): national query gated to the
-national level, 4xx not retried, "You don't have access" notice for forbidden report URLs and
-`/reviews`. Live-checked with Playwright as county/staff/national/admin; web tests 72/72.
-Deployed to UAT (branch `feat/role-model` pushed to fork; UAT checkout now on it; labels in `.env`;
-migration 12 applied; volume backup `~/backups/wca2-api_data-pre-role-model-20261113-120500.tgz`).
-UAT had no `monitor` users.
+2026-12-01: moved this clone onto the rewritten GitHub history (Claude trailers stripped; local
+branches now ahead-only of `fork`, pushed). Before that, 2026-11-13: role-model UI follow-ups (bf941da)
+and UAT deploy (branch `feat/role-model` checked out on UAT; labels in `.env`; migration 12 applied;
+volume backup `~/backups/wca2-api_data-pre-role-model-20261113-120500.tgz`). UAT had no `monitor` users.
 
 ## In progress
 
