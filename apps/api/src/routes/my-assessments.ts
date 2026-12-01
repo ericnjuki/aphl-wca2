@@ -1,11 +1,13 @@
 // Current user's own assessments — history + detail.
 // GET /api/v1/my-assessments              → list (in-progress + completed + abandoned)
 // GET /api/v1/my-assessments/:id          → detail (domain + per-competency + subcompetencies)
+// DELETE /api/v1/my-assessments/:id       → hard delete, test assessments only (lib/test-org.ts)
 
 import { Router, Request, Response, NextFunction } from 'express';
 import { query } from '../db/database';
 import { requireAuth, requirePasswordChanged } from '../middleware/auth';
 import { createError } from '../middleware/errorHandler';
+import { testAssessmentSql, isTestAssessment, deleteAssessment } from '../lib/test-org';
 
 const router = Router();
 router.use(requireAuth, requirePasswordChanged);
@@ -21,7 +23,10 @@ interface ListRow extends Record<string, unknown> {
   started_at: string;
   completed_at: string | null;
   updated_at: string;
+  is_test: number | boolean;
 }
+
+const withTestFlag = <T extends { is_test: number | boolean }>(r: T): T => ({ ...r, is_test: !!r.is_test });
 
 router.get('/', (req: Request, res: Response, next: NextFunction) => {
   try {
@@ -31,7 +36,8 @@ router.get('/', (req: Request, res: Response, next: NextFunction) => {
               ua.review_status, ua.started_at, ua.completed_at, ua.updated_at,
               (SELECT AVG(CASE WHEN r.response_level > 0 THEN r.response_level END)
                  FROM user_assessment_responses r
-                WHERE r.user_assessment_id = ua.id) AS avg_level
+                WHERE r.user_assessment_id = ua.id) AS avg_level,
+              ${testAssessmentSql('ua')} AS is_test
        FROM user_assessments ua
        WHERE ua.user_id = ?
        ORDER BY
@@ -39,7 +45,7 @@ router.get('/', (req: Request, res: Response, next: NextFunction) => {
          ua.updated_at DESC`,
       [userId],
     );
-    res.json({ assessments: rows });
+    res.json({ assessments: rows.map(withTestFlag) });
   } catch (err) { next(err); }
 });
 
@@ -52,7 +58,8 @@ router.get('/:id', (req: Request, res: Response, next: NextFunction) => {
               ua.review_status, ua.started_at, ua.completed_at, ua.updated_at,
               (SELECT AVG(CASE WHEN r.response_level > 0 THEN r.response_level END)
                  FROM user_assessment_responses r
-                WHERE r.user_assessment_id = ua.id) AS avg_level
+                WHERE r.user_assessment_id = ua.id) AS avg_level,
+              ${testAssessmentSql('ua')} AS is_test
        FROM user_assessments ua
        WHERE ua.id = ? AND ua.user_id = ?`,
       [id, userId],
@@ -73,7 +80,19 @@ router.get('/:id', (req: Request, res: Response, next: NextFunction) => {
       [id],
     );
 
-    res.json({ assessment: row, subcompetencies });
+    res.json({ assessment: withTestFlag(row), subcompetencies });
+  } catch (err) { next(err); }
+});
+
+// Only a test assessment can be deleted; anything else is "not found" so a
+// crafted request can't touch real data.
+router.delete('/:id', (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const id = Number(req.params.id);
+    const [row] = query('SELECT id FROM user_assessments WHERE id = ? AND user_id = ?', [id, req.session.userId!]);
+    if (!row || !isTestAssessment(id)) return next(createError('Assessment not found', 404));
+    deleteAssessment(id);
+    res.json({ message: 'Deleted' });
   } catch (err) { next(err); }
 });
 

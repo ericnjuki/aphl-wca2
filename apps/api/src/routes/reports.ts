@@ -517,10 +517,11 @@ router.get('/regions/:regionId', (req: Request, res: Response, next: NextFunctio
     const reason = denyReason(scope, { level: 'region', regionId });
     if (reason) return next(createError(reason, 403));
 
-    const [region] = query<{ id: number; name: string }>(
-      'SELECT id, name FROM regions WHERE id = ?', [regionId],
+    const [row] = query<{ id: number; name: string; is_test: number }>(
+      'SELECT id, name, is_test FROM regions WHERE id = ?', [regionId],
     );
-    if (!region) return next(createError(`${REGION.one} not found`, 404));
+    if (!row) return next(createError(`${REGION.one} not found`, 404));
+    const region = { ...row, is_test: !!row.is_test };
 
     const f = parseFilters(req, scope);
 
@@ -551,13 +552,14 @@ router.get('/districts/:districtId', (req: Request, res: Response, next: NextFun
     const reason = denyReason(scope, { level: 'district', districtId });
     if (reason) return next(createError(reason, 403));
 
-    const [district] = query<{ id: number; name: string; region_id: number; region_name: string | null }>(
-      `SELECT d.id, d.name, d.region_id, r.name AS region_name
+    const [districtRow] = query<{ id: number; name: string; region_id: number; region_name: string | null; is_test: number }>(
+      `SELECT d.id, d.name, d.region_id, r.name AS region_name, COALESCE(r.is_test, 0) AS is_test
        FROM districts d LEFT JOIN regions r ON r.id = d.region_id
        WHERE d.id = ?`,
       [districtId],
     );
-    if (!district) return next(createError(`${DISTRICT.one} not found`, 404));
+    if (!districtRow) return next(createError(`${DISTRICT.one} not found`, 404));
+    const district = { ...districtRow, is_test: !!districtRow.is_test };
 
     const f = parseFilters(req, scope);
 
@@ -583,18 +585,20 @@ router.get('/facilities/:facilityId', (req: Request, res: Response, next: NextFu
     const reason = denyReason(scope, { level: 'facility', facilityId });
     if (reason) return next(createError(reason, 403));
 
-    const [facility] = query<{
+    const [facilityRow] = query<{
       id: number; name: string; region_id: number | null; region_name: string | null;
-      district_id: number | null; district_name: string | null;
+      district_id: number | null; district_name: string | null; is_test: number;
     }>(
-      `SELECT fa.id, fa.name, fa.region_id, r.name AS region_name, fa.district_id, d.name AS district_name
+      `SELECT fa.id, fa.name, fa.region_id, r.name AS region_name, fa.district_id, d.name AS district_name,
+              COALESCE(r.is_test, 0) AS is_test
        FROM facilities fa
        LEFT JOIN regions r   ON r.id = fa.region_id
        LEFT JOIN districts d ON d.id = fa.district_id
        WHERE fa.id = ?`,
       [facilityId],
     );
-    if (!facility) return next(createError('Facility not found', 404));
+    if (!facilityRow) return next(createError('Facility not found', 404));
+    const facility = { ...facilityRow, is_test: !!facilityRow.is_test };
 
     const f = parseFilters(req, scope);
 

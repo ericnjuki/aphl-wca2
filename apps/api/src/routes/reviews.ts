@@ -7,6 +7,7 @@
 //   facility_admin submissions from its own facility
 // Nobody may approve or reject their own submission (403). A submission
 // outside the caller's scope is reported as not found (404) so ids don't leak.
+// Admins may hard-delete a test submission (lib/test-org.ts); real ones 404.
 
 import { Router, Request, Response, NextFunction } from 'express';
 import { SqlValue } from 'sql.js';
@@ -15,6 +16,7 @@ import { requireRole } from '../middleware/auth';
 import { createError } from '../middleware/errorHandler';
 import { getScope } from '../lib/report-scope';
 import { REVIEWER_ROLES } from '../lib/roles';
+import { testAssessmentSql, isTestAssessment, deleteAssessment } from '../lib/test-org';
 
 const router = Router();
 router.use(requireRole(...REVIEWER_ROLES));
@@ -30,6 +32,7 @@ interface ReviewListRow extends Record<string, unknown> {
   avg_level: number | null;
   completed_at: string | null;
   review_status: 'pending' | 'approved' | 'rejected';
+  is_test: number | boolean;
 }
 
 const FROM = `
@@ -89,7 +92,7 @@ router.get('/', (req: Request, res: Response, next: NextFunction) => {
               (u.first_name || ' ' || u.last_name) AS full_name,
               f.name AS facility_name, d.name AS department_name,
               ua.domain_code, ua.domain_name, ua.completed_at, ua.review_status,
-              ${AVG_LEVEL}
+              ${AVG_LEVEL}, ${testAssessmentSql('ua')} AS is_test
        ${FROM}
        WHERE ${whereParts.join(' AND ')}
        ORDER BY ua.completed_at DESC
@@ -97,7 +100,7 @@ router.get('/', (req: Request, res: Response, next: NextFunction) => {
       [...params, limit, offset],
     );
 
-    res.json({ reviews: rows });
+    res.json({ reviews: rows.map((r) => ({ ...r, is_test: !!r.is_test })) });
   } catch (err) { next(err); }
 });
 
@@ -113,11 +116,12 @@ router.get('/:id', (req: Request, res: Response, next: NextFunction) => {
               ua.review_status, ua.review_notes, ua.reviewed_at, ua.started_at, ua.completed_at, ua.updated_at,
               (u.first_name || ' ' || u.last_name) AS full_name,
               f.name AS facility_name, d.name AS department_name,
-              ${AVG_LEVEL}
+              ${AVG_LEVEL}, ${testAssessmentSql('ua')} AS is_test
        ${FROM}
        WHERE ua.id = ?`,
       [id],
     );
+    assessment.is_test = !!assessment.is_test;
     const subcompetencies = query(
       `SELECT uar.domain_code, uar.competency_value, uar.subcompetency_value,
               uar.response_level, uar.response_text,
@@ -160,5 +164,14 @@ function decide(status: 'approved' | 'rejected') {
 
 router.post('/:id/approve', decide('approved'));
 router.post('/:id/reject', decide('rejected'));
+
+router.delete('/:id', requireRole('admin'), (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const id = Number(req.params.id);
+    if (!findInScope(req.session.userId!, id) || !isTestAssessment(id)) return next(createError('Submission not found', 404));
+    deleteAssessment(id);
+    res.json({ message: 'Deleted' });
+  } catch (err) { next(err); }
+});
 
 export default router;

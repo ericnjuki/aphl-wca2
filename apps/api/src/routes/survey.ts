@@ -8,6 +8,7 @@ import {
   DomainRef,
 } from '../lib/survey-responses';
 import { getOrgContext } from '../lib/org';
+import { userInTestFacility } from '../lib/test-org';
 
 interface SessionRow extends Record<string, unknown> {
   id: number;
@@ -123,6 +124,52 @@ router.put('/sessions/:id', requireAssessmentTaker, (req: Request, res: Response
     );
 
     res.json({ message: 'Saved' });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// ── POST /survey/sessions/:id/autofill ───────────────────────────────────────
+// Test org units only (plans/2026-12-01-test-org-units.md): answer every item
+// of the domain at a random level (about 1 in 10 N/A) and save it as the draft,
+// so the full flow can be exercised without clicking through every question.
+// Keys match extractResponses (lib/survey-responses.ts).
+const AUTOFILL_LEVELS = ['beginner', 'competent', 'proficient', 'expert'] as const;
+
+router.post('/sessions/:id/autofill', requireAssessmentTaker, (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const sessionId = Number(req.params.id);
+    const userId = req.session.userId!;
+    if (!userInTestFacility(userId)) {
+      return next(createError('One-click fill is only available in a test facility', 403));
+    }
+    const [existing] = query<SessionRow>(
+      `SELECT id, domain_code FROM user_assessments WHERE id = ? AND user_id = ? AND status = 'in_progress'`,
+      [sessionId, userId],
+    );
+    if (!existing) return next(createError('Session not found or already completed', 404));
+
+    const [domain] = query<DomainRef & Record<string, unknown>>(
+      'SELECT id, code, version FROM assessment_domains WHERE code = ? COLLATE NOCASE',
+      [existing.domain_code],
+    );
+    if (!domain) return next(createError('Domain not found', 404));
+    const items = query<{ competency_value: string; subcompetency_value: string }>(
+      'SELECT competency_value, subcompetency_value FROM assessment_items WHERE domain_id = ?',
+      [domain.id],
+    );
+
+    const data: Record<string, string> = {};
+    for (const item of items) {
+      data[`${domain.code}-${domain.version}-${item.competency_value}-${item.subcompetency_value}`] =
+        Math.random() < 0.1 ? 'na' : AUTOFILL_LEVELS[Math.floor(Math.random() * AUTOFILL_LEVELS.length)];
+    }
+    const surveyData = JSON.stringify(data);
+    execute(
+      `UPDATE user_assessments SET survey_data = ?, updated_at = datetime('now') WHERE id = ?`,
+      [surveyData, sessionId],
+    );
+    res.json({ survey_data: surveyData });
   } catch (err) {
     next(err);
   }

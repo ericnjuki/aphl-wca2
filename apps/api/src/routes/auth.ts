@@ -5,6 +5,7 @@ import { requireAuth } from '../middleware/auth';
 import { strictLimiter } from '../middleware/rateLimiter';
 import { createError } from '../middleware/errorHandler';
 import { withRegions } from '../lib/org';
+import { userInTestFacility } from '../lib/test-org';
 
 interface UserRow extends Record<string, unknown> {
   id: number;
@@ -27,6 +28,8 @@ function sanitiseUser(user: UserRow) {
     ...safe,
     is_first_login: Boolean(user.is_first_login),
     is_enabled: Boolean(user.is_enabled),
+    // Drives the test-only UI (one-click fill); the API enforces it separately.
+    in_test_org: userInTestFacility(user.id),
   });
 }
 

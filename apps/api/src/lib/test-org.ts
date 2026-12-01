@@ -9,7 +9,7 @@
 // never mix.
 
 import { Database } from 'sql.js';
-import { query } from '../db/database';
+import { query, execute, transaction } from '../db/database';
 import { REGION, DISTRICT } from './org-labels';
 
 const firstFree = (db: Database, table: string, base: string): string => {
@@ -75,20 +75,25 @@ export const userInTestFacility = (userId: number): boolean =>
   exists(`SELECT 1 FROM users WHERE id = ? AND facility_id IN (${TEST_FACILITY_IDS_SQL})`, [userId]);
 
 /**
- * A test assessment may be hard-deleted. It is one when it has response rows
- * and every one was snapshotted in a test county, or (not submitted, or no rows
- * written) when its owner currently sits in a test facility.
+ * SQL expression (1/0) over a `user_assessments` alias: a test assessment may be
+ * hard-deleted. It is one when it has response rows and every one was
+ * snapshotted in a test county, or (not submitted, or no rows written) when its
+ * owner currently sits in a test facility.
  */
-export function isTestAssessment(userAssessmentId: number): boolean {
-  const [row] = query<{ user_id: number; total: number; test: number }>(
-    `SELECT ua.user_id,
-            (SELECT COUNT(*) FROM user_assessment_responses r WHERE r.user_assessment_id = ua.id) AS total,
-            (SELECT COUNT(*) FROM user_assessment_responses r WHERE r.user_assessment_id = ua.id
-               AND r.region_id IN (${TEST_REGION_IDS_SQL})) AS test
-     FROM user_assessments ua WHERE ua.id = ?`,
-    [userAssessmentId],
-  );
-  if (!row) return false;
-  const total = Number(row.total);
-  return total > 0 ? Number(row.test) === total : userInTestFacility(row.user_id);
+export const testAssessmentSql = (ua: string): string => `
+  CASE WHEN EXISTS (SELECT 1 FROM user_assessment_responses r WHERE r.user_assessment_id = ${ua}.id)
+    THEN NOT EXISTS (SELECT 1 FROM user_assessment_responses r WHERE r.user_assessment_id = ${ua}.id
+                       AND NOT COALESCE(r.region_id IN (${TEST_REGION_IDS_SQL}), 0))
+    ELSE ${ua}.user_id IN (SELECT id FROM users WHERE facility_id IN (${TEST_FACILITY_IDS_SQL}))
+  END`;
+
+export const isTestAssessment = (userAssessmentId: number): boolean =>
+  exists(`SELECT 1 FROM user_assessments ua WHERE ua.id = ? AND ${testAssessmentSql('ua')}`, [userAssessmentId]);
+
+/** Hard-delete an assessment and its response rows. Callers check isTestAssessment first. */
+export function deleteAssessment(userAssessmentId: number): void {
+  transaction(() => {
+    execute('DELETE FROM user_assessment_responses WHERE user_assessment_id = ?', [userAssessmentId]);
+    execute('DELETE FROM user_assessments WHERE id = ?', [userAssessmentId]);
+  });
 }
