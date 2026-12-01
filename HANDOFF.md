@@ -16,10 +16,13 @@ volume backup `~/backups/wca2-api_data-pre-role-model-20261113-120500.tgz`). UAT
 
 ## Next
 
-1. With the user's go-ahead, deploy to prod the same way: back up the `api_data` volume, list
+1. With the user's go-ahead, move UAT and prod checkouts onto the rewritten history (both still on the
+   old one; a `git pull` there would merge it back in). `git fetch` then `git reset --hard`: UAT 8bea021 →
+   `9d50edc`, prod f7580df → `4f0fd59` (identical files, so no rebuild). Then `../.claude/trailer-strip/README.md` step 3.
+2. With the user's go-ahead, deploy to prod the same way: back up the `api_data` volume, list
    `monitor` users (they need a new role), check out `feat/role-model`, add the two `ORG_LEVEL*`
    labels to `.env`, rebuild. Then mark the plan done and archive it.
-2. Email plan (TODO.md).
+3. Email plan (TODO.md).
 
 ## Gotchas
 
