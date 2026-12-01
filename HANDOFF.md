@@ -7,7 +7,8 @@ _Updated: 2026-12-01_
 
 2026-12-01 (6th): test org units checked on UAT (API check, all passed; temp users removed), merged to `main`
 (`1df4291`) and deployed to prod (migration 13 applied; backup `~/backups/wca2-*-pre-test-org-units-20261201-133402`).
-Prod check skipped by the user. UAT is back on `main`; plan archived.
+Prod check skipped by the user. UAT is back on `main`; plan archived. Added prod test user `test.staff`
+(staff, Test Facility, id 4; inserted via sqlite with the API stopped, backup `pre-test-user-20261201-134100`).
 
 ## In progress
 
@@ -15,7 +16,7 @@ Nothing.
 
 ## Next
 
-1. Pick the next item from `TODO.md ## Now` with the user (test users on prod, the two survey bugs, or email).
+1. Pick the next item from `TODO.md ## Now` with the user (the two survey bugs, or email).
 
 ## Gotchas
 

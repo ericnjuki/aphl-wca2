@@ -6,8 +6,6 @@
 
 - (2026-11-12) Email for account-created / password-reset (no mail code exists yet). Separate plan after the
   role model. Open: which SMTP/provider (NPHL relay, M365, Brevo/SendGrid?) and whether to mail on create too.
-- (2026-12-01) Create test users on prod (one per role, placed in the test county/sub-county/facility) so the
-  flow can be tested there. Needs the user's go-ahead; skipped at the 2026-12-01 prod deploy.
 
 - (2026-12-01) Bug (since initial commit): survey toolbar Clear/Save are always disabled: the effect in
   `SurveyPage.tsx` resets `isSurveying` when `currentPageNo === 0`, which is the first question page (start page).
