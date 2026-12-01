@@ -5,30 +5,30 @@ _Updated: 2026-12-01_
 
 ## Last session
 
-2026-12-01: test org units approach approved (random-spread autofill; UAT and prod) and the plan
-signed off; implementation started on branch `feat/test-org-units` (stopped at the context limit).
+2026-12-01 (2nd): finished the test-org-units backend on `feat/test-org-units` (stopped at the context
+limit before writing new tests). API tsc clean; existing suite 256/256 green.
 
 ## In progress
 
-`plans/2026-12-01-test-org-units.md` (in-progress), branch `feat/test-org-units` (WIP commit, not merged).
-Done: migration 13 (`regions.is_test` + `run: seedTestOrg` hook in `db/migrations.ts`),
-`apps/api/src/lib/test-org.ts` (seed, SQL fragments, `isTest*`, `userInTestFacility`, `isTestAssessment`),
-national report exclusion + admin-only `test: true` rows (`routes/reports.ts`). tsc clean; migration +
-reports-roles tests pass. No new tests written yet.
-Stopped before: `is_test` on the region/district/facility report payloads (for the "Test" badge).
+`plans/2026-12-01-test-org-units.md` (in-progress), branch `feat/test-org-units` (pushed, not merged).
+Backend done: report payloads carry `is_test` (region/district/facility); crossing guards (400) in
+`routes/admin.ts` facility PUT and `routes/admin-districts.ts` PUT; `testAssessmentSql(alias)` +
+`deleteAssessment` in `lib/test-org.ts`; `DELETE /my-assessments/:id` (owner) and
+`DELETE /admin/reviews/:id` (admin), both 404 unless test; `is_test` on my-assessments + reviews
+list/detail rows; `POST /survey/sessions/:id/autofill` (403 outside a test facility); `in_test_org` on
+the user payload (`sanitiseUser`, so login + `/auth/me`); workbook snapshot excludes test units/users
+and lists them in `snap.reserved` (codes/emails/national ids rejected on import).
+Stopped before: new tests (none written yet).
 
 ## Next
 
-1. Finish the backend per the plan: report payload `is_test`; crossing guards in `routes/admin.ts`
-   (facility PUT/POST district change) and `routes/admin-districts.ts` (region change); delete
-   endpoint(s) using `isTestAssessment` (hard delete ua + uar, 404 otherwise); `POST /survey/sessions/:id/autofill`
-   (keys = `${domain.code}-${domain.version}-${competency}-${subcompetency}`, see `lib/survey-responses.ts`);
-   `in_test_org` on the `/auth/me` user payload; workbook export/import exclusion (use `TEST_*_SQL`
-   fragments; import disables users missing from the Users tab, so test users must be excluded from the snapshot).
-2. Tests (plan → Tests). Note `test/helpers.ts` `resetDb()` wipes the seeded test units: add a helper
-   that creates an `is_test` region.
-3. Web: "Test" badges, Delete button + confirm (My Assessments), "Fill all (test)" on SurveyPage.
-4. Full test run, web tsc vs baseline, report done, then ask before the live test pass.
+1. Tests (`apps/api/test/test-org.test.ts`), per plan → Tests. Add `{ isTest }` to `createRegion` in
+   `test/helpers.ts` (`resetDb()` wipes the seeded units). Autofill needs a domain + items: see the
+   fixture in `test/catalogue-import.test.ts:33`. Reviews are mounted at `/admin/reviews` in `testApp`.
+2. Web: "Test" badges (national rows `test: true`, report headers `is_test`), Delete button + confirm
+   on My Assessments and the admin review views (`is_test`), "Fill all (test)" on SurveyPage when
+   `user.in_test_org` (load the returned `survey_data` into the SurveyJS model).
+3. Full test run, web tsc vs baseline, report done, then ask before the live test pass.
 
 ## Gotchas
 
