@@ -442,7 +442,9 @@ function SurveyPage() {
         <div className="flex">
           {inTestOrg && (
             <Button
-              disabled={!isSurveying || !session || isFilling}
+              // Gated on the active session, not isSurveying: the page-0 effect
+              // above clears isSurveying as soon as the survey starts.
+              disabled={session?.status !== "in_progress" || isFilling}
               onClick={handleAutofill}
               variant="outline"
               size="sm"
