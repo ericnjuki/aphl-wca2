@@ -32,8 +32,8 @@ Backend + API tests done. Web: files surveyed, nothing edited yet (stopped at th
    - `SurveyPage.tsx` (562 lines; model built ~l.195, resume restore ~l.311, buttons ~l.423-493):
      "Fill all (test)" button when `user.in_test_org` and a session is active → `POST
      /survey/sessions/:id/autofill`, then `survey.data = JSON.parse(survey_data)`, `setCanSave(true)`.
-0. First: get the user's answer on the admin bulk-delete placement (plan → "Admin bulk delete"),
-   then build it with step 1.
+0. Admin bulk delete: approved as a separate admin-only page (plan → "Admin bulk delete"). Build API
+   (+ tests) and page with step 1.
 2. Web tsc vs baseline, report done, then ask before the live test pass.
 
 ## Gotchas
