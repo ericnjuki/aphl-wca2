@@ -5,30 +5,22 @@ _Updated: 2026-12-01_
 
 ## Last session
 
-2026-12-01 (2nd): finished the test-org-units backend on `feat/test-org-units` (stopped at the context
-limit before writing new tests). API tsc clean; existing suite 256/256 green.
+2026-12-01 (3rd): wrote the test-org API tests (`apps/api/test/test-org.test.ts`, 21 tests; `createRegion`
+takes `{ isTest }`). Full API suite 277/277 green, API tsc clean.
 
 ## In progress
 
 `plans/2026-12-01-test-org-units.md` (in-progress), branch `feat/test-org-units` (pushed, not merged).
-Backend done: report payloads carry `is_test` (region/district/facility); crossing guards (400) in
-`routes/admin.ts` facility PUT and `routes/admin-districts.ts` PUT; `testAssessmentSql(alias)` +
-`deleteAssessment` in `lib/test-org.ts`; `DELETE /my-assessments/:id` (owner) and
-`DELETE /admin/reviews/:id` (admin), both 404 unless test; `is_test` on my-assessments + reviews
-list/detail rows; `POST /survey/sessions/:id/autofill` (403 outside a test facility); `in_test_org` on
-the user payload (`sanitiseUser`, so login + `/auth/me`); workbook snapshot excludes test units/users
-and lists them in `snap.reserved` (codes/emails/national ids rejected on import).
-Stopped before: new tests (none written yet).
+Backend + tests done (see the plan for the API surface). Stopped before: web UI.
 
 ## Next
 
-1. Tests (`apps/api/test/test-org.test.ts`), per plan → Tests. Add `{ isTest }` to `createRegion` in
-   `test/helpers.ts` (`resetDb()` wipes the seeded units). Autofill needs a domain + items: see the
-   fixture in `test/catalogue-import.test.ts:33`. Reviews are mounted at `/admin/reviews` in `testApp`.
-2. Web: "Test" badges (national rows `test: true`, report headers `is_test`), Delete button + confirm
-   on My Assessments and the admin review views (`is_test`), "Fill all (test)" on SurveyPage when
-   `user.in_test_org` (load the returned `survey_data` into the SurveyJS model).
-3. Full test run, web tsc vs baseline, report done, then ask before the live test pass.
+1. Web: "Test" badges (national rows `test: true`, report headers `region/district/facility.is_test`),
+   Delete button + confirm on My Assessments (`DELETE /my-assessments/:id`) and the admin review views
+   (`DELETE /admin/reviews/:id`), both when `is_test`; "Fill all (test)" on SurveyPage when
+   `user.in_test_org` (`POST /survey/sessions/:id/autofill`, load the returned `survey_data` into the
+   SurveyJS model).
+2. Web tsc vs baseline, report done, then ask before the live test pass.
 
 ## Gotchas
 

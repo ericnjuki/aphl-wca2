@@ -52,8 +52,8 @@ export const asUser = (id: number) => ({ 'x-test-user': String(id) });
 
 let seq = 0;
 
-export function createRegion(code: string, name: string): number {
-  execute('INSERT INTO regions (code, name) VALUES (?, ?)', [code, name]);
+export function createRegion(code: string, name: string, opts: { isTest?: boolean } = {}): number {
+  execute('INSERT INTO regions (code, name, is_test) VALUES (?, ?, ?)', [code, name, opts.isTest ? 1 : 0]);
   const [row] = query<{ id: number }>('SELECT id FROM regions WHERE code = ? COLLATE NOCASE', [code]);
   return row?.id ?? 0;
 }
