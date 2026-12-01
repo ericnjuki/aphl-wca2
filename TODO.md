@@ -8,6 +8,9 @@
   Code, live pass and UI follow-ups done; remaining: deploy to UAT/prod (HANDOFF → Next).
 - (2026-11-12) Email for account-created / password-reset (no mail code exists yet). Separate plan after the
   role model. Open: which SMTP/provider (NPHL relay, M365, Brevo/SendGrid?) and whether to mail on create too.
+- (2026-12-01) Test org units (test county/sub-county/facility) so the flow can be tested on prod: left out
+  of all reports, test assessments deletable, one-click passthrough fill allowed only there (API-enforced,
+  like lsa-tool's Test Facility). Needs its own plan; until then, test on UAT only.
 
 ## Later
 
