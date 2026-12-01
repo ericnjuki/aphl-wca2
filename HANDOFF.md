@@ -11,15 +11,27 @@ takes `{ isTest }`). Full API suite 277/277 green, API tsc clean.
 ## In progress
 
 `plans/2026-12-01-test-org-units.md` (in-progress), branch `feat/test-org-units` (pushed, not merged).
-Backend + tests done (see the plan for the API surface). Stopped before: web UI.
+Backend + API tests done. Web: files surveyed, nothing edited yet (stopped at the context limit).
 
 ## Next
 
-1. Web: "Test" badges (national rows `test: true`, report headers `region/district/facility.is_test`),
-   Delete button + confirm on My Assessments (`DELETE /my-assessments/:id`) and the admin review views
-   (`DELETE /admin/reviews/:id`), both when `is_test`; "Fill all (test)" on SurveyPage when
-   `user.in_test_org` (`POST /survey/sessions/:id/autofill`, load the returned `survey_data` into the
-   SurveyJS model).
+1. Web, decided layout (shadcn, match existing):
+   - `types/reports.ts`: `test?: boolean` on `NationalItem`; `is_test: boolean` on the region/district/
+     facility objects. `AuthUser.in_test_org: boolean` (`store/auth.ts`).
+   - `NationalReport.tsx`: filter `test` rows out of the chart/table/coverage; for admins render them in
+     a separate `MaturityBreakdownTable` below ("Test {region.many}, left out of the figures above",
+     row click opens the region). Empty state only if no real respondents and no test respondents.
+   - Small `TestBadge` (outline amber Badge like MyAssessmentsPage `statusBadge`) next to the `<h2>` in
+     `RegionReport`/`DistrictReport`/`FacilityReport` when `is_test`.
+   - `MyAssessmentsPage.tsx`: `is_test` on `MyAssessment`; TestBadge + "Delete" button in the actions
+     cell, AlertDialog confirm (pattern: `components/setup/DistrictsTab.tsx:220`), `api.delete`, toast,
+     invalidate `my-assessments`, `admin/reviews`, `reports`.
+   - `ReviewsPage.tsx` (pending only): `is_test` on `ReviewRow`; TestBadge; admin-only Delete in the
+     sheet footer with the same confirm. Approved test submissions: owner deletes them from My
+     Assessments (the individual report lists no assessment ids, so no admin button there).
+   - `SurveyPage.tsx` (562 lines; model built ~l.195, resume restore ~l.311, buttons ~l.423-493):
+     "Fill all (test)" button when `user.in_test_org` and a session is active → `POST
+     /survey/sessions/:id/autofill`, then `survey.data = JSON.parse(survey_data)`, `setCanSave(true)`.
 2. Web tsc vs baseline, report done, then ask before the live test pass.
 
 ## Gotchas
