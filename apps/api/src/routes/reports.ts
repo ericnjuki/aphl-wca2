@@ -21,6 +21,7 @@ import { requireAuth, requirePasswordChanged } from '../middleware/auth';
 import { createError } from '../middleware/errorHandler';
 import { getScope, denyReason, isSummaryOnly, Scope } from '../lib/report-scope';
 import { REGION, DISTRICT } from '../lib/org-labels';
+import { TEST_REGION_IDS_SQL } from '../lib/test-org';
 
 const router = Router();
 router.use(requireAuth, requirePasswordChanged);
@@ -453,6 +454,11 @@ function hiddenMeta(f: CommonFilters) {
 }
 
 // ── GET /reports/national ──────────────────────────────────────────────────
+// Test counties (lib/test-org.ts) are left out of every figure. Admins get them
+// back as extra rows flagged `test: true`, outside the totals, so they can open
+// a test county's own report.
+const NOT_TEST_REGION: Placement = { sql: `NOT COALESCE(uar.region_id IN (${TEST_REGION_IDS_SQL}), 0)`, params: [] };
+
 router.get('/national', (req: Request, res: Response, next: NextFunction) => {
   try {
     const scope = getScope(req.session.userId!);
@@ -462,21 +468,24 @@ router.get('/national', (req: Request, res: Response, next: NextFunction) => {
     const f = parseFilters(req, scope);
     const on = uarOnFilters(f);
 
-    const rows = withArchived(query(
+    const regionRows = (isTest: 0 | 1) => withArchived(query(
       `SELECT r.id AS region_id, r.name AS region_name, r.archived_at, ${COUNTS_SELECT}
        FROM regions r
        LEFT JOIN user_assessment_responses uar ON uar.region_id = r.id${on.sql}
+       WHERE r.is_test = ?
        GROUP BY r.id, r.name, r.archived_at
        ORDER BY r.name`,
-      on.params,
+      [...on.params, isTest],
     ));
+    const rows = regionRows(0);
 
-    const w = responseWhere(f);
+    const w = responseWhere(f, NOT_TEST_REGION);
     // At national level, "unassigned" = no region_id → not in any regional bucket.
     const counts = respondentCounts(w.sql, w.params, f, 'region_id');
 
     if (!isSummaryOnly(scope)) {
-      return res.json({ level: 'national', items: rows, meta: meta(f, counts.total, counts.unassigned, viewAvg(scope, counts)) });
+      const testRows = regionRows(1).map((r) => ({ ...r, test: true }));
+      return res.json({ level: 'national', items: [...rows, ...testRows], meta: meta(f, counts.total, counts.unassigned, viewAvg(scope, counts)) });
     }
 
     // Summary-only: respondents in no region row (no region, or a region that
@@ -484,7 +493,7 @@ router.get('/national', (req: Request, res: Response, next: NextFunction) => {
     // small/complementary decisions so `national total - visible rows` can't
     // expose a 1-2 person row; it is never added to items.
     const remainderCond: Placement = {
-      sql: `NOT COALESCE(uar.region_id IN (${rows.map(() => '?').join(',') || 'NULL'}), 0)`,
+      sql: `${NOT_TEST_REGION.sql} AND NOT COALESCE(uar.region_id IN (${rows.map(() => '?').join(',') || 'NULL'}), 0)`,
       params: rows.map((r) => Number(r.region_id)),
     };
     const rw = responseWhere(f, remainderCond);
