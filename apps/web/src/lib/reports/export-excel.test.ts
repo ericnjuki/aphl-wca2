@@ -1,7 +1,9 @@
 import { describe, it, expect } from "vitest";
 import * as XLSX from "xlsx";
 import { buildWorkbook } from "./export-excel";
-import type { DistrictReportResponse, RegionReportResponse, MaturityCounts, ReportMeta } from "@/types/reports";
+import type {
+  DistrictReportResponse, NationalReportResponse, RegionReportResponse, MaturityCounts, ReportMeta,
+} from "@/types/reports";
 
 const counts: MaturityCounts = {
   respondents: 2, total_responses: 4, avg_level: 3,
@@ -14,6 +16,21 @@ const meta: ReportMeta = {
 
 const breakdown = (wb: XLSX.WorkBook) => XLSX.utils.sheet_to_json<Record<string, unknown>>(wb.Sheets["Breakdown"]);
 const summary = (wb: XLSX.WorkBook) => XLSX.utils.sheet_to_json<{ Field: string; Value: unknown }>(wb.Sheets["Summary"]);
+
+describe("buildWorkbook — national", () => {
+  it("leaves test counties out of the breakdown", () => {
+    const r: NationalReportResponse = {
+      level: "national",
+      items: [
+        { region_id: 1, region_name: "Dar es Salaam", ...counts },
+        { region_id: 9, region_name: "Test County", test: true, ...counts },
+      ],
+      meta,
+    };
+    const rows = breakdown(buildWorkbook(r));
+    expect(rows.map((row) => Object.values(row)[0])).toEqual(["Dar es Salaam"]);
+  });
+});
 
 describe("buildWorkbook — districts", () => {
   it("region report breaks down by district", () => {

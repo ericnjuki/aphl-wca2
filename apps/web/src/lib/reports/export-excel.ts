@@ -39,7 +39,8 @@ function countColumns(i: MaturityCounts): Record<string, unknown> {
 function breakdownRows(r: AnyReport): Record<string, unknown>[] {
   switch (r.level) {
     case 'national':
-      return r.items.map((i) => ({
+      // Test counties (admins only) sit outside every total: not exported.
+      return r.items.filter((i) => !i.test).map((i) => ({
         Region: archivedLabel(i.region_name, i.archived),
         ...countColumns(i),
       }));
