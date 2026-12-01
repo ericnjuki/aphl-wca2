@@ -27,7 +27,7 @@ interface Props {
 }
 
 /**
- * Confirm and hard-delete one test assessment (plans/2026-12-01-test-org-units.md).
+ * Confirm and hard-delete one test assessment (plans/archive/2026-12-01-test-org-units.md).
  * The API refuses (404) anything that isn't a test assessment.
  */
 export function DeleteTestAssessmentDialog({ url, onClose, onDeleted }: Props) {

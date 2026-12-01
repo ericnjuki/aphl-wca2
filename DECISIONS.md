@@ -35,6 +35,13 @@ Durable business rules and architecture/design decisions. Detail lives in `docs/
   (`requireAssessmentTaker`), and the API rejects self-review with 403 (`routes/reviews.ts`), for
   admins too. Testing the flow, prod included, goes through test org units and test users with
   ordinary roles, never through role exceptions coded in for admins (user, 2026-12-01).
+- (2026-12-01) **Test org units are a sandbox county, and every test rule is API-enforced.** A county with
+  `regions.is_test = 1` (seeded once by migration 13: TEST / TEST-SC / TEST-FAC) makes everything under it
+  test. The flag is never writable, and units can't move between test and real. Test data is left out of
+  the national report (admins get it back only as a flagged row outside the totals) and out of the setup
+  workbook. Only test assessments can be hard-deleted, and one-click fill works only in a test facility,
+  so the full flow can be exercised on prod without touching real figures. Detail:
+  `plans/archive/2026-12-01-test-org-units.md`.
 - (2026-11-13) **React Query never retries a 4xx, and query functions use `unwrap()`
   (`apps/web/src/lib/api.ts`) so their errors keep the HTTP status.** A 403/404 won't change on
   retry, and three backed-off retries left the page on a skeleton for seconds. The status lets a page

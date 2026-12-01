@@ -1,4 +1,4 @@
-// Test org units (plans/2026-12-01-test-org-units.md).
+// Test org units (plans/archive/2026-12-01-test-org-units.md).
 //
 // A county with regions.is_test = 1 is a sandbox: its sub-counties and
 // facilities are test too (no flag of their own). Test data is left out of the

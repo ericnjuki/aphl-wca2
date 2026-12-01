@@ -328,7 +328,7 @@ const migrations: { id: number; sql: string; run?: (db: Database) => void }[] = 
   {
     id: 13,
     sql: `
-      -- Test org units (plans/2026-12-01-test-org-units.md): a county flagged
+      -- Test org units (plans/archive/2026-12-01-test-org-units.md): a county flagged
       -- is_test is a sandbox; its sub-counties and facilities are test too.
       -- The flag is set only here, never through the API.
       ALTER TABLE regions ADD COLUMN is_test INTEGER NOT NULL DEFAULT 0;

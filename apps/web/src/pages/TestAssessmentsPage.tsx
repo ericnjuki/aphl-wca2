@@ -1,4 +1,4 @@
-// Admin bulk delete of test assessments (plans/2026-12-01-test-org-units.md →
+// Admin bulk delete of test assessments (plans/archive/2026-12-01-test-org-units.md →
 // Admin bulk delete). Lists every test assessment, any status; deletes a
 // selection or all of them. The API re-checks each id and never deletes a
 // real assessment.

@@ -5,20 +5,17 @@ _Updated: 2026-12-01_
 
 ## Last session
 
-2026-12-01 (6th): deployed `feat/test-org-units` to UAT (backup `~/backups/wca2-api_data-pre-test-org-units-20261201-120138.tgz`,
-migration 13 applied) and ran an API check there (create test staff, fill all, submit, approve, national totals unchanged,
-owner + bulk delete, real assessment delete refused): all passed. Temp users (ids 4-7) removed; UAT is back to 3 users.
+2026-12-01 (6th): test org units checked on UAT (API check, all passed; temp users removed), merged to `main`
+(`1df4291`) and deployed to prod (migration 13 applied; backup `~/backups/wca2-*-pre-test-org-units-20261201-133402`).
+Prod check skipped by the user. UAT is back on `main`; plan archived.
 
 ## In progress
 
-`plans/2026-12-01-test-org-units.md` (in-progress), branch `feat/test-org-units` (pushed, not merged; UAT runs it).
-UAT checked; next is prod, which waits on the user's go-ahead.
+Nothing.
 
 ## Next
 
-1. Prod on the user's go-ahead (backup `api_data` + `.env` first; migration 13), then create test users
-   (one per role in the test units) with the user's go-ahead.
-2. Merge to `main`, delete the branch, put UAT back on `main`, archive the plan, drop the TODO item.
+1. Pick the next item from `TODO.md ## Now` with the user (test users on prod, the two survey bugs, or email).
 
 ## Gotchas
 

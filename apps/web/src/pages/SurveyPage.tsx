@@ -349,7 +349,7 @@ function SurveyPage() {
 
   // ── Manual save ─────────────────────────────────────────────────────────────
 
-  // Test facility only (plans/2026-12-01-test-org-units.md): the API answers
+  // Test facility only (plans/archive/2026-12-01-test-org-units.md): the API answers
   // every item at random and saves the draft; load it into the model and keep
   // the local draft in step. Submit and review then run unchanged.
   const inTestOrg = useAuthStore((s) => s.user?.in_test_org ?? false);

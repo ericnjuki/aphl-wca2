@@ -1,5 +1,5 @@
 # Test org units: a sandbox county for testing the full flow on prod
-**Status:** in-progress
+**Status:** done
 
 Approach approved 2026-12-01 (random-spread autofill; on UAT and prod). Fork-only change, same as the
 role model. Like lsa-tool's Test Facility: everything is API-enforced, nothing relies on the UI.

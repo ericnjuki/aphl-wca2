@@ -130,7 +130,7 @@ router.put('/sessions/:id', requireAssessmentTaker, (req: Request, res: Response
 });
 
 // ── POST /survey/sessions/:id/autofill ───────────────────────────────────────
-// Test org units only (plans/2026-12-01-test-org-units.md): answer every item
+// Test org units only (plans/archive/2026-12-01-test-org-units.md): answer every item
 // of the domain at a random level (about 1 in 10 N/A) and save it as the draft,
 // so the full flow can be exercised without clicking through every question.
 // Keys match extractResponses (lib/survey-responses.ts).

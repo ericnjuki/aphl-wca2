@@ -1,4 +1,4 @@
-// Admin bulk delete of test assessments (plans/2026-12-01-test-org-units.md →
+// Admin bulk delete of test assessments (plans/archive/2026-12-01-test-org-units.md →
 // Admin bulk delete). Mounted under /admin/test-assessments, admin only.
 //
 // Lists every test assessment (any status) and hard-deletes a selection or all

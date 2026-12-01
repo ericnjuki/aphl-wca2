@@ -1,6 +1,6 @@
 import { Badge } from '@/components/ui/badge';
 
-/** Marks a test org unit or test assessment (plans/2026-12-01-test-org-units.md). */
+/** Marks a test org unit or test assessment (plans/archive/2026-12-01-test-org-units.md). */
 export function TestBadge() {
   return (
     <Badge

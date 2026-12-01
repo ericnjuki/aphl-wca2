@@ -8,7 +8,7 @@ import {
 } from './helpers';
 import type * as ExcelJS from 'exceljs';
 
-// Test org units (plans/2026-12-01-test-org-units.md → Tests).
+// Test org units (plans/archive/2026-12-01-test-org-units.md → Tests).
 
 const app = testApp();
 
