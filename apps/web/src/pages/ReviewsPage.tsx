@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { CheckCircle2, XCircle, ListChecks, Search, Eye } from 'lucide-react';
+import { CheckCircle2, XCircle, ListChecks, Search, Eye, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 import { ContentLayout } from '@/components/admin-panel/content-layout';
@@ -33,6 +33,8 @@ import { formatAvgLevel } from '@/lib/reports/maturity';
 import { useAuthStore } from '@/store/auth';
 import { REVIEWER_ROLES } from '@/lib/roles';
 import { NoAccessNotice } from '@/components/NoAccessNotice';
+import { TestBadge } from '@/components/TestBadge';
+import { DeleteTestAssessmentDialog } from '@/components/DeleteTestAssessmentDialog';
 
 interface ReviewRow {
   id: number;                 // user_assessment id
@@ -45,6 +47,8 @@ interface ReviewRow {
   avg_level: number | null;
   completed_at: string | null;
   review_status: 'pending' | 'approved' | 'rejected';
+  /** Test submission: admins may hard-delete it. */
+  is_test: boolean;
 }
 
 interface ReviewDetail {
@@ -60,6 +64,7 @@ function ReviewsPage() {
   const myId = useAuthStore((s) => s.user?.id ?? null);
   const role = useAuthStore((s) => s.user?.role);
   const canReview = role != null && REVIEWER_ROLES.includes(role);
+  const [deleteId, setDeleteId] = useState<number | null>(null);
   const { data, isPending, isError, error } = useQuery({
     queryKey: ['admin', 'reviews', 'pending'],
     enabled: canReview,
@@ -201,7 +206,9 @@ function ReviewsPage() {
                       className="cursor-pointer transition-colors hover:bg-[rgba(70,130,180,0.08)]"
                       onClick={() => setOpenRow(r)}
                     >
-                      <TableCell className="font-medium">{r.full_name}</TableCell>
+                      <TableCell className="font-medium">
+                        <span className="flex items-center gap-2">{r.full_name}{r.is_test && <TestBadge />}</span>
+                      </TableCell>
                       <TableCell className="hidden md:table-cell text-muted-foreground text-xs">
                         {metaLine(r)}
                       </TableCell>
@@ -270,7 +277,9 @@ function ReviewsPage() {
       <Sheet open={openRow != null} onOpenChange={(o) => { if (!o) setOpenRow(null); }}>
         <SheetContent className="flex flex-col gap-0 sm:max-w-3xl">
           <SheetHeader className="px-6 py-4 border-b">
-            <SheetTitle>{openRow?.full_name}</SheetTitle>
+            <SheetTitle className="flex items-center gap-2">
+              {openRow?.full_name}{openRow?.is_test && <TestBadge />}
+            </SheetTitle>
             {openRow && (
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                 <span>{metaLine(openRow)}</span>
@@ -298,6 +307,15 @@ function ReviewsPage() {
             )}
           </div>
           <SheetFooter className="mt-auto px-6 py-4 border-t">
+            {role === 'admin' && openRow?.is_test && (
+              <Button
+                variant="outline"
+                className="gap-1 text-destructive hover:text-destructive sm:mr-auto"
+                onClick={() => setDeleteId(openRow.id)}
+              >
+                <Trash2 className="h-4 w-4" /> Delete test submission
+              </Button>
+            )}
             {isOwn ? (
               <span className="text-sm text-muted-foreground">
                 This is your own submission. Another reviewer has to approve or reject it.
@@ -365,6 +383,12 @@ function ReviewsPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <DeleteTestAssessmentDialog
+        url={deleteId === null ? null : `/admin/reviews/${deleteId}`}
+        onClose={() => setDeleteId(null)}
+        onDeleted={() => setOpenRow(null)}
+      />
     </ContentLayout>
   );
 }

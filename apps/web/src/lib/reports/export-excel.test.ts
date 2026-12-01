@@ -18,7 +18,7 @@ const summary = (wb: XLSX.WorkBook) => XLSX.utils.sheet_to_json<{ Field: string;
 describe("buildWorkbook — districts", () => {
   it("region report breaks down by district", () => {
     const r: RegionReportResponse = {
-      level: "region", region: { id: 1, name: "Dar es Salaam" },
+      level: "region", region: { id: 1, name: "Dar es Salaam", is_test: false },
       items: [{ district_id: 7, district_name: "Temeke", ...counts }],
       undistricted_facilities: [], meta,
     };
@@ -27,7 +27,7 @@ describe("buildWorkbook — districts", () => {
 
   it("labels complementary rows as hidden for privacy", () => {
     const r: RegionReportResponse = {
-      level: "region", region: { id: 1, name: "Dar es Salaam" },
+      level: "region", region: { id: 1, name: "Dar es Salaam", is_test: false },
       items: [{
         district_id: 7, district_name: "Temeke", suppressed: "complementary",
         respondents: 0, total_responses: 0, avg_level: null,
@@ -40,7 +40,7 @@ describe("buildWorkbook — districts", () => {
 
   it("labels rows hidden for privacy instead of exporting zeros", () => {
     const r: RegionReportResponse = {
-      level: "region", region: { id: 1, name: "Dar es Salaam" },
+      level: "region", region: { id: 1, name: "Dar es Salaam", is_test: false },
       items: [{
         district_id: 8, district_name: "Ilala", suppressed: "small",
         respondents: 0, total_responses: 0, avg_level: null,
@@ -56,7 +56,7 @@ describe("buildWorkbook — districts", () => {
   it("prints 'Hidden for privacy' instead of 0 respondents for a privacy-hidden report", () => {
     const r: DistrictReportResponse = {
       level: "district",
-      district: { id: 7, name: "Temeke", region_id: 1, region_name: "Dar es Salaam" },
+      district: { id: 7, name: "Temeke", region_id: 1, region_name: "Dar es Salaam", is_test: false },
       items: [{ facility_id: 3, facility_name: "Temeke Hospital", ...counts, respondents: 0, suppressed: "parent" }],
       meta: { ...meta, total_respondents: 0, privacy_hidden: true },
     };
@@ -67,7 +67,7 @@ describe("buildWorkbook — districts", () => {
   it("district report breaks down by facility and is titled after the district", () => {
     const r: DistrictReportResponse = {
       level: "district",
-      district: { id: 7, name: "Temeke", region_id: 1, region_name: "Dar es Salaam" },
+      district: { id: 7, name: "Temeke", region_id: 1, region_name: "Dar es Salaam", is_test: false },
       items: [{ facility_id: 3, facility_name: "Temeke Hospital", ...counts }],
       meta,
     };

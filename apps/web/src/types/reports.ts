@@ -48,6 +48,8 @@ export interface ReportMeta {
 export interface NationalItem extends MaturityCounts {
   region_id: number;
   region_name: string;
+  // Admins only: a test county, outside every total (lib/test-org.ts in the API).
+  test?: boolean;
 }
 export interface NationalReportResponse {
   level: 'national';
@@ -65,7 +67,7 @@ export interface UndistrictedFacility {
 }
 export interface RegionReportResponse {
   level: 'region';
-  region: { id: number; name: string };
+  region: { id: number; name: string; is_test: boolean };
   items: RegionItem[];
   // Facilities in this region with no district yet — listed so they stay reachable.
   undistricted_facilities: UndistrictedFacility[];
@@ -78,7 +80,7 @@ export interface DistrictItem extends MaturityCounts {
 }
 export interface DistrictReportResponse {
   level: 'district';
-  district: { id: number; name: string; region_id: number; region_name: string | null };
+  district: { id: number; name: string; region_id: number; region_name: string | null; is_test: boolean };
   items: DistrictItem[];
   meta: ReportMeta;
 }
@@ -96,6 +98,7 @@ export interface FacilityReportResponse {
     region_name: string | null;
     district_id: number | null;
     district_name: string | null;
+    is_test: boolean;
   };
   items: FacilityItem[];
   meta: ReportMeta;

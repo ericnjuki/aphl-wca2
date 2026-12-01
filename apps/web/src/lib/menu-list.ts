@@ -8,6 +8,7 @@ import {
   Library,
   ListChecks,
   Settings2,
+  FlaskConical,
 } from "lucide-react";
 import {
   FACILITY_ROLES,
@@ -99,6 +100,12 @@ export function getMenuList(_pathname: string, role: Role = null): Group[] {
           href: `${baseUrl}setup`,
           label: "navigation.setup",
           icon: Settings2,
+          adminOnly: true,
+        },
+        {
+          href: `${baseUrl}test-assessments`,
+          label: "navigation.test_assessments",
+          icon: FlaskConical,
           adminOnly: true,
         },
       ],

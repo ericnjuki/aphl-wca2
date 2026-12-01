@@ -21,6 +21,8 @@ export interface AuthUser {
   /** Assigned sub-county (district) — sub-county coordinators only; empty otherwise. */
   districts: { id: number; name: string; region_id: number }[];
   district_ids: number[];
+  /** Current facility is a test facility: enables the one-click survey fill. */
+  in_test_org: boolean;
   created_at: string;
   updated_at: string;
 }

@@ -24,6 +24,7 @@ const SurveyPage = React.lazy(() => import("@/pages/SurveyPage"));
 const ReportsPage = React.lazy(() => import("@/pages/ReportsPage"));
 const MyAssessmentsPage = React.lazy(() => import("@/pages/MyAssessmentsPage"));
 const ReviewsPage = React.lazy(() => import("@/pages/ReviewsPage"));
+const TestAssessmentsPage = React.lazy(() => import("@/pages/TestAssessmentsPage"));
 const AssessmentsPage = React.lazy(() => import("@/pages/AssessmentsPage"));
 const UsersPage = React.lazy(() => import("@/pages/UsersPage"));
 const SetupPage = React.lazy(() => import("@/pages/SetupPage"));
@@ -62,6 +63,7 @@ const router = createBrowserRouter([
       { path: `${baseUrl}assessments`, element: <AssessmentsPage />, errorElement: <ErrorPage /> },
       { path: `${baseUrl}users`, element: <UsersPage />, errorElement: <ErrorPage /> },
       { path: `${baseUrl}setup`, element: <SetupPage />, errorElement: <ErrorPage /> },
+      { path: `${baseUrl}test-assessments`, element: <TestAssessmentsPage />, errorElement: <ErrorPage /> },
       { path: `${baseUrl}docs`, element: <DocsPage />, errorElement: <ErrorPage /> },
     ],
   },

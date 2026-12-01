@@ -19,6 +19,8 @@ import {
 import { api } from '@/lib/api';
 import { formatAvgLevel } from '@/lib/reports/maturity';
 import { useAuthStore } from '@/store/auth';
+import { TestBadge } from '@/components/TestBadge';
+import { DeleteTestAssessmentDialog } from '@/components/DeleteTestAssessmentDialog';
 
 const ENV = import.meta.env;
 const baseUrl = ENV.VITE_BASE_URL || '/';
@@ -33,6 +35,8 @@ interface MyAssessment {
   review_status: 'pending' | 'approved' | 'rejected';
   started_at: string;
   completed_at: string | null;
+  /** Test assessment: the owner may hard-delete it. */
+  is_test: boolean;
 }
 
 function statusBadge(status: MyAssessment['status']) {
@@ -84,6 +88,7 @@ function MyAssessmentsPage() {
     refetchOnWindowFocus: true,
   });
 
+  const [deleteId, setDeleteId] = useState<number | null>(null);
   const [searchInput, setSearchInput] = useState('');
   const [page, setPage] = useState(0);
   const [pageSize, setPageSize] = useState(25);
@@ -160,7 +165,7 @@ function MyAssessmentsPage() {
                     <TableHead className="w-28 text-xs uppercase tracking-wide">Review</TableHead>
                     <TableHead className="text-xs uppercase tracking-wide">Date</TableHead>
                     <TableHead className="w-16 text-right text-xs uppercase tracking-wide">Avg</TableHead>
-                    <TableHead className="w-32 text-right text-xs uppercase tracking-wide" />
+                    <TableHead className="w-48 text-right text-xs uppercase tracking-wide" />
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -180,7 +185,10 @@ function MyAssessmentsPage() {
                       >
                         <TableCell>
                           <div className="flex flex-col">
-                            <span className="text-sm font-medium">{a.domain_name}</span>
+                            <span className="flex items-center gap-2 text-sm font-medium">
+                              {a.domain_name}
+                              {a.is_test && <TestBadge />}
+                            </span>
                             <span className="text-xs font-mono text-muted-foreground">{a.domain_code}</span>
                           </div>
                         </TableCell>
@@ -195,6 +203,7 @@ function MyAssessmentsPage() {
                           {isCompleted ? formatAvgLevel(a.avg_level) : <span className="text-muted-foreground">—</span>}
                         </TableCell>
                         <TableCell className="text-right">
+                          <div className="flex justify-end gap-2">
                           {isInProgress ? (
                             <Button asChild size="sm" variant="outline" className="h-7 text-xs">
                               <Link to={`${baseUrl}?domain=${encodeURIComponent(a.domain_code)}&resume=1`}>
@@ -208,6 +217,17 @@ function MyAssessmentsPage() {
                               </Link>
                             </Button>
                           ) : null}
+                          {a.is_test && (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="h-7 text-xs text-destructive hover:text-destructive"
+                              onClick={() => setDeleteId(a.id)}
+                            >
+                              Delete
+                            </Button>
+                          )}
+                          </div>
                         </TableCell>
                       </TableRow>
                     );
@@ -232,6 +252,10 @@ function MyAssessmentsPage() {
           </>
         )}
       </div>
+      <DeleteTestAssessmentDialog
+        url={deleteId === null ? null : `/my-assessments/${deleteId}`}
+        onClose={() => setDeleteId(null)}
+      />
     </ContentLayout>
   );
 }

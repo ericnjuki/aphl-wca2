@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { TestBadge } from '@/components/TestBadge';
 import { useCanOpenLevel } from '@/hooks/useCanOpenLevel';
 import { useOrgLabels } from '@/store/config';
 import { useDistrictReport } from '@/hooks/reports/useReportQueries';
@@ -42,7 +43,10 @@ export function DistrictReport({ districtId }: Props) {
       />
       <div className="rounded-sm border bg-background">
         <div className="flex items-center justify-between border-b px-3 py-2">
-          <h2 className="text-sm font-semibold">Facilities in {data.district.name}</h2>
+          <div className="flex items-center gap-2">
+            <h2 className="text-sm font-semibold">Facilities in {data.district.name}</h2>
+            {data.district.is_test && <TestBadge />}
+          </div>
           <MaturityLegend />
         </div>
         <div id="report-bar-chart" className="p-3">
