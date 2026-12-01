@@ -5,8 +5,8 @@ _Updated: 2026-12-01_
 
 ## Last session
 
-2026-12-01 (4th): admin bulk delete API (`/admin/test-assessments`, +4 tests, API 25/25 in test-org) and the
-whole web side of test org units. Web tsc: no new errors vs the 62 baseline; web tests 72/72; build OK.
+2026-12-01 (4th): admin bulk delete API (`/admin/test-assessments`) and the whole web side of test org units;
+national Excel export skips test counties. API 281/281, web 73/73, web tsc no new errors (62 baseline), build OK.
 
 ## In progress
 
