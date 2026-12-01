@@ -84,3 +84,13 @@ role model. Like lsa-tool's Test Facility: everything is API-enforced, nothing r
    approves; reports; delete; real-unit regressions.
 3. UAT deploy, check; then prod on your go-ahead (backup first), migration 13 applied.
 4. Create test users on prod (one per role in the test units) after deploy, with your go-ahead.
+
+## Admin bulk delete (added 2026-12-01, approach not yet approved)
+
+User asked for an admin delete with multiselect and "Delete all". Proposed: an admin-only
+"Test assessments" page (own menu item) listing every test assessment, any status (person, facility,
+domain, status, date), with row checkboxes, "Delete selected" and "Delete all", one confirm dialog
+stating the count. API: `GET /admin/test-assessments` and `POST /admin/test-assessments/delete`
+(`{ ids }` or `{ all: true }`), admin only, each id re-checked with `isTestAssessment` (non-test ids
+skipped and counted, never deleted), one transaction. Hard to reverse: undo-less; recovery = retake.
+Open: separate page (recommended) vs an admin-only tab on Reviews.
