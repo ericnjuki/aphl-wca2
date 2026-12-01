@@ -5,22 +5,20 @@ _Updated: 2026-12-01_
 
 ## Last session
 
-2026-12-01 (4th): admin bulk delete API (`/admin/test-assessments`) and the whole web side of test org units;
-national Excel export skips test counties. API 281/281, web 73/73, web tsc no new errors (62 baseline), build OK.
+2026-12-01 (5th): live test pass of test org units (Playwright, local) passed: fill+submit, approve, national
+report (test county only in admin's "Test counties"), Test badges, owner/sheet/bulk deletes, real-unit 404/403s.
+Fixed during it: "Fill all (test)" was always disabled (gated on `isSurveying`, see TODO); now gated on the session.
 
 ## In progress
 
 `plans/2026-12-01-test-org-units.md` (in-progress), branch `feat/test-org-units` (pushed, not merged).
-All code written; waiting on the user's go-ahead for the live test pass (rollout step 2).
+Live test done; next is rollout step 3 (UAT deploy).
 
 ## Next
 
-1. On approval: live test locally with Playwright (plan → Rollout step 2): test-facility staff uses
-   "Fill all (test)", submits; facility admin approves; national report shows the test county only in the
-   admin's separate "Test counties" section; Test badges on region/district/facility headers; delete from
-   My Assessments, from the Reviews sheet (admin), and bulk on the admin "Test assessments" page;
-   real-unit regressions (no badges, no delete, no fill button).
-2. UAT deploy and check, then prod on the user's go-ahead (backup first; migration 13), then test users.
+1. UAT deploy of `feat/test-org-units` and check (fill/approve/report/delete on UAT).
+2. Prod on the user's go-ahead (backup `api_data` + `.env` first; migration 13), then create test users
+   (one per role in the test units) with the user's go-ahead.
 3. Merge to `main`, delete the branch, archive the plan, drop the TODO item.
 
 ## Gotchas
