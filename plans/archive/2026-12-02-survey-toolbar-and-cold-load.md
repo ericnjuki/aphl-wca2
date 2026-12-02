@@ -1,6 +1,6 @@
 # Survey: toolbar Clear/Save and cold `?domain=` load
 
-**Status:** in-progress
+**Status:** done
 _Started: 2026-12-02. Branch: `fix/survey-toolbar-cold-load`. File: `apps/web/src/pages/SurveyPage.tsx`._
 
 ## Bugs
