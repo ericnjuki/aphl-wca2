@@ -185,6 +185,10 @@ function SurveyPage() {
         footnotes,
       );
     },
+    // The key doesn't include `domains`, so don't run (and cache null) until
+    // the domain list has arrived: a cold /?domain=X load would otherwise
+    // stay empty for good.
+    enabled: !!domainCode && !!domains,
     refetchInterval: false,
     refetchOnMount: false,
     refetchOnWindowFocus: false,
@@ -222,6 +226,8 @@ function SurveyPage() {
     });
 
     _survey.onComplete.add(async (sender: Model, _options: CompleteEvent) => {
+      // Submitted: unlock the domain picker and disable Clear/Save.
+      setIsSurveying(false);
       if (!sessionRef.current) return;
       const result = await complete(sessionRef.current.id, sender.data);
       if (result.error) {
@@ -293,12 +299,6 @@ function SurveyPage() {
     void handleResume();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [urlResume, existingSession, data, isLoading, isRefetching]);
-
-  useEffect(() => {
-    if (survey.currentPageNo === 0 && isSurveying) {
-      setIsSurveying(false);
-    }
-  }, [survey, isSurveying]);
 
   // ── Resume handlers ─────────────────────────────────────────────────────────
 
@@ -442,8 +442,8 @@ function SurveyPage() {
         <div className="flex">
           {inTestOrg && (
             <Button
-              // Gated on the active session, not isSurveying: the page-0 effect
-              // above clears isSurveying as soon as the survey starts.
+              // Gated on the active session's status: fill only applies to an
+              // in-progress draft on the server.
               disabled={session?.status !== "in_progress" || isFilling}
               onClick={handleAutofill}
               variant="outline"
