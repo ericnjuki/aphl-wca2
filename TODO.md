@@ -7,11 +7,6 @@
 - (2026-11-12) Email for account-created / password-reset (no mail code exists yet). Separate plan after the
   role model. Open: which SMTP/provider (NPHL relay, M365, Brevo/SendGrid?) and whether to mail on create too.
 
-- (2026-12-01) Bug (since initial commit): survey toolbar Clear/Save are always disabled: the effect in
-  `SurveyPage.tsx` resets `isSurveying` when `currentPageNo === 0`, which is the first question page (start page).
-- (2026-12-01) Bug: a cold load of `/?domain=X` shows an empty survey: the items query key lacks `domains`, so it
-  caches `null` before the domain list arrives. Picking from the dropdown works.
-
 ## Later
 
 - (2026-11-10) Deferred: blank page after deploy (stale `index.html` → 404 on lazy chunks, "Failed to fetch

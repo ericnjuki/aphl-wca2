@@ -5,17 +5,19 @@ _Updated: 2026-12-02_
 
 ## Last session
 
-2026-12-02: fixed both survey bugs (Clear/Save always disabled; empty survey on a cold `/?domain=X` load) on
-`fix/survey-toolbar-cold-load` (`50cd292`, pushed). Types match the 62-error baseline.
+2026-12-02: fixed four survey bugs in `SurveyPage.tsx` (Clear/Save always disabled; empty survey on a cold
+`/?domain=X` load; Start with a draft pending → 409, incl. Start over → Start; picker couldn't leave `?domain=X`).
+Live Playwright pass 23/23 on a scratch DB (cleaned up). Merged to `main` (`fa5f809`), deployed to UAT.
 
 ## In progress
 
-[plans/2026-12-02-survey-toolbar-and-cold-load.md](plans/2026-12-02-survey-toolbar-and-cold-load.md): code done,
-waiting for the user's approval of a live browser test pass.
+[plans/2026-12-02-survey-toolbar-and-cold-load.md](plans/2026-12-02-survey-toolbar-and-cold-load.md): live on
+UAT; prod deploy waits on the user's go-ahead.
 
 ## Next
 
-1. Live test pass (per the plan's Verification), then merge to `main`, deploy UAT, then prod (user's go-ahead each).
+1. Get the user's go-ahead, then deploy `main` to prod (pull + overlay rebuild, as in DECISIONS → prod; web-only
+   change, no migration). Then mark the plan `done` and archive it.
 2. Email (account created / password reset) waits on the user picking a mail provider.
 
 ## Gotchas
