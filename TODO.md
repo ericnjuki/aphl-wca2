@@ -23,7 +23,8 @@
   API, and not on `/wca/` at either layer. Harmless.
 
 - (2026-11-10) `apps/web/index.html` favicon points at `/vite.svg`, which doesn't exist (also broken
-  upstream) and ignores `BASE_PATH`. Cosmetic.
+  upstream) and ignores `BASE_PATH`. Use the MoH crest (user, 2026-12-02): build a 16/32/48 `.ico` from
+  `../aphl-metrics/public/moh_logo.png` (637×600); `../dsru-dashboard/src/app/favicon.ico` is MoH but 32×27 and blurry.
 
 - (2026-11-10) Offer the hosting switches (BASE_PATH, external TLS, root redirect) upstream as a
   code-only PR from `fork` (see DECISIONS → Repo / Workflow). Needs the user's go-ahead.
