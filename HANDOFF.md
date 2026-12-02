@@ -16,7 +16,9 @@ Nothing.
 
 ## Next
 
-1. Pick the next item from `TODO.md ## Now` with the user (the two survey bugs, or email).
+1. Fix the two survey bugs in `TODO.md ## Now` (Clear/Save always disabled; empty survey on a cold
+   `/?domain=X` load), on one branch: propose the fix, get approval, then ship them in one deploy.
+2. Email (account created / password reset) waits on the user picking a mail provider.
 
 ## Gotchas
 
