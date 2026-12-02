@@ -213,6 +213,12 @@ function SurveyPage() {
         return;
       }
 
+      // Start over already created the new in-progress session: just begin.
+      if (sessionRef.current?.status === "in_progress") {
+        setIsSurveying(true);
+        return;
+      }
+
       if (!domainCode || !domains) return;
       const domain = domains.find((d) => d.code === domainCode);
       if (!domain) return;
@@ -278,6 +284,11 @@ function SurveyPage() {
   }, [data, isLoading, isRefetching]);
 
   survey.applyTheme(theme === "dark" ? DefaultDark : DefaultLight);
+
+  // While the Resume banner shows, hide the survey's own Start button: starting
+  // fresh would POST a second in-progress session (409). The banner's Resume /
+  // Start over are the only ways in.
+  survey.showNavigationButtons = !(existingSession && !isSurveying);
 
   // Auto-resume: when arriving from My Assessments with ?domain=X&resume=1,
   // wait until the domain questionnaire and the existing session are both
@@ -384,13 +395,25 @@ function SurveyPage() {
 
   // ── Nav bar ─────────────────────────────────────────────────────────────────
 
+  // Write the pick to ?domain= too: the URL-sync effect above would otherwise
+  // reset domainCode to a stale ?domain= value and undo the pick.
+  function handlePickDomain(code: string) {
+    setDomainCode(code);
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.set("domain", code);
+      next.delete("resume");
+      return next;
+    }, { replace: true });
+  }
+
   const navComponents = () => (
     <div className="flex min-h-13 max-h-13 w-full items-center pr-2 py-2">
       <div className="flex flex-row items-center">
         <Select
           disabled={(domains || []).length === 0 || isSurveying}
           value={domainCode}
-          onValueChange={setDomainCode}
+          onValueChange={handlePickDomain}
         >
           <SelectTrigger className="focus:ring-0 w-50 h-8 justify-between">
             <SelectValue placeholder="Domains" />
