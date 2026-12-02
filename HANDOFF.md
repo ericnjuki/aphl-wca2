@@ -1,23 +1,21 @@
 # Handoff
 
 <!-- Rules: ~/.claude/doc-system.md. Overwritten each session, never appended. ≤50 lines. -->
-_Updated: 2026-12-01_
+_Updated: 2026-12-02_
 
 ## Last session
 
-2026-12-01 (6th): test org units checked on UAT (API check, all passed; temp users removed), merged to `main`
-(`1df4291`) and deployed to prod (migration 13 applied; backup `~/backups/wca2-*-pre-test-org-units-20261201-133402`).
-Prod check skipped by the user. UAT is back on `main`; plan archived. Added prod test user `test.staff`
-(staff, Test Facility, id 4; inserted via sqlite with the API stopped, backup `pre-test-user-20261201-134100`).
+2026-12-02: fixed both survey bugs (Clear/Save always disabled; empty survey on a cold `/?domain=X` load) on
+`fix/survey-toolbar-cold-load` (`50cd292`, pushed). Types match the 62-error baseline.
 
 ## In progress
 
-Nothing.
+[plans/2026-12-02-survey-toolbar-and-cold-load.md](plans/2026-12-02-survey-toolbar-and-cold-load.md): code done,
+waiting for the user's approval of a live browser test pass.
 
 ## Next
 
-1. Fix the two survey bugs in `TODO.md ## Now` (Clear/Save always disabled; empty survey on a cold
-   `/?domain=X` load), on one branch: propose the fix, get approval, then ship them in one deploy.
+1. Live test pass (per the plan's Verification), then merge to `main`, deploy UAT, then prod (user's go-ahead each).
 2. Email (account created / password reset) waits on the user picking a mail provider.
 
 ## Gotchas
