@@ -117,3 +117,9 @@ Durable business rules and architecture/design decisions. Detail lives in `docs/
   pass thanks to the user's global allow rule
   `PowerShell(& "$env:WINDIR\System32\OpenSSH\ssh.exe" -A nphlict@*)` in `~/.claude/settings.json`.
   Claude can't edit that file itself.
+- (2026-12-04) **The page has two scroll models: the signed-in app is a locked frame, public pages
+  are a document.** `apps/web/public/css/index.css` (upstream) sets `html, body { overflow: hidden }`
+  because every app page is a `100vh` box with its own inner scroll panel. Public pages unlock it
+  with `html:has(.public-shell)`, so any new signed-out page must render inside `PublicShell` or it
+  won't scroll. Test scrolling with real input (wheel/PageDown/touch): `scrollIntoView()` and anchor
+  links still move content inside `overflow: hidden`, which is how the bug passed a test pass.
