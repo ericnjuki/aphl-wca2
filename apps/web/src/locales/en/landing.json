@@ -1,0 +1,146 @@
+{
+  "brand": {
+    "short": "WCA",
+    "name": "Workforce Competency Assessment"
+  },
+  "nav": {
+    "overview": "Overview",
+    "capabilities": "Capabilities",
+    "docs": "Docs",
+    "developers": "Developer guide",
+    "overviewPdf": "Overview PDF",
+    "home": "Home"
+  },
+  "signin": {
+    "username": "Username",
+    "password": "Password",
+    "submit": "Sign in",
+    "failed": "Sign-in failed"
+  },
+  "theme": "Switch theme",
+  "hero": {
+    "eyebrow": "Laboratory workforce competencies",
+    "title": "Workforce Competency Assessment",
+    "lede": "Find the gaps in your laboratory workforce's knowledge, skills and abilities, and plan the training that closes them, from a single facility up to the whole country.",
+    "readDocs": "Read the docs",
+    "downloadPdf": "Download the overview (PDF)"
+  },
+  "stats": {
+    "domains": "assessment domains",
+    "competencies": "competencies",
+    "subCompetencies": "sub-competencies",
+    "languages": "languages: English, Kiswahili, Português"
+  },
+  "about": {
+    "eyebrow": "How it works",
+    "title": "From self-assessment to a national picture",
+    "body": "The Laboratory Workforce Competencies Assessment Tool is an online assessment for laboratory and informatics personnel. Staff rate themselves against a structured competency framework; supervisors review the results; managers see where the gaps are, by facility, {{level2_lc}}, {{level1_lc}} and nationally, so training goes where it is needed most."
+  },
+  "steps": {
+    "setup": {
+      "title": "Set up your organisation",
+      "body": "Import {{level1s_lc}}, {{level2s_lc}}, facilities, departments and users from one Excel workbook, with a full preview before anything is saved."
+    },
+    "assess": {
+      "title": "Staff self-assess",
+      "body": "Each person rates every competency on a four-level scale, from Beginner to Expert. Progress saves automatically, so an interrupted assessment can be resumed."
+    },
+    "review": {
+      "title": "Supervisors review",
+      "body": "Facility admins and coordinators approve or return each submission, so reports count only validated results."
+    },
+    "gaps": {
+      "title": "See the gaps",
+      "body": "Reports roll up from each individual to the national level, with drill-down at every step."
+    }
+  },
+  "capabilities": {
+    "eyebrow": "Capabilities",
+    "title": "Everything a national rollout needs",
+    "reports": {
+      "title": "Drill-down reports",
+      "body": "National → {{level1_lc}} → {{level2_lc}} → facility → department → individual, with radar charts of each person's strengths and gaps."
+    },
+    "framework": {
+      "title": "Structured framework",
+      "body": "15 domains across General, Cross-cutting Technical and Specialized areas, kept up to date from an Excel catalogue."
+    },
+    "roles": {
+      "title": "Role-based access",
+      "body": "Six roles, each scoped to its own part of the organisation. Coordinators see summaries; units with fewer than three respondents are hidden to protect privacy."
+    },
+    "review": {
+      "title": "Review workflow",
+      "body": "Approve or reject with notes; only approved assessments count towards reports."
+    },
+    "exports": {
+      "title": "Exports",
+      "body": "Download any report as PDF, Excel or CSV for briefings and planning."
+    },
+    "languages": {
+      "title": "Multilingual",
+      "body": "English, Kiswahili and Português, with light and dark themes."
+    }
+  },
+  "scope": {
+    "eyebrow": "Assessment scope",
+    "title": "15 domains in three categories",
+    "general": {
+      "title": "General",
+      "note": "Skills every laboratory professional needs",
+      "domains": ["Quality Management System", "Workforce Training", "Emergency Management & Response", "Communication", "Security", "Management & Leadership", "Ethics"]
+    },
+    "crosscutting": {
+      "title": "Cross-cutting technical",
+      "note": "Shared technical practice across sections",
+      "domains": ["General Laboratory Practice", "Safety", "Surveillance", "Informatics"]
+    },
+    "specialized": {
+      "title": "Specialized",
+      "note": "Discipline-specific competencies",
+      "domains": ["Microbiology", "Chemistry", "Bioinformatics", "Research"]
+    }
+  },
+  "objectives": {
+    "eyebrow": "Applications",
+    "title": "What it helps you do",
+    "items": [
+      "Identify training needs at organisational and individual level",
+      "Set clear performance expectations for staff",
+      "Assess individual performance",
+      "Strengthen quality improvement and workforce planning",
+      "Develop standardized position descriptions"
+    ]
+  },
+  "shots": {
+    "survey": "Self-assessment",
+    "individual": "Individual report",
+    "reviews": "Reviews",
+    "national": "National report"
+  },
+  "cta": {
+    "try": {
+      "title": "Try out the tool",
+      "body": "Explore a sandbox deployment as a facility admin. Data there is for testing only.",
+      "reveal": "Try it",
+      "username": "Username",
+      "password": "Password",
+      "copy": "Copy",
+      "copied": "Copied",
+      "open": "Open the demo"
+    },
+    "setup": {
+      "title": "Setting it up for your country?",
+      "body": "The docs cover setup, roles, reviews and reports, plus a developer guide for installation."
+    }
+  },
+  "footer": {
+    "ack": "This project was 100% funded with federal funds, supported by Cooperative Agreement #NU2HGH000080 from the US Centers for Disease Control and Prevention (CDC). Its contents are solely the responsibility of the authors and do not necessarily represent the official views of CDC.",
+    "contact": "Questions? Contact Hewan Moges, informatics specialist, Global Health, APHL",
+    "logos": {
+      "moh": "Ministry of Health, Kenya",
+      "aphl": "APHL",
+      "cdc": "US Centers for Disease Control and Prevention"
+    }
+  }
+}

@@ -8,6 +8,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ContentLayout } from "@/components/admin-panel/content-layout";
 import { Badge } from "@/components/ui/badge";
 import { getDocsForVersion, type DocSection } from "@/docs";
+import { useAuthStore } from "@/store/auth";
 
 // Markdown renderers — mirror the reference UI: sectioned headings, hover
 // rows on tables, inline/block code pill styling, and blockquotes.
@@ -107,6 +108,8 @@ function DocsPage() {
     searchParams.get("section"),
   );
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  // Signed out, the docs render inside the public shell (60px header + border) instead of the app's.
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
 
   useEffect(() => {
     const docs = getDocsForVersion(DOCS_VERSION);
@@ -132,9 +135,8 @@ function DocsPage() {
     setSearchParams({ section: slug }, { replace: true });
   }
 
-  return (
-    <ContentLayout nav={<h1 className="font-bold text-sm">Docs</h1>}>
-      <div className="flex w-full h-[calc(100vh-26px-56px)]">
+  const body = (
+      <div className={`flex w-full ${isAuthenticated ? "h-[calc(100vh-26px-56px)]" : "h-[calc(100vh-61px)]"}`}>
         {/* ── Left: Table of Contents (collapsible) ────────────── */}
         <div
           className={`shrink-0 overflow-y-auto border-r border-border transition-[width] duration-200 ease-in-out ${
@@ -205,7 +207,12 @@ function DocsPage() {
           )}
         </div>
       </div>
-    </ContentLayout>
+  );
+
+  return isAuthenticated ? (
+    <ContentLayout nav={<h1 className="font-bold text-sm">Docs</h1>}>{body}</ContentLayout>
+  ) : (
+    body
   );
 }
 

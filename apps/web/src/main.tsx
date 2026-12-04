@@ -29,6 +29,7 @@ const AssessmentsPage = React.lazy(() => import("@/pages/AssessmentsPage"));
 const UsersPage = React.lazy(() => import("@/pages/UsersPage"));
 const SetupPage = React.lazy(() => import("@/pages/SetupPage"));
 const DocsPage = React.lazy(() => import("@/pages/DocsPage"));
+const LoginPage = React.lazy(() => import("@/pages/LoginPage"));
 
 useConfigStore.getState().loadConfig();
 
@@ -67,6 +68,7 @@ const router = createBrowserRouter([
       { path: `${baseUrl}docs`, element: <DocsPage />, errorElement: <ErrorPage /> },
     ],
   },
+  { path: `${baseUrl}login`, element: <LoginPage />, errorElement: <ErrorPage /> },
   { path: "*", element: <NotFoundPage /> },
 ]);
 
