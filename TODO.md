@@ -4,6 +4,9 @@
 
 ## Now
 
+- (2026-12-04) **Bug (UAT, `feat/landing-page`): public landing/docs pages don't scroll with the wheel, touch or keys.** Only
+  the header anchor links move the page. Fix before any merge; see HANDOFF → Next 1.
+
 - (2026-12-04) Landing page: swap the demo placeholders (`labuser` / `labpw` in `apps/web/src/components/public/public-paths.ts`)
   for the real sandbox facility-admin account before deploying. Waiting on the user.
 
