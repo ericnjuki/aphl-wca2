@@ -3,7 +3,7 @@
 The Reviews queue is where reviewers approve or reject completed assessments before they count in reports. Who sees what:
 
 - **Admins** see every submission.
-- **District coordinators** (e.g. *Sub-county coordinators*) see submissions from facilities in their district.
+- **{{level2}} coordinators** see submissions from facilities in their {{level2_lc}}.
 - **Facility admins** see submissions from staff and other facility admins in their own facility.
 
 Nobody can approve or reject their own submission: it appears in the queue, but only another reviewer can decide it. Other roles don't see this page.

@@ -10,9 +10,9 @@ The quickest way to set up a country — and to keep it up to date — is one Ex
 - **Import workbook** uploads a filled-in workbook, previews every change, and applies all of it in one go — or nothing.
 - A worked example: [sample-country-setup.xlsx](data/sample-country-setup.xlsx). Its first Users row is the built-in admin account; keep the row for the account you are signed in as. You can add your own admin account as another row, and later disable the built-in one by setting its status to `disabled` in a subsequent import while signed in as your own account.
 
-**Before the first import:** facilities without a district cannot be exported or imported cleanly, so assign districts to every facility first.
+**Before the first import:** facilities without a {{level2_lc}} cannot be exported or imported cleanly, so assign {{level2s_lc}} to every facility first.
 
-When there are no regions yet, the Setup page shows a **Get started** card with three steps: export the template, fill it in, import it.
+When there are no {{level1s_lc}} yet, the Setup page shows a **Get started** card with three steps: export the template, fill it in, import it.
 
 ### Tabs and columns
 
@@ -31,8 +31,8 @@ Required columns are in **bold** (shaded in the exported file). The **Read me** 
 - `department_codes` takes several codes separated by `;`.
 - `id_type` is `NRC`, `Passport` or `Other`; `system_role` is `staff` (default), `facility_admin`, `subcounty`, `county`, `national` or `admin` (the **Users** docs page explains each role); `status` is `active` (default) or `disabled`. The exported file offers these as dropdowns.
 - `username` is filled in on export and ignored on import.
-- A facility's region always comes from its district.
-- `county` and `subcounty` are the region and district coordinator roles. Tab names and column keys keep the words *region* and *district* even when your deployment shows them as *County* and *Sub-county*.
+- A facility's {{level1_lc}} always comes from its {{level2_lc}}.
+- `county` and `subcounty` are the {{level1_lc}} and {{level2_lc}} coordinator roles. Tab names and column keys keep the words *region* and *district* even when your deployment shows them as {{level1}} and {{level2}}.
 
 ### How an import works
 
@@ -57,20 +57,20 @@ The preview has one section per tab with coloured counts (added, updated, restor
 
 Warnings do not block. Users being disabled — because they are missing from the Users tab or their `status` is `disabled` — are listed, and a red banner appears when more than half of a tab's existing items would be removed or disabled; that usually means the wrong file. When anything will be archived, deleted or disabled you tick a confirmation before applying. Apply checks the data again just before saving: if someone changed it between your preview and apply, the import is refused with "data changed — preview again" and nothing is saved.
 
-## Regions
+## {{level1s}}
 
-Top-level geographic groupings; a region aggregates every facility in it on the **National** report. Fields: `code` (unique), `name`. A region with districts, or assigned to a region coordinator, can't be deleted.
+Top-level geographic groupings; a {{level1_lc}} aggregates every facility in it on the **National** report. Fields: `code` (unique), `name`. A {{level1_lc}} with {{level2s_lc}}, or assigned to a {{level1_lc}} coordinator, can't be deleted.
 
-## Districts
+## {{level2s}}
 
-Each district belongs to exactly one region, and every facility belongs to exactly one district.
+Each {{level2_lc}} belongs to exactly one {{level1_lc}}, and every facility belongs to exactly one {{level2_lc}}.
 
-- A district with facilities, or assigned to a district coordinator, can't be deleted; reassign the facilities (or the coordinator) first.
-- Moving a district to another region moves its facilities with it (historical responses keep the region they were submitted under).
+- A {{level2_lc}} with facilities, or assigned to a {{level2_lc}} coordinator, can't be deleted; reassign the facilities (or the coordinator) first.
+- Moving a {{level2_lc}} to another {{level1_lc}} moves its facilities with it (historical responses keep the {{level1_lc}} they were submitted under).
 
 ## Facilities
 
-Individual labs / health facilities. Each facility belongs to a **district** (the region is derived from it), links to **several departments**, and has a free-text `facility_type` (e.g. *"Reference lab"*).
+Individual labs / health facilities. Each facility belongs to a **{{level2_lc}}** (the {{level1_lc}} is derived from it), links to **several departments**, and has a free-text `facility_type` (e.g. *"Reference lab"*).
 
 ## Departments
 
@@ -92,4 +92,4 @@ Archived items keep their history in reports (labelled "(archived)" there, while
 
 **Add** and the pencil icon edit a single record in place. Use the workbook for bulk changes.
 
-Deleting a single region, district, facility or department that has past assessment data, or an org role or title that is still assigned to users, is refused. Remove it from the workbook instead, so it is archived and its history is kept.
+Deleting a single {{level1_lc}}, {{level2_lc}}, facility or department that has past assessment data, or an org role or title that is still assigned to users, is refused. Remove it from the workbook instead, so it is archived and its history is kept.

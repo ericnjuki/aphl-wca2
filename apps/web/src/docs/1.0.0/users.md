@@ -13,7 +13,7 @@ Click **Add User** in the top-right. Required:
 
 For facility admins and staff, optional but highly recommended:
 
-- **Facility**: controls which region/district/facility their responses roll up into. The region and district pickers above it only narrow the facility list; a facility's region and district always come from the facility itself.
+- **Facility**: controls which {{level1_lc}}/{{level2_lc}}/facility their responses roll up into. The {{level1_lc}} and {{level2_lc}} pickers above it only narrow the facility list; a facility's {{level1_lc}} and {{level2_lc}} always come from the facility itself.
 - **Department**: same, for the department axis
 - **Org Role** and **Job Title**: for filterable reporting
 
@@ -21,30 +21,30 @@ When you save, the system generates a **temporary password** (visible in the tab
 
 ## Roles
 
-"Region" and "District" can be renamed for a deployment (for example *County* and *Sub-county*); the screens and role names use those names.
+The two organisation levels are named per deployment (the defaults are "Region" and "District"); this page shows the names your deployment uses, and the screens and role names follow them.
 
 | Role | Placed at | Takes assessments | Reviews | Reports |
 |---|---|---|---|---|
 | Admin | nowhere | no | any submission | everything, including individuals |
 | National | nowhere | no | no | the national report only, summary only |
-| Region coordinator (e.g. *County coordinator*) | one region | no | no | their region and everything in it, summary only |
-| District coordinator (e.g. *Sub-county coordinator*) | one district | no | submissions from facilities in their district | their district and its facilities, summary only |
+| {{level1}} coordinator | one {{level1_lc}} | no | no | their {{level1_lc}} and everything in it, summary only |
+| {{level2}} coordinator | one {{level2_lc}} | no | submissions from facilities in their {{level2_lc}} | their {{level2_lc}} and its facilities, summary only |
 | Facility admin | one facility | yes | staff and other facility admins in their facility | their facility, its departments and its individuals |
 | Staff | one facility | yes | no | their own results |
 
 - Nobody can approve or reject their own submission.
-- National, region and district coordinators have no facility, department, org role or title. Only an admin can create them.
-- A region can't be deleted while a region coordinator is assigned to it, and a district can't be deleted while a district coordinator is assigned to it. Move or remove the coordinator first.
+- National, {{level1_lc}} and {{level2_lc}} coordinators have no facility, department, org role or title. Only an admin can create them.
+- A {{level1_lc}} can't be deleted while a {{level1_lc}} coordinator is assigned to it, and a {{level2_lc}} can't be deleted while a {{level2_lc}} coordinator is assigned to it. Move or remove the coordinator first.
 
 ## Summary-only reports
 
-National users and region/district coordinators see **summary-only** reports, which protect individuals:
+National users and {{level1_lc}}/{{level2_lc}} coordinators see **summary-only** reports, which protect individuals:
 
 - They only see approved submissions. The **Approved only** switch is locked on for them, and pending or rejected submissions are never counted in their reports or exports. Approving a submission adds it to what they see.
-- Any department, facility, district or region with only 1 or 2 respondents shows as "Fewer than 3 respondents". Hiding then continues ("Hidden for privacy") until the hidden rows together cover at least 3 people, so they can't be worked out by subtraction from the totals in a list. This applies on screen and in exports.
-- A district or facility that is hidden in its list can't be opened to read it either: its report opens with a "hidden for privacy" notice and no figures.
-- They never open department or individual reports. District coordinators see individual answers only in the **Reviews** detail of a submission they may review, never in reports.
-- A result counts only where it was recorded relative to each place's current location, so older results from districts or facilities that have since moved are held back, and the "unassigned" figure may show 0. (For admins, past responses follow a moved facility within district and facility reports, but region-level figures keep the region they were recorded in.)
+- Any department, facility, {{level2_lc}} or {{level1_lc}} with only 1 or 2 respondents shows as "Fewer than 3 respondents". Hiding then continues ("Hidden for privacy") until the hidden rows together cover at least 3 people, so they can't be worked out by subtraction from the totals in a list. This applies on screen and in exports.
+- A {{level2_lc}} or facility that is hidden in its list can't be opened to read it either: its report opens with a "hidden for privacy" notice and no figures.
+- They never open department or individual reports. {{level2}} coordinators see individual answers only in the **Reviews** detail of a submission they may review, never in reports.
+- A result counts only where it was recorded relative to each place's current location, so older results from {{level2s_lc}} or facilities that have since moved are held back, and the "unassigned" figure may show 0. (For admins, past responses follow a moved facility within {{level2_lc}} and facility reports, but {{level1_lc}}-level figures keep the {{level1_lc}} they were recorded in.)
 - Known limit: comparing the same place with and without a domain or competency filter can narrow down small groups, so summary-only access should go to trusted people.
 
 ## Facility admins
