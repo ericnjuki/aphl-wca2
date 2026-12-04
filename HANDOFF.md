@@ -12,15 +12,17 @@ mobile 390px) and the real nginx image built with `BASE_PATH=/wca` (refresh on `
 
 ## In progress
 
-Plan stays `in-progress`: it's tested but not deployed. Deploy is blocked on the real demo credentials (TODO → Now).
+Plan stays `in-progress`. **UAT runs `feat/landing-page` (`b9ca3b0`), not `main`** (deployed 2026-12-04 for the
+user to review; the user said don't merge into `main` yet). Waiting on the user's UAT feedback and the real demo
+credentials (TODO → Now). Prod and `main` are unchanged.
 
 ## Next
 
 1. Get the real sandbox facility-admin credentials from the user, swap them into `public-paths.ts` and commit.
 2. Optional polish to raise with the user: `survey.png` shows only 1 answer, and `reviews.png` clips its last row.
    Retaking them needs the demo DB rebuilt. Also the image-size item in TODO → Later.
-3. Merge `feat/landing-page` into `main`, then deploy UAT and then prod, each with the user's go-ahead. Then mark the
-   plan `done`, archive it and delete the branch.
+3. Once the user signs off UAT: merge `feat/landing-page` into `main`, switch UAT back to `main` (`git checkout main
+   && git pull`), deploy prod with the user's go-ahead, then mark the plan `done`, archive it and delete the branch.
 
 ## Gotchas
 
