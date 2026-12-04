@@ -17,8 +17,9 @@ Plan status `in-progress`: the code is complete but **not yet live-tested**. No 
 
 ## Next
 
-1. Report to the user and ask for the go-ahead on the live test pass (the plan's Checks section: signed out, signed in,
-   theme, mobile width, plus nginx serving `/wca/docs` on refresh and `/wca/files/wca-overview.pdf`).
+1. **Run the live test pass. The user approved it on 2026-12-04, so don't ask again.** Cover the plan's Checks section:
+   signed out, signed in, theme, mobile width, plus nginx serving `/wca/docs` on refresh and
+   `/wca/files/wca-overview.pdf`. Use a scratch `DB_PATH`, `VITE_API_URL=/api/v1` and Playwright.
 2. Screenshot polish to raise: `survey.png` shows only 1 answer, and `reviews.png` clips its last row. Retaking
    them needs the demo DB rebuilt, because the scratch DB was deleted.
 3. Before deploy: the real demo credentials (TODO → Now). Then merge into `main` and deploy UAT, then prod, each with
