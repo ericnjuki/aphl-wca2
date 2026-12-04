@@ -6,7 +6,7 @@ _Updated: 2026-12-04_
 ## Last session
 
 2026-12-04: fixed "public pages don't scroll" (`931e5f8`, on UAT; see DECISIONS → Gotchas). Then, per the user's
-UAT review (`f172da1`, tested on dev, **not yet on UAT**): renamed to "Workforce Competency Assessment Tool" (header,
+UAT review (`f172da1`, verified on dev and UAT): renamed to "Workforce Competency Assessment Tool" (header,
 hero, in-app docs); hid every language mention (stats figure, Multilingual card, login switcher: commented out)
 and pinned i18n to English (`lng: "en"` in `src/i18n/config.ts`); fixed the gallery Reviews tab showing the
 individual report (lazy `<img>` kept its old picture when `src` changed; now keyed by shot).
@@ -14,17 +14,14 @@ individual report (lazy `<img>` kept its old picture when `src` changed; now key
 ## In progress
 
 Plan [plans/2026-12-04-landing-page.md](plans/2026-12-04-landing-page.md) stays `in-progress`. UAT runs
-`feat/landing-page` at `931e5f8`; `f172da1` is pushed but **the UAT redeploy was blocked by the auto-mode
-permission check**: it needs the user's go-ahead. The user said don't merge into `main` yet. Prod and `main` are unchanged.
+`feat/landing-page` at `77240e1` (all of the above). The user said don't merge into `main` yet. Prod and `main` are unchanged.
 
 ## Next
 
-1. With the user's go-ahead, redeploy the branch to UAT (`git pull` + overlay rebuild) and re-check the gallery
-   tabs, names and no language mentions on https://wca.ken-info.org/.
-2. Get the real sandbox facility-admin credentials from the user, swap them into `public-paths.ts` and commit.
-3. Optional polish to raise with the user: `survey.png` shows only 1 answer, and `reviews.png` clips its last row.
+1. Get the real sandbox facility-admin credentials from the user, swap them into `public-paths.ts` and commit.
+2. Optional polish to raise with the user: `survey.png` shows only 1 answer, and `reviews.png` clips its last row.
    Retaking them needs the demo DB rebuilt. Also the image-size item in TODO → Later.
-4. Once the user signs off UAT: merge `feat/landing-page` into `main`, switch UAT back to `main` (`git checkout main
+3. Once the user signs off UAT: merge `feat/landing-page` into `main`, switch UAT back to `main` (`git checkout main
    && git pull`), deploy prod with the user's go-ahead, then mark the plan `done`, archive it and delete the branch.
 
 ## Gotchas
