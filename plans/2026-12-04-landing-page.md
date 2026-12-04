@@ -17,8 +17,9 @@ the tool, not on a login screen.
      stripped.
    - It calls `checkAuth` itself and redirects to `/` when already signed in.
    - The dead "Terms" and "Privacy" links (both point at `/`) are removed.
-4. **Shared public header:** wordmark, then *Overview · Capabilities · Docs · Developers · Overview PDF*, then the
-   theme toggle and sign-in.
+4. **Shared public header:** wordmark, then *Overview · Capabilities · Docs* (user, 2026-12-04: no Developers or
+   Overview PDF links, to keep it uncrowded), then the theme toggle and sign-in. The theme toggle must stay in place
+   at every width; the mockup misplaced it when narrowed.
 5. **Docs are public.** `/docs` signed out renders in the public shell (header and footer). Signed in, it keeps the
    app sidebar.
    - Routing stays low-churn: the existing auth gate lets an allowlist of public paths (`/`, `/docs`) through to a
@@ -47,6 +48,10 @@ the tool, not on a login screen.
     A follow-up TODO covers the translation. `common.json` is not touched.
 
 Not in scope: changing the product name in the app shell, translations of the landing copy, analytics.
+
+## Layout
+
+Mockup A (product split), chosen by the user on 2026-12-04. The mockup's HTML is in `temp/landing-mockups/mockup-a.html`.
 
 ## Product name (needs confirmation)
 
@@ -98,8 +103,11 @@ the About copy. Getting-started's stale "LabWorkforce" becomes the same name.
    - Strengthen quality improvement and workforce planning.
    - Develop standardized position descriptions.
 8. **Screenshots:** survey, individual report (radar), reviews queue.
-9. **Closing CTA band:** *Already part of a deployment? Sign in with the account your administrator gave you.*
-   [Sign in]. *Setting it up for your country?* [Read the docs] [Developer guide].
+9. **Closing CTA band** (user, 2026-12-04), left half **Try out the tool**: a *Try it* button reveals a demo username
+   and password, each with a copy button, plus *Open the demo* (opens https://labworkforce.online/ in a new tab).
+   Right half unchanged: *Setting it up for your country?* [Read the docs] [Developer guide].
+   **Open:** which demo account. It's shown publicly, so it should be a staff/facility-admin user in the test
+   sandbox county (excluded from reports), not an admin. Creating it on prod is a prod change and needs the go-ahead.
 10. **Footer:**
     - MOH Kenya, APHL and CDC logos.
     - The CDC funding acknowledgement word for word from the PDF: *"This project was 100% funded with federal funds,

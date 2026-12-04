@@ -12,8 +12,8 @@ was moved to `apps/web/public/docs/wca-overview.pdf`.
 
 ## In progress
 
-Branch `feat/landing-page`, awaiting the user's sign-off on the plan, a mockup pick (A product split, B photo-led,
-C lean walkthrough) and the product name in the plan's "Product name" section. No app code is written yet.
+Branch `feat/landing-page`. Mockup A chosen and the user's notes are in the plan. Still open: sign-off, product name and the demo
+account for "Try out the tool" (plan item 9 in Sections). No app code is written yet.
 
 ## Next
 
