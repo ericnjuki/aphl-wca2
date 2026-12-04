@@ -12,6 +12,11 @@
 
 ## Later
 
+- (2026-12-04) Landing `Shot` `<img>`s have no width/height, so on a cold cache the header "Capabilities" link lands
+  ~76px low (an image above loads after the scroll). Give the images intrinsic sizes (`PublicHomePage.tsx`).
+
+- (2026-12-04) Bare `/wca` (no trailing slash) 404s under nginx; add a `location = ${BASE_PATH}` → `${BASE_PATH}/` redirect.
+
 - (2026-12-04) Translate the landing copy (`apps/web/src/locales/en/landing.json`) into sw and pt; they fall back to English.
 
 - (2026-11-10) Deferred: blank page after deploy (stale `index.html` → 404 on lazy chunks, "Failed to fetch
