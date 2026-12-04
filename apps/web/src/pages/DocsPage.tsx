@@ -8,6 +8,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ContentLayout } from "@/components/admin-panel/content-layout";
 import { Badge } from "@/components/ui/badge";
 import { getDocsForVersion, type DocSection } from "@/docs";
+import { fillLabels } from "@/docs/fill-labels";
+import { useConfigStore } from "@/store/config";
 
 // Markdown renderers — mirror the reference UI: sectioned headings, hover
 // rows on tables, inline/block code pill styling, and blockquotes.
@@ -125,6 +127,7 @@ function DocsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const labels = useConfigStore((s) => s.labels);
   const activeSection = sections.find((s) => s.slug === activeSlug);
 
   function pickSection(slug: string) {
@@ -195,7 +198,7 @@ function DocsPage() {
                 remarkPlugins={[remarkGfm]}
                 components={mdComponents}
               >
-                {activeSection.content}
+                {fillLabels(activeSection.content, labels)}
               </ReactMarkdown>
             </div>
           ) : (
