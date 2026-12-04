@@ -10,10 +10,8 @@
     <script>
       (function () {
         const theme = localStorage.getItem("theme");
-        if (
-          theme === "dark" ||
-          (!theme && window.matchMedia("(prefers-color-scheme: dark)").matches)
-        ) {
+        // Light unless the user picked dark (the OS preference is ignored).
+        if (theme === "dark") {
           document.documentElement.classList.add("dark");
           document.documentElement.classList.remove("light");
         } else {
