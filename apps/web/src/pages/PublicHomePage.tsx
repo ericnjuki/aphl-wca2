@@ -8,7 +8,7 @@ import {
   Copy,
   Download,
   ExternalLink,
-  Globe,
+  // Globe, (Multilingual card hidden)
   LayoutGrid,
   LineChart,
   Lock,
@@ -42,7 +42,9 @@ function Shot({ shot, alt, bare, className }: { shot: ShotKey; alt: string; bare
           <span className="ml-2.5 text-[11px] text-muted-foreground">{SHOTS[shot].url}</span>
         </div>
       )}
-      <img src={publicPaths.asset(SHOTS[shot].file)} alt={alt} loading="lazy" className="block h-auto w-full" />
+      {/* key: a fresh <img> per shot. Changing src on an already-evaluated lazy <img> leaves the old
+          picture up and never fetches the new file (gallery tabs showed the wrong shot). */}
+      <img key={shot} src={publicPaths.asset(SHOTS[shot].file)} alt={alt} loading="lazy" className="block h-auto w-full" />
     </div>
   );
 }
@@ -176,13 +178,14 @@ export default function PublicHomePage() {
 
       {/* Numbers strip */}
       <div className="border-y border-border">
-        <div className={cn(wrap, "grid grid-cols-2 md:grid-cols-4")}>
+        <div className={cn(wrap, "grid grid-cols-3")}>
           {(
             [
               ["15", t("stats.domains")],
               ["117", t("stats.competencies")],
               ["511", t("stats.subCompetencies")],
-              ["3", t("stats.languages")],
+              // Languages hidden while the app is English-only (see src/i18n/config.ts).
+              // ["3", t("stats.languages")],
             ] as const
           ).map(([n, label], i) => (
             <div key={label} className={cn("py-6.5", i > 0 && "md:border-l md:border-border md:pl-6")}>
@@ -240,13 +243,14 @@ export default function PublicHomePage() {
               <p className="mt-1.5 text-sm text-muted-foreground">{t(`capabilities.${k}.body`)}</p>
             </div>
           ))}
+          {/* Multilingual card hidden while the app is English-only (see src/i18n/config.ts).
           <div className={cn(card, "flex items-center gap-4.5 md:col-span-2 lg:col-span-3")}>
             <IconTile><Globe /></IconTile>
             <div>
               <h3 className="text-base font-semibold">{t("capabilities.languages.title")}</h3>
               <p className="mt-1.5 text-sm text-muted-foreground">{t("capabilities.languages.body")}</p>
             </div>
-          </div>
+          </div> */}
         </div>
       </section>
 

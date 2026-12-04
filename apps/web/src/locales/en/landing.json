@@ -1,7 +1,7 @@
 {
   "brand": {
     "short": "WCA",
-    "name": "Workforce Competency Assessment"
+    "name": "Workforce Competency Assessment Tool"
   },
   "nav": {
     "overview": "Overview",
@@ -20,7 +20,7 @@
   "theme": "Switch theme",
   "hero": {
     "eyebrow": "Laboratory workforce competencies",
-    "title": "Workforce Competency Assessment",
+    "title": "Workforce Competency Assessment Tool",
     "lede": "Find the gaps in your laboratory workforce's knowledge, skills and abilities, and plan the training that closes them, from a single facility up to the whole country.",
     "readDocs": "Read the docs",
     "downloadPdf": "Download the overview (PDF)"

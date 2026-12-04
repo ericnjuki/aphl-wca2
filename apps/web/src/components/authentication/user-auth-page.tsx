@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { UserAuthForm } from "./user-auth-form";
 import { useMultiNamespaceTranslation } from "@/i18n/hooks";
-import { LanguageSwitcher } from "@/components/language-switcher";
+// import { LanguageSwitcher } from "@/components/language-switcher";
 import { publicPaths } from "@/components/public/public-paths";
 
 export function UserAuthPage() {
@@ -34,9 +34,10 @@ export function UserAuthPage() {
           </div>
           <UserAuthForm />
         </div>
+        {/* Language switcher hidden while the app is English-only (see src/i18n/config.ts).
         <div className="flex min-h-13 max-h-13 w-full items-center justify-center px-2 py-2">
           <LanguageSwitcher />
-        </div>
+        </div> */}
       </div>
     </div>
   );

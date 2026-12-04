@@ -1,6 +1,6 @@
 # For developers
 
-> **This page is for developers and implementers** who are setting up Workforce Competency Assessment (WCA) for their own country or organisation. If you only use the app, you can skip it.
+> **This page is for developers and implementers** who are setting up the Workforce Competency Assessment Tool (WCA) for their own country or organisation. If you only use the app, you can skip it.
 
 WCA is a pnpm/turbo monorepo: `apps/web` (React + Vite) and `apps/api` (Express + SQLite via sql.js). In production it runs as three Docker Compose services: the API, nginx (which serves the web build and proxies `/api`), and certbot (optional, for Let's Encrypt certificates).
 

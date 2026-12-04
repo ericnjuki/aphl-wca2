@@ -54,6 +54,10 @@ i18n
   .init({
     resources,
 
+    // Pinned to English while sw/pt are incomplete and the switchers are hidden (user, 2026-12-04).
+    // Remove this line to bring browser/localStorage language detection back.
+    lng: "en",
+
     // Fallback language
     fallbackLng: "en",
 
