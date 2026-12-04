@@ -12,13 +12,14 @@ was moved to `apps/web/public/docs/wca-overview.pdf`.
 
 ## In progress
 
-Branch `feat/landing-page`. Mockup A chosen and the user's notes are in the plan. Still open: sign-off, product name and the demo
-account for "Try out the tool" (plan item 9 in Sections). No app code is written yet.
+Branch `feat/landing-page`. Plan **signed off** (2026-12-04): Mockup A, the name "Workforce Competency Assessment",
+and a facility-admin demo account (placeholders `labuser` / `labpw` until the user sends the real ones). No app code yet.
 
 ## Next
 
-1. Get sign-off, set the plan to `signed-off`, then run the tracks in parallel: A (docs content subagent) and B
-   (demo data and screenshots subagent). Their prompts must carry the constraints in plan items 6, 7 and 10. Then D
+1. Start the build: launch track A (docs content) and track B (demo data and screenshots) as subagents in their own
+   worktrees, each with its own `pnpm install`. Their prompts carry the constraints in plan items 6, 7 and 10. Build
+   track D (router, public shell, landing page from `temp/landing-mockups/mockup-a.html`, `/login`, light default)
    on the main thread.
 2. Email (account created / password reset) waits on the user picking a mail provider (see TODO → Now).
 

@@ -1,6 +1,6 @@
 # Public landing page, public docs, light default theme
 
-**Status:** draft
+**Status:** signed-off (user, 2026-12-04)
 **Branch:** `feat/landing-page`
 **Why:** the IT director will present WCA at an ASLM conference. Visitors to the URL should land on a page that explains
 the tool, not on a login screen.
@@ -53,7 +53,7 @@ Not in scope: changing the product name in the app shell, translations of the la
 
 Mockup A (product split), chosen by the user on 2026-12-04. The mockup's HTML is in `temp/landing-mockups/mockup-a.html`.
 
-## Product name (needs confirmation)
+## Product name (confirmed by the user, 2026-12-04)
 
 Hero headline: **Workforce Competency Assessment**, with the eyebrow "Laboratory workforce competencies".
 "WCA" is used in the nav wordmark. The PDF's full name ("Laboratory Workforce Competencies Assessment Tool") goes in
@@ -106,8 +106,8 @@ the About copy. Getting-started's stale "LabWorkforce" becomes the same name.
 9. **Closing CTA band** (user, 2026-12-04), left half **Try out the tool**: a *Try it* button reveals a demo username
    and password, each with a copy button, plus *Open the demo* (opens https://labworkforce.online/ in a new tab).
    Right half unchanged: *Setting it up for your country?* [Read the docs] [Developer guide].
-   **Open:** which demo account. It's shown publicly, so it should be a staff/facility-admin user in the test
-   sandbox county (excluded from reports), not an admin. Creating it on prod is a prod change and needs the go-ahead.
+   **Demo account** (user, 2026-12-04): a facility admin in the test sandbox county. The user supplies the credentials;
+   until then the page uses placeholders `labuser` / `labpw`. Swap them in before deploying.
 10. **Footer:**
     - MOH Kenya, APHL and CDC logos.
     - The CDC funding acknowledgement word for word from the PDF: *"This project was 100% funded with federal funds,
