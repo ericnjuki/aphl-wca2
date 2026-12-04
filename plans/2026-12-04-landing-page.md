@@ -37,7 +37,7 @@ the tool, not on a login screen.
    - The landing header gets the existing sun/moon `ModeToggle`.
    - **User-visible:** existing users who never picked a theme and run OS dark mode flip to light. Recovery is one
      click on the toggle, which is remembered.
-9. **Overview PDF** moved into the repo at `apps/web/public/docs/wca-overview.pdf` and linked from the nav, the
+9. **Overview PDF** moved into the repo at `apps/web/public/files/wca-overview.pdf` (not `public/docs/`: nginx's `try_files $uri/` would match the folder on a `/docs` refresh) and linked from the nav, the
    hero and the footer.
 10. **Demo data and screenshots.** A scratch local DB only (never UAT or prod), with the API run with
     `ORG_LEVEL1_LABEL=County ORG_LEVEL2_LABEL=Sub-county`.

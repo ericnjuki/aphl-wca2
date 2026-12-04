@@ -8,7 +8,7 @@ _Updated: 2026-12-04_
 2026-12-04: scoped the public landing page for the IT director's ASLM conference demo. Plan drafted in
 [plans/2026-12-04-landing-page.md](plans/2026-12-04-landing-page.md). Three HTML mockups are in
 `temp/landing-mockups/mockup-{a,b,c}.html` (gitignored), each with a switcher and a theme toggle. The overview PDF
-was moved to `apps/web/public/docs/wca-overview.pdf`.
+was moved to `apps/web/public/files/wca-overview.pdf`.
 
 ## In progress
 
