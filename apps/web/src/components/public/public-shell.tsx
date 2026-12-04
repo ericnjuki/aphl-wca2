@@ -6,7 +6,7 @@ import { PublicFooter } from "./public-footer";
 export function PublicShell({ children }: { children: React.ReactNode }) {
   return (
     <TooltipProvider delayDuration={0}>
-      <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <div className="public-shell flex min-h-screen flex-col bg-background text-foreground">
         <PublicHeader />
         <main className="flex-1">{children}</main>
         <PublicFooter />
