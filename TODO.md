@@ -4,10 +4,15 @@
 
 ## Now
 
+- (2026-12-04) Landing page: swap the demo placeholders (`labuser` / `labpw` in `apps/web/src/components/public/public-paths.ts`)
+  for the real sandbox facility-admin account before deploying. Waiting on the user.
+
 - (2026-11-12) Email for account-created / password-reset (no mail code exists yet). Separate plan after the
   role model. Open: which SMTP/provider (NPHL relay, M365, Brevo/SendGrid?) and whether to mail on create too.
 
 ## Later
+
+- (2026-12-04) Translate the landing copy (`apps/web/src/locales/en/landing.json`) into sw and pt; they fall back to English.
 
 - (2026-11-10) Deferred: blank page after deploy (stale `index.html` → 404 on lazy chunks, "Failed to fetch
   dynamically imported module"; a reload fixes it). `index.html` has no Cache-Control. Candidate fix:

@@ -5,23 +5,24 @@ _Updated: 2026-12-04_
 
 ## Last session
 
-2026-12-04: scoped the public landing page for the IT director's ASLM conference demo. Plan drafted in
-[plans/2026-12-04-landing-page.md](plans/2026-12-04-landing-page.md). Three HTML mockups are in
-`temp/landing-mockups/mockup-{a,b,c}.html` (gitignored), each with a switcher and a theme toggle. The overview PDF
-was moved to `apps/web/public/files/wca-overview.pdf`.
+2026-12-04: built [plans/2026-12-04-landing-page.md](plans/2026-12-04-landing-page.md) on `feat/landing-page`. That covers
+the light default, the public header, the landing page, `/login`, the public docs shell, the docs label tokens and
+developer guide (track A), and the demo screenshots (track B). Both tracks are merged and their worktrees removed.
+Web tsc is at 61 errors (baseline 62, no new ones), vitest passes 76/76, and the build is green.
+The PDF moved to `public/files/`, because a `public/docs/` folder clashes with `/docs` under nginx's `try_files $uri/`.
 
 ## In progress
 
-Branch `feat/landing-page`. Plan **signed off** (2026-12-04): Mockup A, the name "Workforce Competency Assessment",
-and a facility-admin demo account (placeholders `labuser` / `labpw` until the user sends the real ones). No app code yet.
+Plan status `in-progress`: the code is complete but **not yet live-tested**. No browser pass has been run yet.
 
 ## Next
 
-1. Start the build: launch track A (docs content) and track B (demo data and screenshots) as subagents in their own
-   worktrees, each with its own `pnpm install`. Their prompts carry the constraints in plan items 6, 7 and 10. Build
-   track D (router, public shell, landing page from `temp/landing-mockups/mockup-a.html`, `/login`, light default)
-   on the main thread.
-2. Email (account created / password reset) waits on the user picking a mail provider (see TODO → Now).
+1. Report to the user and ask for the go-ahead on the live test pass (the plan's Checks section: signed out, signed in,
+   theme, mobile width, plus nginx serving `/wca/docs` on refresh and `/wca/files/wca-overview.pdf`).
+2. Screenshot polish to raise: `survey.png` shows only 1 answer, and `reviews.png` clips its last row. Retaking
+   them needs the demo DB rebuilt, because the scratch DB was deleted.
+3. Before deploy: the real demo credentials (TODO → Now). Then merge into `main` and deploy UAT, then prod, each with
+   the user's go-ahead.
 
 ## Gotchas
 

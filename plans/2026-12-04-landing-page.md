@@ -1,6 +1,6 @@
 # Public landing page, public docs, light default theme
 
-**Status:** signed-off (user, 2026-12-04)
+**Status:** in-progress (signed off by the user, 2026-12-04)
 **Branch:** `feat/landing-page`
 **Why:** the IT director will present WCA at an ASLM conference. Visitors to the URL should land on a page that explains
 the tool, not on a login screen.
