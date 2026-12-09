@@ -14,6 +14,7 @@ import users from './1.0.0/users.md?raw';
 import assessments from './1.0.0/assessments.md?raw';
 // @ts-expect-error — Vite ?raw imports return strings
 import setup from './1.0.0/setup.md?raw';
+import developers from './1.0.0/developers.md?raw';
 
 export interface DocSection {
   slug: string;
@@ -31,6 +32,7 @@ export const DOCS_REGISTRY: Record<string, DocSection[]> = {
     { slug: 'users',           title: 'Users',             content: users          as string },
     { slug: 'assessments',     title: 'Assessments',       content: assessments    as string },
     { slug: 'setup',           title: 'Setup',             content: setup          as string },
+    { slug: 'developers',      title: 'For developers',    content: developers     as string },
   ],
 };
 

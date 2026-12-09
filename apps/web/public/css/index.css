@@ -32,6 +32,13 @@ body {
   overflow: hidden;
 }
 
+/* Public pages (landing, docs) scroll as a normal document; the signed-in app keeps the locked frame. */
+html:has(.public-shell),
+html:has(.public-shell) body {
+  height: auto;
+  overflow: visible;
+}
+
 /* html:not([data-theme-set]) body {
   opacity: 0;
 } */

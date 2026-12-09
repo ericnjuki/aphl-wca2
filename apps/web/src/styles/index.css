@@ -274,11 +274,6 @@
     }
   }
 
-  @media (prefers-color-scheme: dark) {
-    html {
-      color-scheme: dark;
-    }
-  }
 
   .text-area-resize-none {
     textarea {
@@ -561,3 +556,7 @@
 .sd-action-bar .sv-action:has(.sd-navigation__start-btn) {
   display: flex;
 }
+
+/* Native controls and scrollbars follow the chosen theme, not the OS (light is the default). */
+html.light { color-scheme: light; }
+html.dark { color-scheme: dark; }

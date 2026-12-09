@@ -4,6 +4,8 @@ import { getDb, persistDb } from './db/database';
 import { runMigrations } from './db/migrations';
 import { runSeed } from './db/seed';
 import { seedAssessments } from './db/seed-assessments';
+import { applyDemoData } from './db/demo-data';
+import { ensureDemoAdmin } from './lib/demo-admin';
 import { backfillResponses } from './scripts/backfill-responses';
 
 async function start(): Promise<void> {
@@ -13,6 +15,8 @@ async function start(): Promise<void> {
   await runSeed(db);
   await seedAssessments();
   backfillResponses();
+  await applyDemoData(env.demoData);
+  await ensureDemoAdmin();
   persistDb();
 
   const server = app.listen(env.port, () => {

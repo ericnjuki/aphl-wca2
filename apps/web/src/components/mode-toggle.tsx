@@ -10,14 +10,16 @@ import {
   TooltipProvider,
 } from "@/components/ui/tooltip";
 import { getCurrentTheme, handleThemeChange } from "@/lib/theme";
+import { cn } from "@/lib/utils";
 
-export function ModeToggle() {
+/** className tweaks the button, e.g. the website header shows it as a bare icon. */
+export function ModeToggle({ className }: { className?: string }) {
   return (
     <TooltipProvider disableHoverableContent>
       <Tooltip delayDuration={100}>
         <TooltipTrigger asChild>
           <Button
-            className="rounded-full w-8 h-8 bg-background mr-2"
+            className={cn("rounded-full w-8 h-8 bg-background mr-2", className)}
             variant="outline"
             size="icon"
             onClick={() => {

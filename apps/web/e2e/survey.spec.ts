@@ -12,7 +12,7 @@ function watchPageErrors(page: Page): string[] {
 }
 
 async function login(page: Page) {
-  await page.goto("/");
+  await page.goto("/wca/");
   await page.locator("#auth-login").fill(TEST_ADMIN_USERNAME);
   await page.locator("#auth-password").fill(TEST_ADMIN_PASSWORD);
   await page.getByRole("button", { name: /login|sign in/i }).click();
@@ -48,10 +48,9 @@ test.describe("Survey UX tweaks", () => {
     expect(imp.ok(), await imp.text()).toBeTruthy();
 
     // Open the survey straight on Informatics.
-    // NOTE: SurveyPage is mounted at the root path "/" (not "/survey").
-    // The route config in main.tsx is: { path: baseUrl, element: <SurveyPage /> }
-    // where baseUrl defaults to "/".
-    await page.goto("/?domain=INF");
+    // NOTE: SurveyPage is the app home, "/wca/" (not "/survey"); "/" is the
+    // public landing page. See src/lib/paths.ts.
+    await page.goto("/wca/?domain=INF");
 
     // Start page shows the intro sections — scoped to #surveyContainer so we
     // don't accidentally match stray text elsewhere on the page.

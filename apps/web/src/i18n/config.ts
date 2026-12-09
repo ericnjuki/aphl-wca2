@@ -6,6 +6,8 @@ import LanguageDetector from "i18next-browser-languagedetector";
 // Import translation files directly for bundling
 import enCommon from "@/locales/en/common.json";
 import enApp from "@/locales/en/app.json";
+// Landing-page copy is English only for now; sw/pt fall back to it (fallbackLng).
+import enLanding from "@/locales/en/landing.json";
 import swCommon from "@/locales/sw/common.json";
 import swApp from "@/locales/sw/app.json";
 import ptCommon from "@/locales/pt/common.json";
@@ -18,13 +20,14 @@ export const SUPPORTED_LANGUAGES = ["en", "sw", "pt"] as const;
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
 // Define available namespaces
-export const NAMESPACES = ["common", "app"] as const;
+export const NAMESPACES = ["common", "app", "landing"] as const;
 export type Namespace = (typeof NAMESPACES)[number];
 
 const resources = {
   en: {
     common: enCommon,
     app: enApp,
+    landing: enLanding,
   },
   sw: {
     common: swCommon,
@@ -51,6 +54,10 @@ i18n
   .init({
     resources,
 
+    // Pinned to English while sw/pt are incomplete and the switchers are hidden (user, 2026-12-04).
+    // Remove this line to bring browser/localStorage language detection back.
+    lng: "en",
+
     // Fallback language
     fallbackLng: "en",
 
@@ -61,7 +68,7 @@ i18n
     defaultNS: "common",
 
     // Available namespaces
-    ns: ["common", "app"],
+    ns: ["common", "app", "landing"],
 
     // Language to use if translations in user language are not available
     fallbackNS: "common",

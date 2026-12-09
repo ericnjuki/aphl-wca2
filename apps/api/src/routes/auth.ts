@@ -6,6 +6,9 @@ import { strictLimiter } from '../middleware/rateLimiter';
 import { createError } from '../middleware/errorHandler';
 import { withRegions } from '../lib/org';
 import { userInTestFacility } from '../lib/test-org';
+import env from '../config/env';
+import { demoAdminConfig, isDemoAdminName, type DemoLogin } from '../lib/demo-admin';
+import { DEMO_PASSWORD } from '../db/demo-data';
 
 interface UserRow extends Record<string, unknown> {
   id: number;
@@ -19,6 +22,14 @@ interface UserRow extends Record<string, unknown> {
   is_enabled: number;
   national_id: string;
   id_type: string;
+}
+
+/**
+ * Shared logins whose password stays fixed: anyone in PASSWORD_LOCKED_USERS,
+ * and the demo admin (DEMO_ADMIN_USERNAME).
+ */
+function isPasswordLocked(user: UserRow): boolean {
+  return env.passwordLockedUsers.has(user.user_name.toLowerCase()) || isDemoAdminName(user.user_name);
 }
 
 /** Strip sensitive fields before sending to the client. */
@@ -61,7 +72,9 @@ router.post(
         return next(createError('Invalid credentials', 401));
       }
 
-      const requirePasswordChange = Boolean(user.is_first_login);
+      // A locked account can't change its password, so it's never asked to
+      // (e.g. after an admin reset, it keeps the temporary password).
+      const requirePasswordChange = Boolean(user.is_first_login) && !isPasswordLocked(user);
 
       // Regenerate session to prevent session fixation.
       req.session.regenerate((err) => {
@@ -117,6 +130,11 @@ router.post(
   requireAuth,
   async (req: Request, res: Response, next: NextFunction) => {
     try {
+      const [self] = query<UserRow>('SELECT * FROM users WHERE id = ?', [req.session.userId!]);
+      if (self && isPasswordLocked(self)) {
+        return next(createError('Password changes are disabled for this account', 403));
+      }
+
       const { current_password, new_password } = req.body as {
         current_password?: string;
         new_password?: string;
@@ -166,5 +184,30 @@ router.post(
     }
   },
 );
+
+/**
+ * Public: the demo logins to show under the login form. Empty on a normal
+ * install. The demo admin is listed when DEMO_ADMIN_USERNAME/PASSWORD are set;
+ * the staff and monitor logins of DEMO_DATA=seed when they exist.
+ */
+router.get('/demo-logins', (_req: Request, res: Response, next: NextFunction) => {
+  try {
+    const logins: DemoLogin[] = [];
+    const admin = demoAdminConfig();
+    if (admin && query('SELECT 1 FROM users WHERE user_name = ? COLLATE NOCASE AND is_enabled = 1', [admin.username]).length) {
+      logins.push({ role: 'admin', ...admin });
+    }
+    if (env.demoData.trim().toLowerCase() === 'seed') {
+      for (const u of ['staff', 'monitor']) {
+        if (query('SELECT 1 FROM users WHERE user_name = ? AND email = ?', [u, `${u}@demo.invalid`]).length) {
+          logins.push({ role: u, username: u, password: DEMO_PASSWORD });
+        }
+      }
+    }
+    res.json({ logins });
+  } catch (err) {
+    next(err);
+  }
+});
 
 export default router;

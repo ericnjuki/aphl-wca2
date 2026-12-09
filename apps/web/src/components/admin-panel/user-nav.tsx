@@ -1,6 +1,8 @@
 "use client";
 
-import { LogOut } from "lucide-react";
+import { Globe, LogOut } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -19,13 +21,14 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useCommonTranslation } from "@/i18n/hooks";
 import { useAuthStore } from "@/store/auth";
+import { siteBase } from "@/lib/paths";
 
 export function UserNav() {
   const { t } = useCommonTranslation();
+  const { t: tl } = useTranslation("landing");
   const { user, logout } = useAuthStore();
 
-  const ENV = import.meta.env;
-  const baseUrl = (ENV.VITE_BASE_URL as string | undefined) || "/";
+  const baseUrl = siteBase;
 
   const displayName = user ? `${user.first_name} ${user.last_name}` : "Guest";
 
@@ -73,6 +76,13 @@ export function UserNav() {
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
+        {/* Back to the public website at / (the app lives under /wca/). */}
+        <DropdownMenuItem className="hover:cursor-pointer" asChild>
+          <Link to={siteBase}>
+            <Globe className="w-4 h-4 mr-3 text-muted-foreground" />
+            {tl("website")}
+          </Link>
+        </DropdownMenuItem>
         <DropdownMenuItem
           className="hover:cursor-pointer"
           onClick={() => logout()}

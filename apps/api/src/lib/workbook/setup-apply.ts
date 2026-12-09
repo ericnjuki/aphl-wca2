@@ -11,6 +11,7 @@ import { TAB } from './setup-format';
 import type { OrgOp, OrgTab } from './setup-org';
 import type { UserOp } from './setup-users';
 import type { SetupOps } from './setup-planner';
+import { isDemoAdminId } from '../demo-admin';
 
 export interface Credential { name: string; email: string; username: string; temp_password: string }
 
@@ -136,6 +137,8 @@ function setOrgUnits(userId: number, regionCodes: string, districtCodes: string)
 }
 
 function writeUser(op: UserOp, prepared: PreparedUser | undefined): void {
+  // The shared demo admin is left exactly as it is (it can't be disabled or demoted by an import).
+  if (op.kind !== 'add' && typeof op.id === 'number' && isDemoAdminId(op.id)) return;
   const v = op.values;
   if (op.kind === 'disable') {
     execute(`UPDATE users SET is_enabled = 0, updated_at = datetime('now') WHERE id = ?`, [op.id]);

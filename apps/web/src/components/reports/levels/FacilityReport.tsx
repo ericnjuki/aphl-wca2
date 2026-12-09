@@ -11,9 +11,9 @@ import { ReportKpiCards } from '../ReportKpiCards';
 import { PrivacyHiddenNotice } from '../PrivacyHiddenNotice';
 import { UnassignedBanner } from '../UnassignedBanner';
 import { archivedLabel } from '@/lib/reports/archived';
+import { appBase } from "@/lib/paths";
 
-const ENV = import.meta.env;
-const baseUrl = ENV.VITE_BASE_URL || '/';
+const baseUrl = appBase;
 
 interface Props { facilityId: number }
 

@@ -55,6 +55,7 @@ import { listKey, listPath, isArchived, ARCHIVED_HINT } from "@/lib/setup/archiv
 import { DistrictsTab } from "@/components/setup/DistrictsTab";
 import { groupDistrictsByRegion, type District } from "@/lib/setup/districts";
 import { useOrgLabels } from "@/store/config";
+import { siteBase } from "@/lib/paths";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -626,8 +627,7 @@ function makeSimpleFns(path: string) {
 
 // ── Get started (no regions yet) ──────────────────────────────────────────────
 
-const ENV = import.meta.env;
-const baseUrl = ENV.VITE_BASE_URL || "/";
+const baseUrl = siteBase;
 
 function GetStartedCard({ onExport, onImport, onManual }: { onExport: () => void; onImport: () => void; onManual: () => void }) {
   return (

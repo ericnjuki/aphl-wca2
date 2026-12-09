@@ -5,6 +5,9 @@ import MainPage from '@/pages/MainPage';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/store/auth';
 
+// The app's sign-in gate, mounted at /wca/. Signed out, any /wca/... path
+// shows the login form in place (so deep links survive sign-in); signed in,
+// it shows the app. The public website at / is PublicLayout's job.
 function LandingPage() {
   const { isLoading, isAuthenticated, requirePasswordChange, checkAuth } = useAuthStore();
 

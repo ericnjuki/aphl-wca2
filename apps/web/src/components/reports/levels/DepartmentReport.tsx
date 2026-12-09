@@ -7,9 +7,9 @@ import { MaturityBreakdownTable } from '../MaturityBreakdownTable';
 import { ChartSkeleton } from '../ChartSkeleton';
 import { ReportError } from '../ReportError';
 import { ReportKpiCards } from '../ReportKpiCards';
+import { appBase } from "@/lib/paths";
 
-const ENV = import.meta.env;
-const baseUrl = ENV.VITE_BASE_URL || '/';
+const baseUrl = appBase;
 
 interface Props { departmentId: number; facilityId: number | null }
 

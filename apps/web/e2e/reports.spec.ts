@@ -12,7 +12,7 @@ function watchPageErrors(page: Page): string[] {
 }
 
 async function login(page: Page) {
-  await page.goto('/');
+  await page.goto('/wca/');
   await page.locator('#auth-login').fill(TEST_ADMIN_USERNAME);
   await page.locator('#auth-password').fill(TEST_ADMIN_PASSWORD);
   await page.getByRole('button', { name: /login|sign in/i }).click();

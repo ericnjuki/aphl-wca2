@@ -99,7 +99,8 @@ const mdComponents: Components = {
 
 const DOCS_VERSION = "1.0.0";
 
-function DocsPage() {
+/** variant "public": inside the website shell at /docs; "app": inside the app at /wca/docs. */
+function DocsPage({ variant = "app" }: { variant?: "public" | "app" }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const [sections, setSections] = useState<DocSection[]>([]);
   const [docsVersion, setDocsVersion] = useState(DOCS_VERSION);
@@ -107,6 +108,8 @@ function DocsPage() {
     searchParams.get("section"),
   );
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  // On the website the docs sit under the public header (60px + border) instead of the app's.
+  const inApp = variant === "app";
 
   useEffect(() => {
     const docs = getDocsForVersion(DOCS_VERSION);
@@ -130,14 +133,19 @@ function DocsPage() {
   function pickSection(slug: string) {
     setActiveSlug(slug);
     setSearchParams({ section: slug }, { replace: true });
+    // On the website the page itself scrolls, so start the new section at the top.
+    if (!inApp) window.scrollTo({ top: 0 });
   }
 
-  return (
-    <ContentLayout nav={<h1 className="font-bold text-sm">Docs</h1>}>
-      <div className="flex w-full h-[calc(100vh-26px-56px)]">
+  const body = (
+      // In the app the docs fill a fixed-height panel and scroll inside it. On the website they
+      // flow with the page (one scrollbar, footer at the end) and the contents list stays pinned.
+      <div className={`flex w-full ${inApp ? "h-[calc(100vh-26px-56px)]" : ""}`}>
         {/* ── Left: Table of Contents (collapsible) ────────────── */}
         <div
           className={`shrink-0 overflow-y-auto border-r border-border transition-[width] duration-200 ease-in-out ${
+            inApp ? "" : "sticky top-[61px] self-start h-[calc(100vh-61px)]"
+          } ${
             sidebarCollapsed ? "w-10" : "w-64"
           }`}
         >
@@ -185,7 +193,7 @@ function DocsPage() {
         </div>
 
         {/* ── Right: Content ───────────────────────────────────── */}
-        <div className="w-full flex-1 overflow-y-auto p-6">
+        <div className={`w-full flex-1 p-6 ${inApp ? "overflow-y-auto" : "min-w-0"}`}>
           {activeSection ? (
             // `mx-auto` keeps the reading column at a comfortable width
             // but centers it in the available space — otherwise collapsing
@@ -205,7 +213,12 @@ function DocsPage() {
           )}
         </div>
       </div>
-    </ContentLayout>
+  );
+
+  return inApp ? (
+    <ContentLayout nav={<h1 className="font-bold text-sm">Docs</h1>}>{body}</ContentLayout>
+  ) : (
+    body
   );
 }
 

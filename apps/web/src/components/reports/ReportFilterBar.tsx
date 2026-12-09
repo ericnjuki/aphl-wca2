@@ -18,9 +18,9 @@ import { useReportsFiltersStore } from '@/store/reports-filters';
 import { useAuthStore } from '@/store/auth';
 import { isSummaryOnlyRole } from '@/lib/roles';
 import type { ReportLevel } from '@/types/reports';
+import { appBase } from "@/lib/paths";
 
-const ENV = import.meta.env;
-const baseUrl = ENV.VITE_BASE_URL || '/';
+const baseUrl = appBase;
 
 interface Crumb { label: string; to?: string }
 

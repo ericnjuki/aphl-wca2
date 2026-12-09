@@ -1,6 +1,7 @@
 {
   "app": {
-    "name": "LabWorkforce",
+    "name": "Workforce Competency Assessment",
+    "short": "WCA",
     "tagline": "Laboratory workforce competency assessments",
     "description": "Plan, run and review competency assessments across facilities"
   },

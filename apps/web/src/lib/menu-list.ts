@@ -16,6 +16,7 @@ import {
   USER_MANAGER_ROLES,
   type Role as UserRole,
 } from "@/lib/roles";
+import { appBase } from "@/lib/paths";
 
 type Submenu = {
   href: string;
@@ -39,8 +40,7 @@ type Group = {
   menus: Menu[];
 };
 
-const ENV = import.meta.env;
-const baseUrl = ENV.VITE_BASE_URL || "/";
+const baseUrl = appBase;
 
 export type Role = UserRole | null;
 

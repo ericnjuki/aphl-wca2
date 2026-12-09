@@ -32,11 +32,11 @@ function NotFoundPage() {
             <div className="w-5.5 overflow-hidden">
               <img
                 src={logoImage}
-                alt="labworkforce"
+                alt="Workforce Competency Assessment"
                 className="h-6 object-cover object-left logo"
               />
             </div>
-            <div className="ml-2 mt-0.5">LabWorkforce</div>
+            <div className="ml-2 mt-0.5">WCA</div>
           </div>
           <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">
             {title}

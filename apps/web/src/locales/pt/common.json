@@ -1,6 +1,7 @@
 {
   "app": {
-    "name": "LabWorkforce",
+    "name": "Workforce Competency Assessment",
+    "short": "WCA",
     "tagline": "Avaliações de competências da força laboral do laboratório",
     "description": "Planear, realizar e rever avaliações de competências entre instalações"
   },

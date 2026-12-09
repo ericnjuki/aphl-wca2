@@ -1,0 +1,151 @@
+{
+  "brand": {
+    "name": "Workforce Competency Assessment"
+  },
+  "nav": {
+    "docs": "Docs",
+    "tool": "Tool",
+    "github": "GitHub",
+    "developers": "Developer guide",
+    "overviewPdf": "Overview PDF",
+    "home": "Home"
+  },
+  "openApp": "Open the app",
+  "website": "Website",
+  "backToWebsite": "Back to the website",
+  "theme": "Switch theme",
+  "hero": {
+    "eyebrow": "Laboratory workforce competencies",
+    "title": "Workforce Competency Assessment",
+    "lede": "Find the gaps in your laboratory workforce's knowledge, skills and abilities, and plan the training that closes them, from a single facility up to the whole country.",
+    "tryOnline": "Try online",
+    "readDocs": "Read the docs"
+  },
+  "stats": {
+    "domains": "assessment domains",
+    "competencies": "competencies",
+    "subCompetencies": "sub-competencies",
+    "languages": "languages: English, Kiswahili, Português"
+  },
+  "about": {
+    "eyebrow": "How it works",
+    "title": "From self-assessment to a national picture",
+    "body": "Workforce Competency Assessment (WCA) is an online assessment for laboratory and informatics personnel. Staff rate themselves against a structured competency framework; supervisors review the results; managers see where the gaps are, by facility, district, region and nationally, so training goes where it is needed most."
+  },
+  "steps": {
+    "setup": {
+      "title": "Set up your organisation",
+      "body": "Import regions, districts, facilities, departments and users from one Excel workbook, with a full preview before anything is saved."
+    },
+    "assess": {
+      "title": "Staff self-assess",
+      "body": "Each person rates every competency on a four-level scale, from Beginner to Expert. Progress saves automatically, so an interrupted assessment can be resumed."
+    },
+    "review": {
+      "title": "Supervisors review",
+      "body": "Admins approve or return each submission, so reports count only validated results."
+    },
+    "gaps": {
+      "title": "See the gaps",
+      "body": "Reports roll up from each individual to the national level, with drill-down at every step."
+    }
+  },
+  "capabilities": {
+    "eyebrow": "Capabilities",
+    "title": "Everything a national rollout needs",
+    "reports": {
+      "title": "Drill-down reports",
+      "body": "National → region → district → facility → department → individual, with radar charts of each person's strengths and gaps."
+    },
+    "framework": {
+      "title": "Structured framework",
+      "body": "15 domains across General, Cross-cutting Technical and Specialized areas, kept up to date from an Excel catalogue."
+    },
+    "roles": {
+      "title": "Role-based access",
+      "body": "Three roles: admins, staff and monitors. Monitors see summary reports for their assigned regions; groups of fewer than three are hidden to protect privacy."
+    },
+    "review": {
+      "title": "Review workflow",
+      "body": "Approve or reject with notes; only approved assessments count towards reports."
+    },
+    "exports": {
+      "title": "Exports",
+      "body": "Download any report as PDF, Excel or CSV for briefings and planning."
+    },
+    "languages": {
+      "title": "Multilingual",
+      "body": "English, Kiswahili and Português, with light and dark themes."
+    }
+  },
+  "scope": {
+    "eyebrow": "Assessment scope",
+    "title": "15 domains in three categories",
+    "general": {
+      "title": "General",
+      "note": "Skills every laboratory professional needs",
+      "domains": [
+        "Quality Management System",
+        "Workforce Training",
+        "Emergency Management & Response",
+        "Communication",
+        "Security",
+        "Management & Leadership",
+        "Ethics"
+      ]
+    },
+    "crosscutting": {
+      "title": "Cross-cutting technical",
+      "note": "Shared technical practice across sections",
+      "domains": [
+        "General Laboratory Practice",
+        "Safety",
+        "Surveillance",
+        "Informatics"
+      ]
+    },
+    "specialized": {
+      "title": "Specialized",
+      "note": "Discipline-specific competencies",
+      "domains": [
+        "Microbiology",
+        "Chemistry",
+        "Bioinformatics",
+        "Research"
+      ]
+    }
+  },
+  "objectives": {
+    "eyebrow": "Applications",
+    "title": "What it helps you do",
+    "items": [
+      "Identify training needs at organisational and individual level",
+      "Set clear performance expectations for staff",
+      "Assess individual performance",
+      "Strengthen quality improvement and workforce planning",
+      "Develop standardized position descriptions"
+    ]
+  },
+  "shots": {
+    "survey": "Self-assessment",
+    "individual": "Individual report",
+    "reviews": "Reviews",
+    "national": "National report"
+  },
+  "demo": {
+    "title": "Demo logins",
+    "use": "Use",
+    "body": "This is a demo deployment: use any of these accounts. Data here is for testing only.",
+    "roles": {
+      "admin": "Administrator: setup, users, reviews and all reports",
+      "staff": "Staff: take assessments, see your own report",
+      "monitor": "Monitor: summary reports for the assigned region"
+    }
+  },
+  "footer": {
+    "contact": "Questions? Contact APHL Global Health",
+    "logos": {
+      "aphl": "APHL"
+    }
+  }
+}

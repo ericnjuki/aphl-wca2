@@ -1,6 +1,6 @@
 {
   "authentication": {
-    "welcome": "Welcome Guest",
+    "welcome": "Sign in",
     "login": "login",
     "by_clicking_you_agree": "By clicking login, you agree to our",
     "terms_and_policies": "Terms of Service",

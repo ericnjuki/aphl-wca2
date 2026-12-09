@@ -10,6 +10,7 @@ services:
       NODE_ENV: production
       PORT: 3000
       DB_PATH: /app/apps/api/data/workforce.db
+      DEMO_DATA: ${DEMO_DATA:-}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost}
       SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET is required}
       SESSION_MAX_AGE_MS: ${SESSION_MAX_AGE_MS:-28800000}
@@ -24,6 +25,9 @@ services:
       ORG_LEVEL1_LABEL_PLURAL: ${ORG_LEVEL1_LABEL_PLURAL:-}
       ORG_LEVEL2_LABEL: ${ORG_LEVEL2_LABEL:-}
       ORG_LEVEL2_LABEL_PLURAL: ${ORG_LEVEL2_LABEL_PLURAL:-}
+      PASSWORD_LOCKED_USERS: ${PASSWORD_LOCKED_USERS:-}
+      DEMO_ADMIN_USERNAME: ${DEMO_ADMIN_USERNAME:-}
+      DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-}
       # Trust the first proxy hop (nginx) so X-Forwarded-* headers are honoured.
       TRUST_PROXY: "1"
     volumes:

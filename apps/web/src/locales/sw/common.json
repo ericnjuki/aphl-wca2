@@ -1,6 +1,7 @@
 {
   "app": {
-    "name": "LabWorkforce",
+    "name": "Workforce Competency Assessment",
+    "short": "WCA",
     "tagline": "Tathmini za uwezo wa wafanyakazi wa maabara",
     "description": "Panga, endesha na kagua tathmini za uwezo katika vituo vyote"
   },

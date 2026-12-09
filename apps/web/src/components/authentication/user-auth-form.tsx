@@ -5,10 +5,17 @@ import { Button } from "@/components/ui/button";
 import { useAuthStore } from "@/store/auth";
 import { useMultiNamespaceTranslation } from "@/i18n/hooks";
 
+/** Fills the form, e.g. from a demo login. Pass a new object each time to fill again. */
+export interface AuthPrefill {
+  login: string;
+  password: string;
+}
+
 export function UserAuthForm({
   className,
+  prefill,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
+}: React.HTMLAttributes<HTMLDivElement> & { prefill?: AuthPrefill | null }) {
   const login = useAuthStore((s) => s.login);
   const { t } = useMultiNamespaceTranslation(["common", "app"]);
 
@@ -16,6 +23,13 @@ export function UserAuthForm({
   const [password, setPassword] = React.useState("");
   const [isLoading, setIsLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    if (!prefill) return;
+    setLoginValue(prefill.login);
+    setPassword(prefill.password);
+    setError(null);
+  }, [prefill]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();

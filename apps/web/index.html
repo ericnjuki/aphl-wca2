@@ -5,15 +5,13 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="/css/index.css" />
-    <title>Workforce Competency</title>
+    <title>Workforce Competency Assessment</title>
     <!-- Inline theme script - runs immediately to prevent FOUC -->
     <script>
       (function () {
         const theme = localStorage.getItem("theme");
-        if (
-          theme === "dark" ||
-          (!theme && window.matchMedia("(prefers-color-scheme: dark)").matches)
-        ) {
+        // Light unless the user picked dark (the OS preference is ignored).
+        if (theme === "dark") {
           document.documentElement.classList.add("dark");
           document.documentElement.classList.remove("light");
         } else {

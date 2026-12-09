@@ -21,9 +21,9 @@ import { formatAvgLevel } from '@/lib/reports/maturity';
 import { useAuthStore } from '@/store/auth';
 import { TestBadge } from '@/components/TestBadge';
 import { DeleteTestAssessmentDialog } from '@/components/DeleteTestAssessmentDialog';
+import { appBase } from "@/lib/paths";
 
-const ENV = import.meta.env;
-const baseUrl = ENV.VITE_BASE_URL || '/';
+const baseUrl = appBase;
 
 interface MyAssessment {
   id: number;

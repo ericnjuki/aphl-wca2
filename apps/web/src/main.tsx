@@ -1,16 +1,21 @@
 import { StrictMode } from "react";
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, Navigate, RouterProvider, useLocation } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
 import "@/styles/index.css";
+// Initialise i18next before any page renders. It used to load only as a side
+// effect of the app's sign-in gate, which the public website doesn't go through.
+import "@/i18n/config";
 import { useAuthStore, onSessionEnd } from "@/store/auth";
 import { isFacilityRole } from "@/lib/roles";
 import { shouldRetry } from "@/lib/api";
 import { useConfigStore } from "@/store/config";
 import { Toaster } from "@/components/ui/sonner";
+import { PublicLayout } from "@/components/public/public-layout";
+import { appBase, siteBase } from "@/lib/paths";
 
 import {
   SQLiteClient,
@@ -29,6 +34,7 @@ const AssessmentsPage = React.lazy(() => import("@/pages/AssessmentsPage"));
 const UsersPage = React.lazy(() => import("@/pages/UsersPage"));
 const SetupPage = React.lazy(() => import("@/pages/SetupPage"));
 const DocsPage = React.lazy(() => import("@/pages/DocsPage"));
+const PublicHomePage = React.lazy(() => import("@/pages/PublicHomePage"));
 
 useConfigStore.getState().loadConfig();
 
@@ -36,8 +42,9 @@ const queryClient = new QueryClient({ defaultOptions: { queries: { retry: should
 onSessionEnd(() => queryClient.clear());
 const sqliteClient = new SQLiteClient();
 
-const ENV = import.meta.env;
-const baseUrl = ENV.VITE_BASE_URL || "/";
+// The public website (landing page, docs, login) lives at siteBase ("/");
+// the app lives under appBase ("/wca/"). See src/lib/paths.ts.
+const baseUrl = appBase;
 
 // Only facility roles take assessments; everyone else's home is Reports.
 function HomeRoute() {
@@ -45,7 +52,32 @@ function HomeRoute() {
   return role && !isFacilityRole(role) ? <Navigate to={`${baseUrl}reports`} replace /> : <SurveyPage />;
 }
 
+// App pages used to sit at the site root (/reports, /users, ...). Send old
+// links and bookmarks to the same page under /wca/, keeping query and hash.
+const LEGACY_APP_PATHS = ["reports", "my-assessments", "reviews", "assessments", "users", "setup"];
+
+function LegacyAppRedirect() {
+  const { pathname, search, hash } = useLocation();
+  return <Navigate to={`${appBase}${pathname.slice(siteBase.length)}${search}${hash}`} replace />;
+}
+
 const router = createBrowserRouter([
+  {
+    path: siteBase,
+    element: <PublicLayout />,
+    errorElement: <ErrorPage />,
+    children: [
+      { index: true, element: <PublicHomePage /> },
+      { path: `${siteBase}docs`, element: <DocsPage variant="public" /> },
+    ],
+  },
+  // Signing in happens at /wca/ itself (the login form shows there when signed
+  // out), so the address is the same before and after. /login stays as a redirect.
+  { path: `${siteBase}login`, element: <Navigate to={appBase} replace /> },
+  ...LEGACY_APP_PATHS.flatMap((p) => [
+    { path: `${siteBase}${p}`, element: <LegacyAppRedirect /> },
+    { path: `${siteBase}${p}/*`, element: <LegacyAppRedirect /> },
+  ]),
   {
     path: baseUrl,
     element: <LandingPage />,

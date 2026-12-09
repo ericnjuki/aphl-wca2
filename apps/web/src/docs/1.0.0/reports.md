@@ -13,7 +13,7 @@ The Reports page aggregates approved assessment responses across the whole organ
 | Department    | Every respondent in the department                                   | User         |
 | Individual    | Per-competency averages, a radar chart, strengths/gaps, subcompetency detail | Competency   |
 
-Drill down by **clicking a bar** in the stacked chart or **any row** in the breakdown table. The URL updates (`/reports/regions/:id`, `/reports/districts/:id`, `/reports/facilities/:id`, etc.) so your browser back button climbs back up.
+Drill down by **clicking a bar** in the stacked chart or **any row** in the breakdown table. The URL updates (`/wca/reports/regions/:id`, `/wca/reports/districts/:id`, `/wca/reports/facilities/:id`, etc.) so your browser back button climbs back up.
 
 ## Who can see what
 
@@ -80,7 +80,7 @@ Exports respect the current level, filters, and drill-down.
 
 ## Staff access
 
-Non-admin staff see reports **scoped to their own facility** only — they cannot open national or other-region views. They can also open the report for their own district. Their own `/reports/users/:me` always works.
+Non-admin staff see reports **scoped to their own facility** only — they cannot open national or other-region views. They can also open the report for their own district. Their own `/wca/reports/users/:me` always works.
 
 ## Archived places
 

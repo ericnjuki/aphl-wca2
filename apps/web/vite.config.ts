@@ -46,7 +46,8 @@ export default defineConfig({
     // browser hits `http://<same-host>:5173/api/v1/...` and Vite forwards it.
     proxy: {
       '/api': {
-        target: 'http://127.0.0.1:3000',
+        // API_PROXY_TARGET points a second dev server at another API (scripts/landing-shots.mjs).
+        target: process.env.API_PROXY_TARGET || 'http://127.0.0.1:3000',
         changeOrigin: true,
         // Strip the browser's Origin header before forwarding. The backend's
         // CORS middleware treats missing Origin as same-origin and allows it.

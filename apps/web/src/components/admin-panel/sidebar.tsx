@@ -38,17 +38,17 @@ export function Sidebar() {
                 <div className="w-5.5 overflow-hidden">
                   <img
                     src={logoImage}
-                    alt="openldr"
+                    alt="Workforce Competency Assessment"
                     className="h-6 object-cover object-left logo"
                   />
                 </div>
-                <div className="ml-5 mt-0.5">Lab Workforce</div>
+                <div className="ml-5 mt-0.5">WCA</div>
               </div>
             ) : (
               <div className="w-5.5 overflow-hidden">
                 <img
                   src={logoImage}
-                  alt="openldr"
+                  alt="Workforce Competency Assessment"
                   className="h-6 object-cover object-left logo"
                 />
               </div>

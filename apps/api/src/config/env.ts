@@ -26,6 +26,10 @@ const env = {
 
   dbPath: path.resolve(process.env.DB_PATH ?? './data/workforce.db'),
 
+  // Demo data for a public demo site: 'seed' adds it at startup, 'remove'
+  // deletes it, unset does nothing. See src/db/demo-data.ts.
+  demoData: process.env.DEMO_DATA ?? '',
+
   rateLimit: {
     windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS ?? '60000', 10),
     max: parseInt(process.env.RATE_LIMIT_MAX ?? '100', 10),
@@ -51,6 +55,24 @@ const env = {
   orgLabels: {
     level1: levelLabel('ORG_LEVEL1', 'Region'),
     level2: levelLabel('ORG_LEVEL2', 'District'),
+  },
+
+  // Usernames whose password can't be changed by the user (e.g. shared demo
+  // logins), comma-separated, matched case-insensitively. Empty by default.
+  passwordLockedUsers: new Set(
+    (process.env.PASSWORD_LOCKED_USERS ?? '')
+      .split(',')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean),
+  ),
+
+  // A shared admin login for demos and presentations, shown on the login
+  // page. Both must be set to enable it; empty by default. The account is
+  // created (or repaired) at startup and protected from changes; see
+  // src/lib/demo-admin.ts.
+  demoAdmin: {
+    username: (process.env.DEMO_ADMIN_USERNAME ?? '').trim(),
+    password: process.env.DEMO_ADMIN_PASSWORD ?? '',
   },
 } as const;
 

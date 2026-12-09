@@ -67,9 +67,9 @@ import { useRoleLabel } from "@/hooks/useRoleLabel";
 import { useAuthStore } from "@/store/auth";
 import { NoAccessNotice } from "@/components/NoAccessNotice";
 import { useOrgLabels } from "@/store/config";
+import { appBase } from "@/lib/paths";
 
-const ENV = import.meta.env;
-const baseUrl = ENV.VITE_BASE_URL || "/";
+const baseUrl = appBase;
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 

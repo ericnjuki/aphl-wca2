@@ -1,6 +1,6 @@
-# LabWorkforce — web
+# Workforce Competency Assessment — web
 
-Front end for **LabWorkforce**, a competency-assessment tool for laboratory workforces. Staff complete self-assessments against domain-specific frameworks, an admin reviews submissions, and results roll up from individuals through departments, facilities, districts, regions and national level with charts and CSV / Excel / PDF export.
+Front end for **Workforce Competency Assessment** (WCA), a competency-assessment tool for laboratory workforces. Staff complete self-assessments against domain-specific frameworks, an admin reviews submissions, and results roll up from individuals through departments, facilities, districts, regions and national level with charts and CSV / Excel / PDF export.
 
 This package (`web/`) is the browser app. It pairs with the Express API in [`../api/`](../api/).
 
@@ -88,16 +88,18 @@ To get back to the seed password: delete `../api/data/workforce.db` and restart 
 
 | Path | Who sees | What |
 |---|---|---|
-| `/` | everyone | Survey — pick a domain and answer competency items |
-| `/my-assessments` | everyone | History table of own assessments (Resume / View detail) |
-| `/reports` | staff (scoped) / admin | National → Region → District → Facility → Department → Individual drill-down |
-| `/reviews` | admin | Approve / reject completed submissions |
-| `/assessments` | admin | Domain + item CRUD + CSV import |
-| `/users` | admin | User CRUD + CSV import + temp password management |
-| `/setup` | admin | Regions, districts, facilities, departments, org roles, titles |
-| `/docs` | everyone | In-app documentation (Getting Started + per-page guides) |
+| `/` | public | Website: landing page (signed in or not) |
+| `/docs` | public | Documentation in the website layout |
+| `/wca/` | everyone | Survey — pick a domain and answer competency items (login form when signed out) |
+| `/wca/my-assessments` | everyone | History table of own assessments (Resume / View detail) |
+| `/wca/reports` | staff (scoped) / admin | National → Region → District → Facility → Department → Individual drill-down |
+| `/wca/reviews` | admin | Approve / reject completed submissions |
+| `/wca/assessments` | admin | Domain + item CRUD + CSV import |
+| `/wca/users` | admin | User CRUD + CSV import + temp password management |
+| `/wca/setup` | admin | Regions, districts, facilities, departments, org roles, titles |
+| `/wca/docs` | everyone | Documentation inside the app (Getting Started + per-page guides) |
 
-Drill-down report routes: `/reports/regions/:id`, `/reports/districts/:id`, `/reports/facilities/:id`, `/reports/departments/:id`, `/reports/users/:id`.
+Drill-down report routes: `/wca/reports/regions/:id`, `/wca/reports/districts/:id`, `/wca/reports/facilities/:id`, `/wca/reports/departments/:id`, `/wca/reports/users/:id`. Old links without `/wca` (and `/login`) redirect to their `/wca/` page.
 
 ---
 

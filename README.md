@@ -1,4 +1,4 @@
-# LabWorkforce
+# Workforce Competency Assessment (WCA)
 
 A competency-assessment tool for laboratory workforces. Staff complete self-assessments against domain-specific frameworks (e.g. *Bioinformatics*, *Administrative Controls*), an admin reviews submissions, and results roll up from individuals through departments, facilities, districts, regions and national level — with charts, PDF / Excel / CSV export, and an in-app documentation browser.
 
@@ -65,9 +65,10 @@ Turbo launches both in parallel. Default ports:
 | Service | URL |
 |---|---|
 | API | http://localhost:3000 |
-| Web | http://localhost:5573 |
+| Website | http://localhost:5573 |
+| App | http://localhost:5573/wca/ |
 
-The web proxies `/api/**` to the backend so the browser talks to its own origin (no CORS headaches, cookies just work). Open **http://localhost:5573** once both are up.
+The web proxies `/api/**` to the backend so the browser talks to its own origin (no CORS headaches, cookies just work). Once both are up, open **http://localhost:5573** for the public website (landing page and docs) or **http://localhost:5573/wca/** for the app itself (it shows the login form when you are signed out).
 
 ### One at a time
 

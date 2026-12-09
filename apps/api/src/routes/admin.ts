@@ -15,6 +15,7 @@ import testAssessmentsRouter from './admin-test-assessments';
 import { assertNoHistory, type HistoryTable } from '../lib/history';
 import { REGION, DISTRICT, COORDINATOR } from '../lib/org-labels';
 import { isTestDistrict, isTestFacility } from '../lib/test-org';
+import { isDemoAdminId, DEMO_ADMIN_PROTECTED } from '../lib/demo-admin';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -441,6 +442,8 @@ usersRouter.put('/:id', (req: Request, res: Response, next: NextFunction) => {
     const deny = manageDeny(c, existing);
     if (deny) return next(createError(deny, 403));
     const body = req.body as Partial<UserRow> & { region_ids?: unknown; district_ids?: unknown };
+    // Shared demo login: visitors must not be able to demote, disable or rename it.
+    if (isDemoAdminId(id)) return next(createError(DEMO_ADMIN_PROTECTED, 403));
     const {
       first_name = existing.first_name, last_name = existing.last_name,
       email = existing.email, role = existing.role,
@@ -492,6 +495,8 @@ usersRouter.post('/:id/reset-password', async (req: Request, res: Response, next
     if (!existing) return next(createError('User not found', 404));
     const deny = manageDeny(caller(req), existing);
     if (deny) return next(createError(deny, 403));
+    // Resetting the shared demo login would lock every other visitor out.
+    if (isDemoAdminId(id)) return next(createError(DEMO_ADMIN_PROTECTED, 403));
     const temp = generateTempPassword();
     const hashed = await bcrypt.hash(temp, 12);
     execute(
