@@ -5,23 +5,19 @@ _Updated: 2026-12-09_
 
 ## Last session
 
-2026-12-09: Freddie merged PRs #1–#3 upstream plus 15 commits of his own (app under `<site>/wca/`, website at `<site>/`,
-demo admin from `.env`); labworkforce.online already runs it. Plan signed off; upstream merged into branch
-`chore/sync-upstream` (pushed), API tests 303/303, web tsc 61 errors (all pre-existing).
+2026-12-09: Plan steps 2–5 done on `chore/sync-upstream` (`b91939c` app path setting, `e392e4d` landing copy/labels/moon).
+Checks: API 303/303 (one flaky demo-admin timeout, passed on rerun), web tsc 61 (unchanged), build with
+`VITE_BASE_URL=/wca/ VITE_APP_PATH=tool` bakes `/wca/tool/`.
 
 ## In progress
 
-[plans/2026-12-09-sync-upstream-landing.md](plans/2026-12-09-sync-upstream-landing.md): step 1 done (merge `8342685` +
-fork adaptations `30df72f`). Stopped before step 2.
+[plans/2026-12-09-sync-upstream-landing.md](plans/2026-12-09-sync-upstream-landing.md): stopped before step 6
+(live test pass), waiting for the user's go-ahead.
 
 ## Next
 
-1. On `chore/sync-upstream`, do plan steps 2–4: carry over the fork landing copy (diff `deba202..feat/landing-page`
-   for `landing.json` + `PublicHomePage.tsx`); `VITE_APP_PATH`/`APP_PATH` (default `wca`, ours `tool`) in `paths.ts`,
-   `nginx/Dockerfile`, `docker-compose.yml`, `.env` examples; "Get started", header "Login"/"Open the app"; lucide
-   `Moon` in `mode-toggle.tsx`.
-2. Step 5 checks (web `tsc` must stay at 61 errors), then ask the user before the live pass.
-3. Then deploy UAT → prod (each with go-ahead) and the cleanup in plan step 8.
+1. With the user's go-ahead, plan step 6 live pass (local, `VITE_APP_PATH=tool`).
+2. Deploy UAT → prod (each with go-ahead; add `APP_PATH=tool` to both `.env`s), then plan step 8 cleanup.
 
 ## Gotchas
 
