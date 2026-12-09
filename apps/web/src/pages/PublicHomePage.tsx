@@ -18,16 +18,18 @@ import { cn } from "@/lib/utils";
 import { publicPaths } from "@/components/public/public-paths";
 import { useAuthStore } from "@/store/auth";
 import { getCurrentTheme } from "@/lib/theme";
+import { appBase } from "@/lib/paths";
+import { useOrgLabels } from "@/store/config";
 
 // Public landing page for signed-out visitors (plans/2026-12-04-landing-page.md, layout from mockup A).
 
 type ShotKey = "national" | "survey" | "individual" | "reviews";
 
 const SHOTS: Record<ShotKey, { file: string; url: string }> = {
-  national: { file: "report-national.png", url: "/wca/reports" },
-  survey: { file: "survey.png", url: "/wca/" },
-  individual: { file: "report-individual.png", url: "/wca/reports/users/…" },
-  reviews: { file: "reviews.png", url: "/wca/reviews" },
+  national: { file: "report-national.png", url: `${appBase}reports` },
+  survey: { file: "survey.png", url: appBase },
+  individual: { file: "report-individual.png", url: `${appBase}reports/users/…` },
+  reviews: { file: "reviews.png", url: `${appBase}reviews` },
 };
 
 /** "light" or "dark", following the html class that the theme toggle sets. */
@@ -94,6 +96,13 @@ export default function PublicHomePage() {
   const { t } = useTranslation("landing");
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const { hash } = useLocation();
+  const { region, district } = useOrgLabels();
+  const lv = {
+    level1_lc: region.lower,
+    level1s_lc: region.lowerMany,
+    level2_lc: district.lower,
+    level2s_lc: district.lowerMany,
+  };
   const [gallery, setGallery] = React.useState<ShotKey>("survey");
 
   // Header links point at /#overview etc.: scroll there after navigation.
@@ -167,7 +176,7 @@ export default function PublicHomePage() {
       {/* About + how it works */}
       <section id="overview" className={cn(wrap, "scroll-mt-20 pt-22")}>
         <SectionHead eyebrow={t("about.eyebrow")} title={t("about.title")}>
-          {t("about.body")}
+          {t("about.body", lv)}
         </SectionHead>
         <ol className="grid gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
           {steps.map((s, i) => (
@@ -179,7 +188,7 @@ export default function PublicHomePage() {
                 {i + 1}
               </span>
               <h3 className="text-base font-semibold">{t(`steps.${s}.title`)}</h3>
-              <p className="mt-1.5 text-sm text-muted-foreground">{t(`steps.${s}.body`)}</p>
+              <p className="mt-1.5 text-sm text-muted-foreground">{t(`steps.${s}.body`, lv)}</p>
             </li>
           ))}
         </ol>
@@ -193,7 +202,7 @@ export default function PublicHomePage() {
             <div>
               <IconTile><LineChart /></IconTile>
               <h3 className="text-base font-semibold">{t("capabilities.reports.title")}</h3>
-              <p className="mt-1.5 text-sm text-muted-foreground">{t("capabilities.reports.body")}</p>
+              <p className="mt-1.5 text-sm text-muted-foreground">{t("capabilities.reports.body", lv)}</p>
             </div>
             <Shot shot="individual" alt={t("shots.individual")} bare />
           </div>

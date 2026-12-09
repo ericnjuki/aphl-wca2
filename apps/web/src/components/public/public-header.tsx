@@ -3,11 +3,12 @@ import { useTranslation } from "react-i18next";
 
 import { ModeToggle } from "@/components/mode-toggle";
 import { BrandMark } from "@/components/brand-mark";
+import { useAuthStore } from "@/store/auth";
 import { publicPaths } from "./public-paths";
 
 const GITHUB_URL = "https://github.com/APHL-Global-Health/workforce-competency";
 
-/** Website header, laid out like OpenLDR's: brand on the left; Docs, Tool, GitHub and theme on the right. */
+/** Website header, laid out like OpenLDR's: brand on the left; Docs, Login (or Open the app), GitHub and theme on the right. */
 /** The GitHub mark (round Octocat). fill=currentColor, so it follows the light/dark text colour. */
 function GitHubMark({ className }: { className?: string }) {
   return (
@@ -19,6 +20,7 @@ function GitHubMark({ className }: { className?: string }) {
 
 export function PublicHeader() {
   const { t } = useTranslation("landing");
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const navLink = "text-muted-foreground transition-colors hover:text-foreground";
 
   return (
@@ -32,9 +34,9 @@ export function PublicHeader() {
           <Link to={publicPaths.docs} className={navLink}>
             {t("nav.docs")}
           </Link>
-          {/* /wca/ shows the login form when signed out and the app when signed in. */}
+          {/* appBase shows the login form when signed out and the app when signed in. */}
           <Link to={publicPaths.app} className={navLink}>
-            {t("nav.tool")}
+            {isAuthenticated ? t("openApp") : t("nav.tool")}
           </Link>
           <a
             href={GITHUB_URL}

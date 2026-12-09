@@ -4,7 +4,7 @@
   },
   "nav": {
     "docs": "Docs",
-    "tool": "Tool",
+    "tool": "Login",
     "github": "GitHub",
     "developers": "Developer guide",
     "overviewPdf": "Overview PDF",
@@ -18,7 +18,7 @@
     "eyebrow": "Laboratory workforce competencies",
     "title": "Workforce Competency Assessment",
     "lede": "Find the gaps in your laboratory workforce's knowledge, skills and abilities, and plan the training that closes them, from a single facility up to the whole country.",
-    "tryOnline": "Try online",
+    "tryOnline": "Get started",
     "readDocs": "Read the docs"
   },
   "stats": {
@@ -30,12 +30,12 @@
   "about": {
     "eyebrow": "How it works",
     "title": "From self-assessment to a national picture",
-    "body": "Workforce Competency Assessment (WCA) is an online assessment for laboratory and informatics personnel. Staff rate themselves against a structured competency framework; supervisors review the results; managers see where the gaps are, by facility, district, region and nationally, so training goes where it is needed most."
+    "body": "Workforce Competency Assessment (WCA) is an online assessment for laboratory and informatics personnel. Staff rate themselves against a structured competency framework; supervisors review the results; managers see where the gaps are, by facility, {{level2_lc}}, {{level1_lc}} and nationally, so training goes where it is needed most."
   },
   "steps": {
     "setup": {
       "title": "Set up your organisation",
-      "body": "Import regions, districts, facilities, departments and users from one Excel workbook, with a full preview before anything is saved."
+      "body": "Import {{level1s_lc}}, {{level2s_lc}}, facilities, departments and users from one Excel workbook, with a full preview before anything is saved."
     },
     "assess": {
       "title": "Staff self-assess",
@@ -43,7 +43,7 @@
     },
     "review": {
       "title": "Supervisors review",
-      "body": "Admins approve or return each submission, so reports count only validated results."
+      "body": "Facility admins and coordinators approve or return each submission, so reports count only validated results."
     },
     "gaps": {
       "title": "See the gaps",
@@ -55,7 +55,7 @@
     "title": "Everything a national rollout needs",
     "reports": {
       "title": "Drill-down reports",
-      "body": "National → region → district → facility → department → individual, with radar charts of each person's strengths and gaps."
+      "body": "National → {{level1_lc}} → {{level2_lc}} → facility → department → individual, with radar charts of each person's strengths and gaps."
     },
     "framework": {
       "title": "Structured framework",
@@ -63,7 +63,7 @@
     },
     "roles": {
       "title": "Role-based access",
-      "body": "Three roles: admins, staff and monitors. Monitors see summary reports for their assigned regions; groups of fewer than three are hidden to protect privacy."
+      "body": "Six roles, each scoped to its own part of the organisation. Coordinators see summaries; units with fewer than three respondents are hidden to protect privacy."
     },
     "review": {
       "title": "Review workflow",
