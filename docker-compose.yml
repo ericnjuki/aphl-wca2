@@ -44,6 +44,7 @@ services:
       args:
         VITE_API_URL: ${BASE_PATH:-}/api/v1
         VITE_BASE_URL: ${BASE_PATH:-}/
+        VITE_APP_PATH: ${APP_PATH:-wca}
     image: workforce-competency-nginx:latest
     container_name: wca-nginx
     restart: unless-stopped

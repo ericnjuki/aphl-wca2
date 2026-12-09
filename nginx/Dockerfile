@@ -19,6 +19,11 @@ ENV VITE_API_URL=$VITE_API_URL
 ARG VITE_BASE_URL=/
 ENV VITE_BASE_URL=$VITE_BASE_URL
 
+# Path segment of the app below the website (src/lib/paths.ts): "wca" puts the
+# website at VITE_BASE_URL and the app at VITE_BASE_URL + "wca/".
+ARG VITE_APP_PATH=wca
+ENV VITE_APP_PATH=$VITE_APP_PATH
+
 RUN pnpm --filter @workforce-competency/web run build
 
 FROM nginx:1.30-alpine AS runtime

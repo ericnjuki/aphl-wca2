@@ -36,7 +36,7 @@ The API reads its settings from environment variables (see `apps/api/src/config/
 
 ### Web build setting
 
-`VITE_BASE_URL` is a build-time setting for the web app. It is the path the site is served under (default `/`). Set it only if you serve the site under a subpath. The public website (landing page, `/docs`) lives at that path and the application itself under `wca/` below it, so by default the app is at `/wca/`; signed out, it shows the login form there. Old links to app pages at the root (for example `/reports/...`) and `/login` redirect to `/wca/...`. The API address used by the browser is `VITE_API_URL` (the dev server and Docker build set it to a relative `/api/v1`).
+`VITE_BASE_URL` is a build-time setting for the web app. It is the path the site is served under (default `/`). Set it only if you serve the site under a subpath. The public website (landing page, `/docs`) lives at that path and the application itself under `wca/` below it, so by default the app is at `/wca/`; signed out, it shows the login form there. `VITE_APP_PATH` (build-time, default `wca`; `APP_PATH` in the Docker `.env`) changes that path segment, e.g. `tool` puts the app at `/tool/`. Old links to app pages at the root (for example `/reports/...`) and `/login` redirect to the app path. The API address used by the browser is `VITE_API_URL` (the dev server and Docker build set it to a relative `/api/v1`).
 
 ## Run it locally
 
