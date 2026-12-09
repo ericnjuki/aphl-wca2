@@ -11,13 +11,14 @@ Checks: API 303/303 (one flaky demo-admin timeout, passed on rerun), web tsc 61 
 
 ## In progress
 
-[plans/2026-12-09-sync-upstream-landing.md](plans/2026-12-09-sync-upstream-landing.md): stopped before step 6
-(live test pass), waiting for the user's go-ahead.
+[plans/2026-12-09-sync-upstream-landing.md](plans/2026-12-09-sync-upstream-landing.md): steps 1–6 done (live pass
+2026-12-09 passed locally with `VITE_BASE_URL=/wca/ VITE_APP_PATH=tool`). Stopped before step 7 (deploy).
 
 ## Next
 
-1. With the user's go-ahead, plan step 6 live pass (local, `VITE_APP_PATH=tool`).
-2. Deploy UAT → prod (each with go-ahead; add `APP_PATH=tool` to both `.env`s), then plan step 8 cleanup.
+1. With the user's go-ahead, deploy UAT (`wca.ken-info.org`: switch from `feat/landing-page` to this branch/`main`,
+   add `APP_PATH=tool` to `.env`, `up -d --build`), then prod the same way (each a separate go-ahead).
+2. Plan step 8 cleanup.
 
 ## Gotchas
 
