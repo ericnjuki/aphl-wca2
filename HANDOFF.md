@@ -15,11 +15,13 @@ Deleted branches `chore/sync-upstream`, `feat/landing-upstream`, `feat/demo-data
 was never merged into fork `main`, and some fork-only work on it is missing from `main`: the `/docs` org-label tokens
 (`fill-labels.ts`, tokenised docs, `ORG_LEVEL*_LABEL` rows in developers.md), plus a DECISIONS entry (two scroll
 models), 2 TODO Later items (Shot image sizes, sw/pt landing copy) and 3 plans (12-04 landing, 12-07 x2). Waiting on
-the user's approval to carry them over.
+nothing: the user approved carrying them over (2026-12-09), to do next session.
 
 ## Next
 
-1. If approved: carry those over to `main`, checks, redeploy UAT then prod (each with go-ahead).
+1. Carry those over to `main` (approved): re-apply the docs tokens on top of upstream's current docs (diff
+   `6ec580d`, `414877e` on `feat/landing-page`), checks, short live check of `/docs`, redeploy UAT then prod (each with
+   go-ahead).
 2. Then delete `feat/landing-page` + `feat/landing-docs` (local + fork), archive the plans, DECISIONS entry for the
    website/app split + `APP_PATH` and the upstream history rewrite.
 
