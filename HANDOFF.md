@@ -5,27 +5,27 @@ _Updated: 2026-12-09_
 
 ## Last session
 
-2026-12-09: Plan steps 2–6 done and UAT deployed: `wca.ken-info.org` runs `chore/sync-upstream` (`5a054ec`) with
-`APP_PATH=tool` (website at `/`, app at `/tool/`); signed-out browser checks passed.
+2026-12-09: Upstream sync live. `main` (`974c9ca`) runs on UAT and prod with `APP_PATH=tool` (website at the site root,
+app at `<site>/tool/`); prod DB copy at `~/backups/wca-workforce-2026-12-09-pre-sync.db` (mode 600) on analytics-svr.
+Deleted branches `chore/sync-upstream`, `feat/landing-upstream`, `feat/demo-data`, `feat/password-locked-users`.
 
 ## In progress
 
-[plans/2026-12-09-sync-upstream-landing.md](plans/2026-12-09-sync-upstream-landing.md): steps 1–6 + UAT half of step 7
-done. Stopped before the prod deploy (needs the user's go-ahead).
+[plans/2026-12-09-sync-upstream-landing.md](plans/2026-12-09-sync-upstream-landing.md) step 8, paused: `feat/landing-page`
+was never merged into fork `main`, and some fork-only work on it is missing from `main`: the `/docs` org-label tokens
+(`fill-labels.ts`, tokenised docs, `ORG_LEVEL*_LABEL` rows in developers.md), plus a DECISIONS entry (two scroll
+models), 2 TODO Later items (Shot image sizes, sw/pt landing copy) and 3 plans (12-04 landing, 12-07 x2). Waiting on
+the user's approval to carry them over.
 
 ## Next
 
-1. With the user's go-ahead, deploy prod (`analytics-svr`, `ssh -A`): check out the branch (or `main` after merging),
-   add `APP_PATH=tool` to `.env`, `up -d --build` with the external overlay; check `apps.nphl.go.ke/wca/` + `/wca/tool/`.
-2. Plan step 8 cleanup; switch UAT to `main` after the merge; delete `~/projects/aphl-wca2/.env.bak-2026-12-09` on UAT
-   (and prod's, if made) once prod is verified.
+1. If approved: carry those over to `main`, checks, redeploy UAT then prod (each with go-ahead).
+2. Then delete `feat/landing-page` + `feat/landing-docs` (local + fork), archive the plans, DECISIONS entry for the
+   website/app split + `APP_PATH` and the upstream history rewrite.
 
 ## Gotchas
 
-- Upstream rewrote its history: fork `main` and `origin/main` share no ancestor until `chore/sync-upstream` is merged into
-  `main`. Don't merge `origin/main` into any other fork branch before that.
 - API demo-admin test can time out (5s) in a full parallel run; passes alone and on rerun.
-- UAT runs `chore/sync-upstream`: switch it to `main` before deleting that branch.
 - Vite's dev server rejects other hostnames: Playwright `page.route` forwards `labworkforce.online:<port>` to `localhost`.
 - UAT's admin no longer uses the seed password. For API checks, stop `wca-api`, insert a temp admin with
   `sqlite3` into the `aphl-wca2_api_data` volume (sql.js holds the DB in memory: never write it live), start, and delete after.
