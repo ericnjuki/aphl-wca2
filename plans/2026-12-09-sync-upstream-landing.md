@@ -1,6 +1,6 @@
 # Sync upstream (Freddie's landing review) into fork main; app at /wca/tool
 
-**Status:** draft
+**Status:** in-progress (signed off by the user, 2026-12-09)
 **Started:** 2026-12-09
 **Supersedes, once done:** [2026-12-07-landing-upstream-pr.md](2026-12-07-landing-upstream-pr.md), [2026-12-07-demo-accounts.md](2026-12-07-demo-accounts.md)
 
@@ -30,7 +30,8 @@ site root and put the app at a configurable path, **`/tool/`** on our sites: pro
    upstream later (only with your go-ahead).
 4. **Labels (fork only, English only; landing has no sw/pt yet):**
    - Landing hero "Try online" → **"Get started"** (signed in it still says "Open the app").
-   - Website header "Tool" → **"Login"**. Proposed: when signed in, the header says "Open the app" instead.
+   - Website header "Tool" → **"Login"**. When signed in, the header says "Open the app" instead.
+   - Theme toggle: plain crescent moon (lucide `Moon`) instead of Radix's `MoonIcon` with stars (user, 2026-12-09).
 5. **Checks:** API tests, web `tsc` against a clean-tree baseline (~62 pre-existing errors), production build with
    `VITE_BASE_URL=/wca/ VITE_APP_PATH=tool`.
 6. **Live test pass** (after your approval): website at `/`, Get started and Login → `/tool/` login form, sign in, app
