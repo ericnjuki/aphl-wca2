@@ -54,7 +54,7 @@ function HomeRoute() {
 
 // App pages used to sit at the site root (/reports, /users, ...). Send old
 // links and bookmarks to the same page under /wca/, keeping query and hash.
-const LEGACY_APP_PATHS = ["reports", "my-assessments", "reviews", "assessments", "users", "setup"];
+const LEGACY_APP_PATHS = ["reports", "my-assessments", "reviews", "assessments", "test-assessments", "users", "setup"];
 
 function LegacyAppRedirect() {
   const { pathname, search, hash } = useLocation();

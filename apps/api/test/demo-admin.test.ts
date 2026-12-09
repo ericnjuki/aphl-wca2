@@ -116,8 +116,8 @@ describe('DEMO_ADMIN_USERNAME / DEMO_ADMIN_PASSWORD', () => {
     const id = demoRow()!.id;
     const admin = createUser({ role: 'admin' });
     const row = userSheetRow(id);
-    row[5] = 'staff'; // system_role
-    row[11] = 'disabled'; // status
+    row[5] = 'national'; // system_role (fork: staff would need a facility)
+    row[12] = 'disabled'; // status (fork sheet has district_codes at 11)
     const buf = await buildWorkbook({ Users: [USERS_HEADER, userSheetRow(admin), row] });
 
     const preview = await request(app).post('/admin/setup/import/preview').set(asUser(admin))

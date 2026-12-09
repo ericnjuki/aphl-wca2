@@ -41,7 +41,8 @@ interface DemoUser {
   user_name: string;
   first_name: string;
   last_name: string;
-  role: 'staff' | 'monitor';
+  // Fork role model: the demo "monitor" login is a county user (one region, summary reports).
+  role: 'staff' | 'county';
   login: boolean; // false = background staff with an unusable password
   facility?: string; // facility code
   department?: string; // department code from DEPARTMENTS
@@ -58,7 +59,7 @@ const BACKGROUND_NAMES = [
 export const DEMO_USERS: DemoUser[] = [
   { user_name: 'staff', first_name: 'Demo', last_name: 'Staff', role: 'staff', login: true,
     facility: 'TST-HOSP', department: 'TST-CHEM' },
-  { user_name: 'monitor', first_name: 'Demo', last_name: 'Partner', role: 'monitor', login: true },
+  { user_name: 'monitor', first_name: 'Demo', last_name: 'Partner', role: 'county', login: true },
   ...BACKGROUND_NAMES.map(([first, last], i): DemoUser => ({
     user_name: `test-staff-${String(i + 1).padStart(2, '0')}`,
     first_name: first,
@@ -237,7 +238,7 @@ function seed(loginHash: string, backgroundHash: string): SeedResult | null {
     );
     usersCreated++;
 
-    if (u.role === 'monitor') {
+    if (u.role === 'county') {
       execute('INSERT OR IGNORE INTO user_regions (user_id, region_id) VALUES (?, ?)', [userId, regionId]);
       return;
     }

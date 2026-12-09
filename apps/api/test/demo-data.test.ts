@@ -82,7 +82,7 @@ describe('DEMO_DATA', { timeout: 30_000 }, () => {
     const monitor = one<{ id: number; password: string; role: string; is_first_login: number }>(
       "SELECT id, password, role, is_first_login FROM users WHERE user_name = 'monitor'");
     expect(staff.role).toBe('staff');
-    expect(monitor.role).toBe('monitor');
+    expect(monitor.role).toBe('county');
     expect(staff.is_first_login).toBe(0);
     expect(monitor.is_first_login).toBe(0);
     expect(await bcrypt.compare(DEMO_PASSWORD, staff.password)).toBe(true);
