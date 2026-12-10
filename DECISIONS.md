@@ -47,6 +47,17 @@ Durable business rules and architecture/design decisions. Detail lives in `docs/
   retry, and three backed-off retries left the page on a skeleton for seconds. The status lets a page
   show "You don't have access" (`NoAccessNotice`) for a 403. A plain `new Error(res.error)` loses
   the status and is always retried; older hooks still do that (convert them when touched).
+- (2026-12-09) **The site is a public website with the app one path segment below it.** The website
+  (landing, `/docs`) is at `BASE_PATH/` and the app at `BASE_PATH/APP_PATH/`. `APP_PATH` (build arg
+  `VITE_APP_PATH`, default `wca` as upstream) is fork-only; our servers set `APP_PATH=tool`, so prod is
+  `apps.nphl.go.ke/wca/` (website) and `apps.nphl.go.ke/wca/tool/` (app). Old app links at the site root
+  redirect into the app path. Changing either path needs `up -d --build` and no DB change.
+- (2026-12-04) **The page has two scroll models: the signed-in app is a locked frame, public pages
+  are a document.** `apps/web/public/css/index.css` (upstream) sets `html, body { overflow: hidden }`
+  because every app page is a `100vh` box with its own inner scroll panel. Public pages unlock it
+  with `html:has(.public-shell)`, so any new signed-out page must render inside `PublicShell` or it
+  won't scroll. Test scrolling with real input (wheel/PageDown/touch): `scrollIntoView()` and anchor
+  links still move content inside `overflow: hidden`, which is how the bug passed a test pass.
 
 ## Repo / Workflow
 
@@ -61,6 +72,11 @@ Durable business rules and architecture/design decisions. Detail lives in `docs/
 - (2026-11-10) **`docs/superpowers/` is upstream's plan/spec area, not part of our doc system.**
   Leave its files where upstream puts them (moving them would conflict on every merge). Our plans
   go in `plans/`.
+- (2026-12-09) **Upstream rewrote its history once (2026-12), so fork `main` and `origin/main` had no
+  common ancestor.** The sync merged it with a temporary `git replace 8bc9e14 4ef4038` (identical
+  trees), deleted afterwards. Since that merge, a plain `git merge origin/main` works. If upstream
+  rewrites again, use the same fix: find a pair of commits with identical trees, `git replace`, merge,
+  delete the replace ref.
 
 ## Infrastructure
 
