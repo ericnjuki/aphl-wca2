@@ -14,8 +14,7 @@ Nothing.
 
 ## Next
 
-1. Email item (TODO `## Now`): the provider question may now be settled by `~/Projects/.claude/mail.md` (NPHL apps →
-   ZeptoMail `@nphl.go.ke`; APHL/DLSP internal → Zoho `@ken-info.org`). Ask the user which owner this app counts as, then plan.
+1. Nothing queued: TODO `## Now` is empty. Pick from `## Later` with the user.
 
 ## Gotchas
 

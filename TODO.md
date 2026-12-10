@@ -4,10 +4,13 @@
 
 ## Now
 
-- (2026-11-12) Email for account-created / password-reset (no mail code exists yet). Separate plan after the
-  role model. Open: which SMTP/provider (NPHL relay, M365, Brevo/SendGrid?) and whether to mail on create too.
+Nothing.
 
 ## Later
+
+- (2026-11-12, moved to Later 2026-12-10) Email for account-created / password-reset. Not needed now: admins see the
+  temp password on create/reset and users must change it on first login. Revisit if admins find the hand-over a
+  burden or users want self-service reset; sender per `~/Projects/.claude/mail.md`.
 
 - (2026-12-04) Translate the landing copy (`apps/web/src/locales/en/landing.json`) into sw and pt; they fall back to English.
 
