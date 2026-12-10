@@ -15,7 +15,12 @@ Nothing.
 
 ## Next
 
-1. Pick the next item from TODO `## Now` (account/password-reset email: needs the SMTP provider decision first).
+User's order (2026-12-10) for the first four TODO `## Now` items, one plan + sign-off each (or one combined plan):
+1. Docs `/wca/...` app links → `{{app}}`-style token from `paths.ts`.
+2. Favicon: MoH crest `.ico` (16/32/48), honouring `BASE_PATH`.
+3. `Cache-Control: no-cache` on `index.html` (blank page after deploy).
+4. Landing `Shot` image intrinsic sizes.
+Then deploy UAT → prod (each with go-ahead). Email item stays blocked on the provider decision.
 
 ## Gotchas
 
