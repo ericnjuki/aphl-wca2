@@ -12,6 +12,9 @@
 
 ## Later
 
+- (2026-12-10) Docs hard-code app URLs as `/wca/...` (reports.md, developers.md; upstream text), but our sites use
+  `APP_PATH=tool`. Consider an `{{app}}` token in `fill-labels.ts` fed from `paths.ts`.
+
 - (2026-12-04) Landing `Shot` `<img>`s have no width/height, so on a cold cache the header "Capabilities" link lands
   ~76px low (an image above loads after the scroll). Give the images intrinsic sizes (`PublicHomePage.tsx`).
 
