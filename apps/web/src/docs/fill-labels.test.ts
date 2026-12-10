@@ -20,4 +20,12 @@ describe('fillLabels', () => {
   it('falls back to the default labels', () => {
     expect(fillLabels('{{level1s}} / {{level2_lc}}')).toBe('Regions / district');
   });
+
+  it('fills the app path', () => {
+    expect(fillLabels('`{{app}}/reports/users/:me`', county, '/lab/tool')).toBe('`/lab/tool/reports/users/:me`');
+  });
+
+  it('defaults the app path to the build-time app base', () => {
+    expect(fillLabels('{{app}}/reports')).toBe('/wca/reports');
+  });
 });

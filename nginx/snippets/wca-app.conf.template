@@ -58,6 +58,15 @@ location ~* ^${BASE_PATH}/(.*\.wasm)$ {
     add_header Cache-Control "public, max-age=31536000, immutable";
 }
 
+# index.html must revalidate on every load: a stale copy points at hashed
+# chunks a new deploy removed, and lazy routes then fail to load (blank page).
+# The SPA fallback below and the directory index both end up here through an
+# internal redirect, so deep links get the header too.
+location = ${BASE_PATH}/index.html {
+    alias /usr/share/nginx/html/index.html;
+    add_header Cache-Control "no-cache" always;
+}
+
 # SPA fallback — everything else serves index.html so React Router works.
 location ${BASE_PATH}/ {
     alias /usr/share/nginx/html/;
