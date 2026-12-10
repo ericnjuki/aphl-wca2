@@ -1,5 +1,5 @@
 # Deploy to prod: single instance at apps.nphl.go.ke/wca, redirect wca.nphl.go.ke
-**Status:** in-progress (steps 1–3 live in prod since 2026-09-16; step 4 open, see TODO.md)
+**Status:** done (steps 1–3 live 2026-09-16; step 4, old aphl-wca removed from prod, 2026-11-10)
 
 ## Context
 

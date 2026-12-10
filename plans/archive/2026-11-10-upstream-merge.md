@@ -21,7 +21,7 @@ Docs migration done first: `plans/archive/2026-11-10-docs-migration.md`.
   found no hard-coded root paths.
 
 ## Why prod is at `apps.nphl.go.ke/wca` (checked 2026-11-10)
-From `plans/2026-09-16-wca-subpath-deploy.md`, DECISIONS → Infrastructure, and the live servers. No
+From `plans/archive/2026-09-16-wca-subpath-deploy.md`, DECISIONS → Infrastructure, and the live servers. No
 chat transcripts from September survive.
 - The ask (2026-09-15/16) was to make the app reachable at `apps.nphl.go.ke/wca` and to replace
   what ran at `wca.nphl.go.ke`.
