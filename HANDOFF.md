@@ -5,21 +5,17 @@ _Updated: 2026-12-10_
 
 ## Last session
 
-2026-12-10: Landing-branch leftovers (docs org-label tokens, restored fork-only developer docs, DECISIONS/TODO/plans)
-merged to `main` and live on UAT and prod (`87b719e`); `/docs` checked on both. Upstream sync plan done and archived;
-`feat/landing-page` (`07c1f0f`) and `feat/landing-docs` (`414877e`) deleted.
+2026-12-10: Four Now fixes (docs `{{app}}` link token, MoH crest favicon, `no-cache` on `index.html`, landing shot
+sizes) merged to `main` (`de6a21d`) and live on UAT and prod; checked there with curl + headless Playwright. Plan archived.
 
 ## In progress
 
-[plans/2026-12-10-now-fixes.md](plans/2026-12-10-now-fixes.md) on `fix/now-items` (pushed): all four fixes coded;
-typecheck, web tests (81) and a subpath build pass; nginx headers checked in a throwaway container. Stopped before the live check.
+Nothing.
 
 ## Next
 
-1. Live check (needs the user's go-ahead): favicon in tab, `/docs` Reports links show the app path, Capabilities link on a cold cache.
-2. Deploy UAT, then prod (each with go-ahead); `curl -I` for `Cache-Control: no-cache` on `/` and a deep route.
-3. Merge to `main`, delete the branch, drop the four TODO items, archive the plan.
-4. Email item stays blocked on the provider decision.
+1. Email item (TODO `## Now`): the provider question may now be settled by `~/Projects/.claude/mail.md` (NPHL apps →
+   ZeptoMail `@nphl.go.ke`; APHL/DLSP internal → Zoho `@ken-info.org`). Ask the user which owner this app counts as, then plan.
 
 ## Gotchas
 
