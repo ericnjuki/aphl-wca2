@@ -1,29 +1,24 @@
 # Handoff
 
 <!-- Rules: ~/.claude/doc-system.md. Overwritten each session, never appended. ≤50 lines. -->
-_Updated: 2026-12-09_
+_Updated: 2026-12-10_
 
 ## Last session
 
-2026-12-09: Upstream sync live. `main` (`974c9ca`) runs on UAT and prod with `APP_PATH=tool` (website at the site root,
-app at `<site>/tool/`); prod DB copy at `~/backups/wca-workforce-2026-12-09-pre-sync.db` (mode 600) on analytics-svr.
-Deleted branches `chore/sync-upstream`, `feat/landing-upstream`, `feat/demo-data`, `feat/password-locked-users`.
+2026-12-10: Carried the landing-branch leftovers onto `main` (`dac8413`, pushed): `/docs` org-label tokens
+(`fill-labels.ts`), restored fork-only developer docs (ORG_LEVEL labels, BASE_PATH, external overlay), DECISIONS
+(website/app split, scroll models, upstream history rewrite), 2 TODO items, 3 plans archived. Live `/docs` check passed.
+Deleted `feat/landing-page` (`07c1f0f`) and `feat/landing-docs` (`414877e`).
 
 ## In progress
 
-[plans/2026-12-09-sync-upstream-landing.md](plans/2026-12-09-sync-upstream-landing.md) step 8, paused: `feat/landing-page`
-was never merged into fork `main`, and some fork-only work on it is missing from `main`: the `/docs` org-label tokens
-(`fill-labels.ts`, tokenised docs, `ORG_LEVEL*_LABEL` rows in developers.md), plus a DECISIONS entry (two scroll
-models), 2 TODO Later items (Shot image sizes, sw/pt landing copy) and 3 plans (12-04 landing, 12-07 x2). Waiting on
-nothing: the user approved carrying them over (2026-12-09), to do next session.
+[plans/2026-12-09-sync-upstream-landing.md](plans/2026-12-09-sync-upstream-landing.md) step 8: only the redeploy of
+`dac8413` is left (UAT, then prod), each waiting on the user's go-ahead.
 
 ## Next
 
-1. Carry those over to `main` (approved): re-apply the docs tokens on top of upstream's current docs (diff
-   `6ec580d`, `414877e` on `feat/landing-page`), checks, short live check of `/docs`, redeploy UAT then prod (each with
-   go-ahead).
-2. Then delete `feat/landing-page` + `feat/landing-docs` (local + fork), archive the plans, DECISIONS entry for the
-   website/app split + `APP_PATH` and the upstream history rewrite.
+1. Redeploy UAT, then prod, to `main` (`git pull` + rebuild with the external overlay). Check `/docs` (and `/wca/docs` on prod).
+2. Then mark the sync plan `done`, archive it, delete its TODO Now item.
 
 ## Gotchas
 
