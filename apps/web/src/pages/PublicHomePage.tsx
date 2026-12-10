@@ -62,7 +62,9 @@ function Shot({ shot, alt, bare, className }: { shot: ShotKey; alt: string; bare
       )}
       {/* key: a fresh <img> per file. Changing src on an already-evaluated lazy <img> leaves the old
           picture up and never fetches the new file (gallery tabs showed the wrong shot). */}
-      <img key={file} src={publicPaths.asset(file)} alt={alt} loading="lazy" className="block h-auto w-full" />
+      {/* width/height: every shot is 2160×1350. They reserve the box before the file loads, so
+          in-page links below a shot don't land short on a cold cache. */}
+      <img key={file} src={publicPaths.asset(file)} alt={alt} width={2160} height={1350} loading="lazy" className="block h-auto w-full" />
     </div>
   );
 }
