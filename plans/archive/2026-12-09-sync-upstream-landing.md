@@ -1,6 +1,6 @@
 # Sync upstream (Freddie's landing review) into fork main; app at /wca/tool
 
-**Status:** in-progress (signed off by the user, 2026-12-09)
+**Status:** done (live on UAT and prod 2026-12-10)
 **Started:** 2026-12-09
 **Supersedes, once done:** [2026-12-07-landing-upstream-pr.md](2026-12-07-landing-upstream-pr.md), [2026-12-07-demo-accounts.md](2026-12-07-demo-accounts.md)
 

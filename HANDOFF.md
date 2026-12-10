@@ -5,20 +5,17 @@ _Updated: 2026-12-10_
 
 ## Last session
 
-2026-12-10: Carried the landing-branch leftovers onto `main` (`dac8413`, pushed): `/docs` org-label tokens
-(`fill-labels.ts`), restored fork-only developer docs (ORG_LEVEL labels, BASE_PATH, external overlay), DECISIONS
-(website/app split, scroll models, upstream history rewrite), 2 TODO items, 3 plans archived. Live `/docs` check passed.
-Deleted `feat/landing-page` (`07c1f0f`) and `feat/landing-docs` (`414877e`).
+2026-12-10: Landing-branch leftovers (docs org-label tokens, restored fork-only developer docs, DECISIONS/TODO/plans)
+merged to `main` and live on UAT and prod (`87b719e`); `/docs` checked on both. Upstream sync plan done and archived;
+`feat/landing-page` (`07c1f0f`) and `feat/landing-docs` (`414877e`) deleted.
 
 ## In progress
 
-[plans/2026-12-09-sync-upstream-landing.md](plans/2026-12-09-sync-upstream-landing.md) step 8: only the redeploy of
-`dac8413` is left (UAT, then prod), each waiting on the user's go-ahead.
+Nothing.
 
 ## Next
 
-1. Redeploy UAT, then prod, to `main` (`git pull` + rebuild with the external overlay). Check `/docs` (and `/wca/docs` on prod).
-2. Then mark the sync plan `done`, archive it, delete its TODO Now item.
+1. Pick the next item from TODO `## Now` (account/password-reset email: needs the SMTP provider decision first).
 
 ## Gotchas
 
