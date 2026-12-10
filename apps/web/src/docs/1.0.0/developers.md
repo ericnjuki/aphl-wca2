@@ -33,10 +33,16 @@ The API reads its settings from environment variables (see `apps/api/src/config/
 | `SESSION_COOKIE_SECURE` | secure in production, not in development | Set to `false` only while serving production over plain HTTP; set to `true` once HTTPS is in place. |
 | `TRUST_PROXY` | `0` | Number of proxy hops in front of the API (1 behind nginx). |
 | `RATE_LIMIT_WINDOW_MS`, `RATE_LIMIT_MAX` | `60000`, `100` | Rate limiting. |
+| `ORG_LEVEL1_LABEL`, `ORG_LEVEL2_LABEL` | `Region`, `District` | What the two organisation levels above facilities are called, e.g. `County` and `Sub-county`. |
+| `ORG_LEVEL1_LABEL_PLURAL`, `ORG_LEVEL2_LABEL_PLURAL` | singular + "s" ("y" becomes "ies") | Set only when the automatic plural is wrong. |
+
+### Naming the organisation levels
+
+`ORG_LEVEL1_LABEL` and `ORG_LEVEL2_LABEL` change the words people see: screens, role names, messages and this documentation. Identifiers such as URLs, workbook tab names and column keys keep their original names (`region`, `district`) so imports and links stay stable. The web app reads the labels at startup from the public `GET /api/v1/config` endpoint.
 
 ### Web build setting
 
-`VITE_BASE_URL` is a build-time setting for the web app. It is the path the site is served under (default `/`). Set it only if you serve the site under a subpath. The public website (landing page, `/docs`) lives at that path and the application itself under `wca/` below it, so by default the app is at `/wca/`; signed out, it shows the login form there. `VITE_APP_PATH` (build-time, default `wca`; `APP_PATH` in the Docker `.env`) changes that path segment, e.g. `tool` puts the app at `/tool/`. Old links to app pages at the root (for example `/reports/...`) and `/login` redirect to the app path. The API address used by the browser is `VITE_API_URL` (the dev server and Docker build set it to a relative `/api/v1`).
+`VITE_BASE_URL` is a build-time setting for the web app. It is the path the site is served under (default `/`). Set it only if you serve the site under a subpath; the Docker setup derives it from `BASE_PATH` (below). The public website (landing page, `/docs`) lives at that path and the application itself under `wca/` below it, so by default the app is at `/wca/`; signed out, it shows the login form there. `VITE_APP_PATH` (build-time, default `wca`; `APP_PATH` in the Docker `.env`) changes that path segment, e.g. `tool` puts the app at `/tool/`. Old links to app pages at the root (for example `/reports/...`) and `/login` redirect to the app path. The API address used by the browser is `VITE_API_URL` (the dev server and Docker build set it to a relative `/api/v1`).
 
 ## Run it locally
 
@@ -70,9 +76,20 @@ Main variables in the root `.env` (all documented in `.env.docker.example`):
 | `DOMAIN`, `DOMAIN_ALIASES`, `LETSENCRYPT_EMAIL` | Public host name(s) and the contact address for Let's Encrypt. Leave `DOMAIN` empty to serve plain HTTP only. |
 | `CORS_ORIGINS` | The exact origin(s) people use in the browser, e.g. `https://your-domain`. |
 | `SESSION_COOKIE_SECURE` | Keep `false` while HTTP-only; set `true` once HTTPS works. |
+| `BASE_PATH`, `ROOT_REDIRECT_URL` | Optional: serve the site under a subpath (for example `/wca`), with the app under `APP_PATH` below it. `BASE_PATH` is baked into the web build (as `VITE_BASE_URL`), so changing it needs `docker compose up -d --build`. With `BASE_PATH` set, `ROOT_REDIRECT_URL` 301-redirects every other path on the host there. |
+| `APP_PATH` | Optional: the path segment of the app below the website (default `wca`), baked into the build like `BASE_PATH`. |
+| `ORG_LEVEL1_LABEL`, `ORG_LEVEL2_LABEL` (and `_PLURAL`) | Organisation-level names, as above. |
 | `SESSION_MAX_AGE_MS`, `RATE_LIMIT_WINDOW_MS`, `RATE_LIMIT_MAX` | Session lifetime and rate limiting. |
 
 The database lives in the `api_data` Docker volume, so it survives rebuilds.
+
+If another reverse proxy on the host already terminates TLS, use the overlay instead, which serves plain HTTP on one host port (`APP_PORT`, default 8888) and does not start certbot:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.external.yml up -d --build
+```
+
+In that mode set `TLS_MODE=external`, `CORS_ORIGINS` to the public `https://` origin and `SESSION_COOKIE_SECURE=true`; the proxy must send `X-Forwarded-Proto`.
 
 ### Demo deployments
 

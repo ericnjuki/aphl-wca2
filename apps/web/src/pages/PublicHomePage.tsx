@@ -21,7 +21,7 @@ import { getCurrentTheme } from "@/lib/theme";
 import { appBase } from "@/lib/paths";
 import { useOrgLabels } from "@/store/config";
 
-// Public landing page for signed-out visitors (plans/2026-12-04-landing-page.md, layout from mockup A).
+// Public landing page for signed-out visitors (plans/archive/2026-12-04-landing-page.md, layout from mockup A).
 
 type ShotKey = "national" | "survey" | "individual" | "reviews";
 
