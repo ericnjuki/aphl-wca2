@@ -11,16 +11,15 @@ merged to `main` and live on UAT and prod (`87b719e`); `/docs` checked on both. 
 
 ## In progress
 
-Nothing.
+[plans/2026-12-10-now-fixes.md](plans/2026-12-10-now-fixes.md) on `fix/now-items` (pushed): all four fixes coded;
+typecheck, web tests (81) and a subpath build pass; nginx headers checked in a throwaway container. Stopped before the live check.
 
 ## Next
 
-User's order (2026-12-10) for the first four TODO `## Now` items, one plan + sign-off each (or one combined plan):
-1. Docs `/wca/...` app links → `{{app}}`-style token from `paths.ts`.
-2. Favicon: MoH crest `.ico` (16/32/48), honouring `BASE_PATH`.
-3. `Cache-Control: no-cache` on `index.html` (blank page after deploy).
-4. Landing `Shot` image intrinsic sizes.
-Then deploy UAT → prod (each with go-ahead). Email item stays blocked on the provider decision.
+1. Live check (needs the user's go-ahead): favicon in tab, `/docs` Reports links show the app path, Capabilities link on a cold cache.
+2. Deploy UAT, then prod (each with go-ahead); `curl -I` for `Cache-Control: no-cache` on `/` and a deep route.
+3. Merge to `main`, delete the branch, drop the four TODO items, archive the plan.
+4. Email item stays blocked on the provider decision.
 
 ## Gotchas
 
