@@ -6,7 +6,7 @@ _Updated: 2026-12-10_
 ## Last session
 
 2026-12-10: Four Now fixes (docs `{{app}}` link token, MoH crest favicon, `no-cache` on `index.html`, landing shot
-sizes) merged to `main` (`de6a21d`) and live on UAT and prod; checked there with curl + headless Playwright. Plan archived.
+sizes) merged to `main` (`de6a21d`) and live on UAT and prod; checked there with curl + headless Playwright. Plan archived. Email item moved to Later; prod build cache pruned (disk 88% → 76%).
 
 ## In progress
 
